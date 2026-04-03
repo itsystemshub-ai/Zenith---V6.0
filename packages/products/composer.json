@@ -1,0 +1,23 @@
+{
+    "name": "rytdv/products",
+    "description": "Products module for Radiadores y Tanques de Venezuela",
+    "type": "library",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "RYTDV\\Products\\": "src/"
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0",
+        "rytdv/core": "*"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RYTDV\\Products\\Providers\\ProductServiceProvider"
+            ]
+        }
+    }
+}

@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(composer *)",
+      "Bash(php *)",
+      "Bash(mkdir *)",
+      "Bash(rmdir *)",
+      "Bash(del *)",
+      "Bash(move *)",
+      "Bash(findstr *)",
+      "Bash(npm run *)",
+      "Bash(npm *)",
+      "Bash(node *)",
+      "Bash(type *)",
+      "Bash(dir *)",
+      "Bash(select-object *)",
+      "Bash(copy *)",
+      "Bash(echo *)",
+      "WebFetch(www.instagram.com)",
+      "Bash(powershell *)"
+    ]
+  },
+  "$version": 3
+}

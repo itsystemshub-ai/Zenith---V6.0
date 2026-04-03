@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vista Previa de Impresión - Zenith Obsidian</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=League+Spartan:wght@100;400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#acedff",
+                        "outline": "#908fa0",
+                        "surface-variant": "#2d3449",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "primary": "#c0c1ff",
+                        "tertiary-fixed-dim": "#4cd7f6",
+                        "surface-container-high": "#222a3d",
+                        "secondary-container": "#571bc1",
+                        "surface-container-highest": "#2d3449",
+                        "secondary-fixed": "#e9ddff",
+                        "on-tertiary-fixed": "#001f26",
+                        "on-surface-variant": "#c7c4d7",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "error-container": "#93000a",
+                        "background": "#0b1326",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#dae2fd",
+                        "surface-container-lowest": "#060e20",
+                        "surface-container-low": "#131b2e",
+                        "on-primary-container": "#0d0096",
+                        "on-background": "#dae2fd",
+                        "on-secondary-fixed": "#23005c",
+                        "on-tertiary-fixed-variant": "#004e5c",
+                        "surface-tint": "#c0c1ff",
+                        "surface": "#0b1326",
+                        "surface-bright": "#31394d",
+                        "on-tertiary": "#003640",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#464554",
+                        "tertiary": "#4cd7f6",
+                        "on-surface": "#dae2fd",
+                        "on-error": "#690005",
+                        "tertiary-container": "#009eb9",
+                        "on-secondary-container": "#c4abff",
+                        "on-primary-fixed": "#07006c",
+                        "surface-container": "#171f33",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-tertiary-container": "#002f38",
+                        "on-primary": "#1000a9",
+                        "primary-fixed": "#e1e0ff",
+                        "inverse-on-surface": "#283044",
+                        "surface-dim": "#0b1326",
+                        "primary-container": "#8083ff",
+                        "secondary": "#d0bcff",
+                        "inverse-primary": "#494bd6",
+                        "on-secondary": "#3c0091"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "spartan": ["League Spartan"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background-color: white !important; color: black !important; }
+            .print-container { 
+                box-shadow: none !important; 
+                margin: 0 !important; 
+                padding: 0 !important;
+                width: 100% !important;
+            }
+            .dark { background-color: white !important; }
+            .print-bg-white { background-color: white !important; color: #0b1326 !important; }
+            .text-on-surface { color: #0b1326 !important; }
+            .border-print { border-bottom: 1px solid #131b2e !important; }
+        }
+        .spartan-bold { font-family: 'League Spartan', sans-serif; font-weight: 700; }
+        .spartan-light { font-family: 'League Spartan', sans-serif; font-weight: 300; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary/30">
+<header class="no-print bg-[#0b1326] text-slate-200 font-['Space_Grotesk'] tracking-tight flex justify-between items-center w-full px-8 py-4 fixed top-0 z-50">
+<div class="text-2xl font-bold tracking-tighter text-indigo-500">Zenith Obsidian</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-slate-400 hover:text-slate-200 transition-colors" href="#">Dashboard</a>
+<a class="text-slate-400 hover:text-slate-200 transition-colors" href="#">Inventory</a>
+<a class="text-indigo-400 border-b-2 border-indigo-500 pb-1" href="#">Orders</a>
+<a class="text-slate-400 hover:text-slate-200 transition-colors" href="#">Invoices</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-xl font-medium hover:opacity-90 active:scale-95 transition-all" onclick="window.print()">
+<span class="material-symbols-outlined">print</span>
+                Imprimir Documento
+            </button>
+<button class="text-slate-400 hover:text-slate-200 transition-colors">
+<span class="material-symbols-outlined">download</span>
+</button>
+<button class="text-slate-400 hover:text-slate-200 transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-12 px-4 flex justify-center bg-surface">
+<div class="print-container w-full max-w-[850px] bg-white text-[#0b1326] p-12 shadow-2xl rounded-sm min-h-[1100px] flex flex-col font-spartan">
+<div class="flex justify-between items-start mb-12 border-b-4 border-[#0b1326] pb-8">
+<div class="flex flex-col gap-2">
+<div class="text-4xl font-extrabold tracking-tighter uppercase mb-2">Zenith Obsidian</div>
+<div class="text-xs space-y-1 opacity-80">
+<p class="font-bold">ZENITH ENTERPRISE SYSTEMS S.A.</p>
+<p>Av. de la Tecnología 1024, Edificio Quantum</p>
+<p>Distrito Tecnológico, CP 28045</p>
+<p>CIF: ESB87654321 | contact@zenithobsidian.com</p>
+</div>
+</div>
+<div class="text-right">
+<h1 class="text-5xl font-black text-[#0b1326] tracking-widest uppercase">PROFORMA</h1>
+<div class="mt-4 inline-block bg-[#0b1326] text-white px-4 py-2 text-xl font-bold">
+                        ORDEN #OC-2024-9982
+                    </div>
+<div class="mt-4 text-sm font-medium space-y-1">
+<p><span class="opacity-60">EMISIÓN:</span> 24 OCT 2024</p>
+<p><span class="opacity-60">VALIDEZ:</span> 23 NOV 2024</p>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-12 mb-12">
+<div class="bg-slate-50 p-6 border-l-4 border-primary-container">
+<h2 class="text-xs font-black uppercase tracking-widest mb-4 opacity-50">Proveedor Facturante</h2>
+<div class="text-sm space-y-1">
+<p class="text-lg font-bold">Lumina Industrial Logistics Ltd.</p>
+<p>RUA DAS INDUSTRIAS 455</p>
+<p>SAO PAULO, BRAZIL</p>
+<p>ID: 99-122-88/0001</p>
+<p class="pt-2 italic text-xs">Atn: Sr. Ricardo Da Silva</p>
+</div>
+</div>
+<div class="p-6">
+<h2 class="text-xs font-black uppercase tracking-widest mb-4 opacity-50">Consignatario / Cliente</h2>
+<div class="text-sm space-y-1">
+<p class="text-lg font-bold">Global Infrastructure Corp.</p>
+<p>Paseo de la Reforma 222, Piso 18</p>
+<p>Ciudad de México, México</p>
+<p>RFC: GIC920315-TR1</p>
+<p class="pt-2 italic text-xs">Ref: Proyecto Obsidian Zenith-X</p>
+</div>
+</div>
+</div>
+<div class="flex-grow">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#0b1326] text-white uppercase text-[10px] tracking-widest">
+<th class="py-3 px-4">Ref</th>
+<th class="py-3 px-4">Descripción Técnica &amp; Especificación</th>
+<th class="py-3 px-4 text-center">Cant.</th>
+<th class="py-3 px-4 text-right">Unitario</th>
+<th class="py-3 px-4 text-right">Subtotal</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-slate-200">
+<td class="py-4 px-4 font-bold">ZT-001</td>
+<td class="py-4 px-4">
+<p class="font-bold">Módulo de Procesamiento Quantum Obsidian G3</p>
+<p class="text-[10px] opacity-60 mt-1 uppercase">Núcleo de 128 bit, Refrigeración Criogénica pasiva, Interfaz Fibra 100G.</p>
+</td>
+<td class="py-4 px-4 text-center">04</td>
+<td class="py-4 px-4 text-right">€ 12.450,00</td>
+<td class="py-4 px-4 text-right font-bold">€ 49.800,00</td>
+</tr>
+<tr class="border-b border-slate-200">
+<td class="py-4 px-4 font-bold">ZT-092</td>
+<td class="py-4 px-4">
+<p class="font-bold">Array de Almacenamiento Sólido de Alta Densidad</p>
+<p class="text-[10px] opacity-60 mt-1 uppercase">2PB Capacidad Neta, Latencia &lt;0.1ms, Arquitectura Paralela Dual.</p>
+</td>
+<td class="py-4 px-4 text-center">02</td>
+<td class="py-4 px-4 text-right">€ 28.100,00</td>
+<td class="py-4 px-4 text-right font-bold">€ 56.200,00</td>
+</tr>
+<tr class="border-b border-slate-200">
+<td class="py-4 px-4 font-bold">SW-OBS</td>
+<td class="py-4 px-4">
+<p class="font-bold">Licencia de Control Zenith Command Center</p>
+<p class="text-[10px] opacity-60 mt-1 uppercase">Enterprise Level, Usuarios Ilimitados, Soporte Premium 24/7 Gold.</p>
+</td>
+<td class="py-4 px-4 text-center">01</td>
+<td class="py-4 px-4 text-right">€ 15.000,00</td>
+<td class="py-4 px-4 text-right font-bold">€ 15.000,00</td>
+</tr>
+<tr class="border-b border-slate-200">
+<td class="py-4 px-4 font-bold">SV-INST</td>
+<td class="py-4 px-4">
+<p class="font-bold">Servicios Profesionales de Instalación y Calibración</p>
+<p class="text-[10px] opacity-60 mt-1 uppercase">Certificación ISO-9001, Despliegue On-site, Training de Operadores.</p>
+</td>
+<td class="py-4 px-4 text-center">01</td>
+<td class="py-4 px-4 text-right">€ 4.500,00</td>
+<td class="py-4 px-4 text-right font-bold">€ 4.500,00</td>
+</tr>
+</tbody>
+</table>
+<div class="flex justify-end mt-8">
+<div class="w-64 space-y-3">
+<div class="flex justify-between text-xs font-medium uppercase opacity-60">
+<span>Base Imponible:</span>
+<span>€ 125.500,00</span>
+</div>
+<div class="flex justify-between text-xs font-medium uppercase opacity-60">
+<span>Impuestos (21%):</span>
+<span>€ 26.355,00</span>
+</div>
+<div class="flex justify-between text-lg font-black border-t-2 border-[#0b1326] pt-3">
+<span>TOTAL:</span>
+<span>€ 151.855,00</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-24 mt-20 mb-16 px-12">
+<div class="text-center">
+<div class="border-b border-[#0b1326] mb-4 h-12 flex items-end justify-center">
+<img alt="Firma electrónica" class="h-10 opacity-80" data-alt="Signature of operations manager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYSfciMCm2iR4rN0PWOhrMRPYgH_bDxZowXxm0br1ppHlvLj0LKomLnT3eH-BIkYOMkHFKELTUKTPaNSF5G0I_0XIYNZC4nyZT_G0T0S_267OAUnFfbn8xghivHaO84w_-fJssuvP4s9mgXEGKpmx_hnnNO0kXpBpk2pyGwAZjtzVDPvHWcAzyxKnZSdRaMGfBXRcsOQya7EUmtA5LK4WkLGp6vKer5yxzy2RHE8Vme-_7WZRHgDS2YZjbuf45nqSWjooMQpx4aG0"/>
+</div>
+<p class="text-xs font-black uppercase">Gerencia de Operaciones</p>
+<p class="text-[10px] opacity-60 uppercase">Zenith Obsidian Group</p>
+</div>
+<div class="text-center">
+<div class="border-b border-[#0b1326] mb-4 h-12 flex items-end justify-center">
+<!-- Espacio para firma física -->
+</div>
+<p class="text-xs font-black uppercase">Dirección de Finanzas</p>
+<p class="text-[10px] opacity-60 uppercase">Departamento de Tesorería</p>
+</div>
+</div>
+<footer class="mt-auto pt-8 border-t border-slate-100">
+<div class="text-[9px] leading-relaxed opacity-60 text-justify uppercase font-medium">
+<p class="mb-2"><strong>Términos y Condiciones:</strong> Esta proforma está sujeta a la aprobación final por parte del departamento de riesgos. Los precios indicados no incluyen aranceles aduaneros ni costes de envío local a menos que se especifique lo contrario (Incoterms DAP). El pago deberá realizarse en un plazo de 15 días naturales tras la recepción de la factura final. Zenith Obsidian se reserva el derecho de ajustar la validez de esta oferta según fluctuaciones extremas del mercado de semiconductores. La aceptación de este documento implica la adhesión a los términos de servicio globales de Zenith Group.</p>
+<div class="flex justify-between items-center text-[8px] font-bold tracking-widest mt-4">
+<span>PÁGINA 1 DE 1</span>
+<span>DOCUMENTO GENERADO POR EL SISTEMA ZENITH OBSIDIAN ERP v4.2</span>
+</div>
+</div>
+</footer>
+</div>
+</main>
+<div class="fixed left-0 top-0 h-screen flex flex-col pt-20 no-print bg-[#131b2e] w-16 hover:w-64 transition-all duration-300 group overflow-hidden border-r border-white/5 z-40">
+<div class="flex flex-col gap-2 mt-4">
+<div class="bg-indigo-500/10 text-indigo-400 border-l-4 border-indigo-500 px-4 py-3 flex items-center gap-4 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-medium text-sm">Financials</span>
+</div>
+<div class="text-slate-400 px-4 py-3 hover:bg-white/5 flex items-center gap-4 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-medium text-sm">Procurement</span>
+</div>
+<div class="text-slate-400 px-4 py-3 hover:bg-white/5 flex items-center gap-4 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-medium text-sm">Supply Chain</span>
+</div>
+<div class="text-slate-400 px-4 py-3 hover:bg-white/5 flex items-center gap-4 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-medium text-sm">Reporting</span>
+</div>
+<div class="text-slate-400 px-4 py-3 hover:bg-white/5 flex items-center gap-4 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-medium text-sm">Settings</span>
+</div>
+</div>
+<div class="mt-auto mb-8">
+<div class="text-slate-400 px-4 py-3 hover:bg-white/5 flex items-center gap-4 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="opacity-0 group-hover:opacity-100 transition-opacity font-medium text-sm">Help Center</span>
+</div>
+</div>
+</div>
+</body></html>

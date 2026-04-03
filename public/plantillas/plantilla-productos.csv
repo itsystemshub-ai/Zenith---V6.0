@@ -1,0 +1,6 @@
+Código,Categoría,Fabricante,Marca,Material,Espesor,Descripción,Medidas,Precio,Stock
+RAD-TY-001,Motor,Toyota,OEM,Aluminio,2.5mm,Radiador de aluminio alta capacidad,45x30x15 cm,150.00,50
+BAT-002,Sistema Eléctrico,Bosch,Bosch,Plomo-Ácido,N/A,Batería automotriz 12V 60Amperios,24x17x22 cm,200.00,30
+FRE-003,Frenos,Brembo,Brembo,Cerámica,12mm,Pastillas de freno cerámicas alto rendimiento,15x8x2 cm,75.00,100
+FIL-004,Motor,Mann,Mann,Papel,Filtro,Filtro de aceite para motor V6,10x8x8 cm,25.00,200
+AMO-005,Suspensión,Kayaba,Kayaba,Acero,45cm,Amortiguador delantero gas,50x10x10 cm,180.00,25

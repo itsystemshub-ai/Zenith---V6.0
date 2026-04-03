@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=League+Spartan:wght@400;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#acedff",
+                        "outline": "#908fa0",
+                        "surface-variant": "#2d3449",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "primary": "#c0c1ff",
+                        "tertiary-fixed-dim": "#4cd7f6",
+                        "surface-container-high": "#222a3d",
+                        "secondary-container": "#571bc1",
+                        "surface-container-highest": "#2d3449",
+                        "secondary-fixed": "#e9ddff",
+                        "on-tertiary-fixed": "#001f26",
+                        "on-surface-variant": "#c7c4d7",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "error-container": "#93000a",
+                        "background": "#0b1326",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#dae2fd",
+                        "surface-container-lowest": "#060e20",
+                        "surface-container-low": "#131b2e",
+                        "on-primary-container": "#0d0096",
+                        "on-background": "#dae2fd",
+                        "on-secondary-fixed": "#23005c",
+                        "on-tertiary-fixed-variant": "#004e5c",
+                        "surface-tint": "#c0c1ff",
+                        "surface": "#0b1326",
+                        "surface-bright": "#31394d",
+                        "on-tertiary": "#003640",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#464554",
+                        "tertiary": "#4cd7f6",
+                        "on-surface": "#dae2fd",
+                        "on-error": "#690005",
+                        "tertiary-container": "#009eb9",
+                        "on-secondary-container": "#c4abff",
+                        "on-primary-fixed": "#07006c",
+                        "surface-container": "#171f33",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-tertiary-container": "#002f38",
+                        "on-primary": "#1000a9",
+                        "primary-fixed": "#e1e0ff",
+                        "inverse-on-surface": "#283044",
+                        "surface-dim": "#0b1326",
+                        "primary-container": "#8083ff",
+                        "secondary": "#d0bcff",
+                        "inverse-primary": "#494bd6",
+                        "on-secondary": "#3c0091"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "spartan": ["League Spartan"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @media print {
+            body { background: white !important; }
+            .no-print { display: none !important; }
+            .print-area { 
+                box-shadow: none !important; 
+                margin: 0 !important; 
+                padding: 0 !important;
+                background: white !important;
+                color: black !important;
+            }
+            .watermark { opacity: 0.05 !important; }
+        }
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 12rem;
+            font-weight: 900;
+            color: rgba(0,0,0,0.03);
+            pointer-events: none;
+            z-index: 0;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low font-body text-on-surface antialiased min-h-screen">
+<!-- Top Navigation (Shell Component) -->
+<header class="bg-[#0b1326] flex justify-between items-center w-full px-8 py-4 fixed top-0 z-50 no-print">
+<div class="text-2xl font-headline font-bold tracking-tighter text-indigo-500">Zenith Obsidian</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-headline tracking-tight text-slate-400 hover:text-slate-200 transition-colors" href="#">Dashboard</a>
+<a class="font-headline tracking-tight text-slate-400 hover:text-slate-200 transition-colors" href="#">Inventory</a>
+<a class="font-headline tracking-tight text-indigo-400 border-b-2 border-indigo-500 pb-1" href="#">Invoices</a>
+<a class="font-headline tracking-tight text-slate-400 hover:text-slate-200 transition-colors" href="#">Orders</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-white/5 transition-all text-slate-200 active:scale-95" onclick="window.print()">
+<span class="material-symbols-outlined">print</span>
+</button>
+<button class="p-2 hover:bg-white/5 transition-all text-slate-200 active:scale-95">
+<span class="material-symbols-outlined">download</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User Profile" data-alt="Corporate user profile avatar photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdwrC6paTMbex2yrZQoL0wHd4wuTl67yC1ZTUXfD4ZJ6crtLmJvTEX8ZYc7fcu4mtFIND3QaKATxkIkKfT-8Byc5__tLCIo9hXRBfJ-lryUGfjQ7JO81pkGgFPxRNB0AkkwE9G5cpQMhzkf0SNbXVlBNlGYxpp2xtB7L80SHsc98H8o6ozrNZgx5WhqGhtGFls_UgyF0mSmZM13rvbf8hKkgjXXY2b-P3tmzEShZ_X0Lq2fhWrDRf4d9pKbvba556qDv8A4p4DdcM"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation (Shell Component) -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-[#131b2e] flex flex-col pt-24 no-print border-r border-outline-variant/10">
+<div class="px-6 mb-8">
+<div class="text-lg font-black tracking-widest uppercase text-indigo-500 font-headline">Zenith ERP</div>
+<div class="text-[10px] text-slate-500 tracking-widest uppercase">Enterprise Command</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 text-slate-400 px-6 py-3 hover:bg-white/5 font-medium text-sm transition-all" href="#">
+<span class="material-symbols-outlined">payments</span> Financials
+            </a>
+<a class="flex items-center gap-4 text-slate-400 px-6 py-3 hover:bg-white/5 font-medium text-sm transition-all" href="#">
+<span class="material-symbols-outlined">shopping_cart</span> Procurement
+            </a>
+<a class="flex items-center gap-4 text-slate-400 px-6 py-3 hover:bg-white/5 font-medium text-sm transition-all" href="#">
+<span class="material-symbols-outlined">account_tree</span> Supply Chain
+            </a>
+<a class="flex items-center gap-4 text-slate-400 px-6 py-3 hover:bg-white/5 font-medium text-sm transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span> Reporting
+            </a>
+<a class="flex items-center gap-4 bg-indigo-500/10 text-indigo-400 border-l-4 border-indigo-500 px-6 py-3 font-medium text-sm transition-all" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+</nav>
+<div class="p-6 border-t border-outline-variant/5">
+<a class="flex items-center gap-4 text-slate-400 hover:text-indigo-300 transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined">help</span> Help Center
+            </a>
+</div>
+</aside>
+<!-- Main Content Area (Focused Invoicing Canvas) -->
+<main class="ml-0 md:ml-64 pt-24 pb-12 px-4 md:px-12 flex flex-col items-center">
+<!-- Document Toolbar (No Print) -->
+<div class="w-full max-w-[210mm] flex justify-between items-center mb-6 no-print">
+<div>
+<h1 class="text-2xl font-headline font-bold text-on-surface">Invoice Preview</h1>
+<p class="text-sm text-outline">Fiscal Document Generation (SENIAT Compliance)</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-xl font-medium hover:brightness-110 transition-all" onclick="window.print()">
+<span class="material-symbols-outlined text-sm">print</span> Print PDF
+                </button>
+</div>
+</div>
+<!-- The Fiscal Invoice (Printable Area) -->
+<div class="print-area relative w-full max-w-[210mm] min-h-[297mm] bg-white text-slate-900 shadow-2xl overflow-hidden p-[15mm] flex flex-col">
+<!-- Watermark -->
+<div class="watermark font-spartan">ORIGINAL</div>
+<!-- Header Section -->
+<div class="relative z-10 flex justify-between items-start mb-10">
+<div class="w-1/3">
+<img alt="Company Logo" class="mb-4 grayscale" data-alt="Corporate minimalist logo for fiscal invoice header" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCmD-zO1s8Z1PrsLiyesq-rupiSDXVXZtRGY6TsILS-3p7KXwUzODvqBeAG-IwWl9N-e9fNPYOB3QPgSKo_PZS8R6ZdNi9PxwO7oUzucSRmr7rsz5Cp7ymWG8vIHcTDDS2tPKIf9v7ufEyOnrXDYiHg_HZqEdQT_4rup-OSTfHXT_cWBM6UHxmSq1o2d8ohF8I_FhmZ3R-V0RSvojEN9RFoT1GSbbwcQbUAk--cyr0pgLRVNNkpjJlBFUN2yzc6bA5XfSwtkIt8OI"/>
+<div class="text-[10px] leading-relaxed uppercase tracking-wider text-slate-600">
+<p class="font-bold">Zenith Obsidian Solutions, C.A.</p>
+<p>RIF: J-40592812-3</p>
+<p>Av. Francisco de Miranda, Torre Zenith, Piso 12</p>
+<p>Chacao, Caracas - Venezuela</p>
+<p>Tel: +58 (212) 555-0199</p>
+</div>
+</div>
+<div class="w-1/3 text-center">
+<h2 class="font-spartan font-extrabold text-2xl tracking-tighter uppercase mb-1">Factura</h2>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">Documento Fiscal</p>
+</div>
+<div class="w-1/3 text-right">
+<div class="inline-block border border-slate-200 p-4 rounded-lg bg-slate-50/50">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Nº de Factura</p>
+<p class="font-spartan font-bold text-xl text-indigo-900">00-00045821</p>
+<div class="mt-3 pt-3 border-t border-slate-200">
+<p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Fecha de Emisión</p>
+<p class="text-sm font-semibold">24 Oct 2023</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Client Information -->
+<div class="relative z-10 mb-8">
+<div class="bg-slate-50 border-l-4 border-slate-900 p-6 flex justify-between items-center rounded-r-xl">
+<div class="grid grid-cols-2 gap-x-12 gap-y-4 w-full">
+<div>
+<p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Nombre o Razón Social</p>
+<p class="font-spartan font-bold text-sm">CORPORACIÓN TECNOLÓGICA DEL SUR, S.A.</p>
+</div>
+<div>
+<p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">R.I.F. / C.I.</p>
+<p class="font-spartan font-bold text-sm">J-30122455-0</p>
+</div>
+<div class="col-span-2">
+<p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Dirección Fiscal</p>
+<p class="text-xs text-slate-700">Calle 4 con Av. Intercomunal, Edif. Los Andes, Local 4-B. Maracaibo, Zulia.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Items Table -->
+<div class="relative z-10 flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b-2 border-slate-900">
+<th class="py-4 text-[10px] font-bold uppercase tracking-widest w-12 text-center">Cant.</th>
+<th class="py-4 px-4 text-[10px] font-bold uppercase tracking-widest">Descripción del Producto / Servicio</th>
+<th class="py-4 text-[10px] font-bold uppercase tracking-widest text-right">P. Unitario (USD)</th>
+<th class="py-4 pl-4 text-[10px] font-bold uppercase tracking-widest text-right">Total (VES)</th>
+</tr>
+</thead>
+<tbody class="text-xs divide-y divide-slate-100">
+<tr>
+<td class="py-5 text-center font-medium">02</td>
+<td class="py-5 px-4">
+<p class="font-bold">Licencia Zenith Obsidian - Enterprise Tier</p>
+<p class="text-[10px] text-slate-500 mt-1 italic">Suscripción Anual - Nodo Cluster Principal</p>
+</td>
+<td class="py-5 text-right font-medium">1,450.00</td>
+<td class="py-5 pl-4 text-right font-bold">104.400,00</td>
+</tr>
+<tr>
+<td class="py-5 text-center font-medium">01</td>
+<td class="py-5 px-4">
+<p class="font-bold">Implementación y Consultoría Técnica</p>
+<p class="text-[10px] text-slate-500 mt-1 italic">Horas de soporte Nivel 3 - Despliegue Cloud</p>
+</td>
+<td class="py-5 text-right font-medium">850.00</td>
+<td class="py-5 pl-4 text-right font-bold">30.600,00</td>
+</tr>
+<tr>
+<td class="py-5 text-center font-medium">05</td>
+<td class="py-5 px-4">
+<p class="font-bold">Módulos Extra de Automatización de Almacén</p>
+<p class="text-[10px] text-slate-500 mt-1 italic">API Integration Endpoints</p>
+</td>
+<td class="py-5 text-right font-medium">120.00</td>
+<td class="py-5 pl-4 text-right font-bold">21.600,00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Totals Section -->
+<div class="relative z-10 mt-10 border-t-2 border-slate-900 pt-8 flex justify-between">
+<div class="w-1/2">
+<div class="flex items-center gap-6">
+<div class="bg-slate-100 p-2 rounded-lg">
+<img alt="Fiscal QR Code" class="w-20 h-20 mix-blend-multiply" data-alt="Fiscal validation QR code for SENIAT verification" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByow446mLD7mWWYYDxeyBgcvzqMdcaho7x8I78cwTc8aUpEy8GbAvy5ufrl5fP80xUXqZhmAQfkWQzOjg_L2CSiuP6qguA8_2h6gxj06M3NHxli7RQBCoP7yfON0vfB2SBbLgntdnQE2v1JN-jSejlGwzVbn4uzz3Mj_N4dyE8ZpY87iRnp_pJV4QFdxNoiaRAhzGHhx9v-PiLtPiVbLD_zr626Z4jkw3K_o-2r2jx3oYdWgt7373udZbnfoK9uNu0G4aZmlIkj0M"/>
+</div>
+<div class="text-[9px] text-slate-400 max-w-[150px] italic leading-tight">
+                            Este documento cumple con las providencias del SENIAT. La autenticidad puede ser validada escaneando el código QR adjunto. IGTF aplicado según corresponda.
+                        </div>
+</div>
+</div>
+<div class="w-1/3 space-y-3">
+<div class="flex justify-between text-xs">
+<span class="text-slate-500 font-bold uppercase tracking-wider">Base Imponible</span>
+<span class="font-bold">156.600,00</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-slate-500 font-bold uppercase tracking-wider">I.V.A. (16%)</span>
+<span class="font-bold">25.056,00</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-slate-200">
+<span class="font-spartan font-bold text-sm uppercase tracking-tighter">Total General VES</span>
+<span class="font-spartan font-extrabold text-xl text-indigo-900">181.656,00</span>
+</div>
+<div class="flex justify-between text-[10px] text-slate-400 italic">
+<span>Ref. Tasa BCV (36.00)</span>
+<span>$ 5,046.00</span>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="mt-auto pt-10 text-center border-t border-slate-100 relative z-10">
+<p class="text-[8px] font-bold text-slate-400 uppercase tracking-[0.2em]">Zenith Obsidian ERP System • Powering Digital Transformation</p>
+</div>
+</div>
+</main>
+<!-- Contextual Floating Button (No Print) -->
+<div class="fixed bottom-8 right-8 no-print">
+<button class="bg-primary-container text-on-primary-container h-14 w-14 rounded-full flex items-center justify-center shadow-2xl active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</div>
+</body></html>

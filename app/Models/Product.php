@@ -1,0 +1,129 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Product extends Model
+{
+    protected $fillable = [
+        'unique_id',
+        'name',
+        'slug',
+        'sku',
+        'price',
+        'cost',
+        'stock',
+        'description',
+        'image',
+        'category_id',
+        'attributes',
+        'active',
+    ];
+
+    protected $casts = [
+        'price' => 'decimal:2',
+        'cost' => 'decimal:2',
+        'stock' => 'integer',
+        'active' => 'boolean',
+        'attributes' => 'array',
+    ];
+
+    /**
+     * Boot del modelo
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        // Generar unique_id al crear producto
+        static::creating(function ($product) {
+            if (empty($product->unique_id)) {
+                $product->unique_id = static::generateUniqueId();
+            }
+        });
+    }
+
+    /**
+     * Generar ID único de 16 dígitos
+     */
+    public static function generateUniqueId(): string
+    {
+        // Formato: AAAA + 6 hex + 6 dígitos = 16 caracteres
+        // Ejemplo: 2026A3F5B2123456
+        return sprintf(
+            '%04d%s%06d',
+            date('Y'), // Año (4 dígitos)
+            strtoupper(bin2hex(random_bytes(3))), // 6 caracteres hex aleatorios
+            random_int(100000, 999999) // 6 dígitos aleatorios
+        );
+    }
+
+    /**
+     * Obtener categoría del producto
+     */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * Obtener ítems de orden de este producto
+     */
+    public function orderItems(): HasMany
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+
+    /**
+     * Obtener todas las órdenes que contienen este producto
+     */
+    public function orders(): HasMany
+    {
+        return $this->hasManyThrough(Order::class, OrderItem::class);
+    }
+
+    /**
+     * Verificar si el producto tiene stock disponible
+     */
+    public function hasStock(int $quantity = 1): bool
+    {
+        return $this->stock >= $quantity;
+    }
+
+    /**
+     * Descontar stock del producto
+     */
+    public function decreaseStock(int $quantity): bool
+    {
+        if (!$this->hasStock($quantity)) {
+            return false;
+        }
+
+        $this->stock -= $quantity;
+
+        // Desactivar si no hay stock
+        if ($this->stock === 0) {
+            $this->active = false;
+        }
+
+        return $this->save();
+    }
+
+    /**
+     * Aumentar stock del producto
+     */
+    public function increaseStock(int $quantity): bool
+    {
+        $this->stock += $quantity;
+
+        // Activar si tenía stock 0 y ahora tiene
+        if ($this->stock > 0 && !$this->active) {
+            $this->active = true;
+        }
+
+        return $this->save();
+    }
+}

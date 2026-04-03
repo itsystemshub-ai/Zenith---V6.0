@@ -1,0 +1,26 @@
+{
+    "name": "rytdv/auth",
+    "description": "Authentication module for Radiadores y Tanques de Venezuela",
+    "type": "library",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "RYTDV\\Auth\\": "src/"
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0",
+        "laravel/breeze": "^2.0",
+        "laravel/sanctum": "^4.0",
+        "spatie/laravel-permission": "^6.0",
+        "rytdv/core": "*"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RYTDV\\Auth\\Providers\\AuthServiceProvider"
+            ]
+        }
+    }
+}

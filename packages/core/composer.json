@@ -1,0 +1,22 @@
+{
+    "name": "rytdv/core",
+    "description": "Core package for Radiadores y Tanques de Venezuela",
+    "type": "library",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "RYTDV\\Core\\": "src/"
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RYTDV\\Core\\Providers\\CoreServiceProvider"
+            ]
+        }
+    }
+}

@@ -1,0 +1,92 @@
+[
+    {
+        "name": "206 207 Dongfeng S30 Entrada",
+        "slug": "206-207-dongfeng-s30-entrada",
+        "sku": "PG-56542",
+        "image": "assets/wp-content/uploads/2022/07/PG-56542-1.1-3_resize=320%252C320&ssl=1_v=1758739663.png",
+        "category": "Tanque Rad Entrada",
+        "attributes": {
+            "tags": ["Peugeot"]
+        }
+    },
+    {
+        "name": "350Z Entrada",
+        "slug": "350z-entrada",
+        "sku": "NI-75747",
+        "image": "assets/wp-content/uploads/2025/09/NI-75747-3.1_resize=320%252C320&ssl=1_v=1759148331.png",
+        "category": "Tanque Rad Entrada",
+        "attributes": {
+            "tags": ["Nissan"]
+        }
+    },
+    {
+        "name": "4Runner V6 4.0 L (03-08) FJ Cruiser (Lateral) Entrada",
+        "slug": "4runner-v6-6-0-l-03-07-fj-cruiser-lateral-entrada",
+        "sku": "TY-6248",
+        "image": "assets/wp-content/uploads/2025/09/TY-6248-4.1_resize=320%252C320&ssl=1_v=1759148810.png",
+        "category": "Tanque Rad Entrada",
+        "attributes": {
+            "tags": ["Toyota"]
+        }
+    },
+    {
+        "name": "Radiador Chevrolet Aveo (Automático)",
+        "slug": "radiador-chevrolet-aveo-automatico",
+        "sku": "CH-AVEO-AT",
+        "image": "assets/wp-content/uploads/2022/07/PG-56542-1.1-3_resize=320%252C320&ssl=1_v=1758739663.png",
+        "category": "Radiadores",
+        "attributes": {
+            "tags": ["Chevrolet"]
+        }
+    },
+    {
+        "name": "Radiador Ford Fiesta Power / Max",
+        "slug": "radiador-ford-fiesta-power-max",
+        "sku": "FO-FIE-PM",
+        "image": "assets/wp-content/uploads/2025/08/RA-TY-650590-26-AT-2.1_resize=320%252C320&ssl=1_v=1755112669.png",
+        "category": "Radiadores",
+        "attributes": {
+            "tags": ["Ford"]
+        }
+    },
+    {
+        "name": "Radiador Toyota Corolla (2009-2014)",
+        "slug": "radiador-toyota-corolla-09-14",
+        "sku": "TY-COR-09",
+        "image": "assets/wp-content/uploads/2025/09/TY-6248-4.1_resize=320%252C320&ssl=1_v=1759148810.png",
+        "category": "Radiadores",
+        "attributes": {
+            "tags": ["Toyota"]
+        }
+    },
+     {
+        "name": "Tanque Mazda 3 (Salida)",
+        "slug": "tanque-mazda-3-salida",
+        "sku": "MZ-3-SAL",
+        "image": "assets/wp-content/uploads/2025/09/NI-75747-3.1_resize=320%252C320&ssl=1_v=1759148331.png",
+        "category": "Tanque Rad Salida",
+        "attributes": {
+            "tags": ["Mazda"]
+        }
+    },
+    {
+        "name": "Tapa Radiador 16 Libras Universal",
+        "slug": "tapa-radiador-16lbs",
+        "sku": "TP-16LBS",
+        "image": "assets/wp-content/uploads/2022/07/PG-56542-1.1-3_resize=320%252C320&ssl=1_v=1758739663.png",
+        "category": "Tapas de Radiador",
+        "attributes": {
+            "tags": ["Universal"]
+        }
+    },
+    {
+        "name": "4Runner V6 4.0L (03-08) Fj Cruiser (Automatico) Tanques Laterales",
+        "slug": "4runner-v6-4-0l-03-08-fj-cruiser-automatico-tanques-laterales",
+        "sku": "RA-TY-650590-26-AT",
+        "image": "assets/wp-content/uploads/2025/08/RA-TY-650590-26-AT-2.1_resize=320%252C320&ssl=1_v=1755112669.png",
+        "category": "Radiadores",
+        "attributes": {
+            "tags": ["Toyota"]
+        }
+    }
+]
