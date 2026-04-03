@@ -140,7 +140,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Módulos funcionales - ERP Zenith
     // Inventario
+    // Módulo Inventario
     Route::get('/modulos/inventario', [ModuloController::class, 'inventario'])->name('modulos.inventario');
+    Route::get('/modulos/inventario/reportes', [ModuloController::class, 'inventarioReportes'])->name('modulos.inventario.reportes');
+    Route::get('/modulos/inventario/movimientos', [ModuloController::class, 'movimientos'])->name('modulos.inventario.movimientos');
+    Route::get('/modulos/inventario/kardex/{productId?}', [ModuloController::class, 'kardex'])->name('modulos.inventario.kardex');
+    Route::get('/modulos/inventario/valoracion', [ModuloController::class, 'valoracion'])->name('modulos.inventario.valoracion');
+    Route::get('/modulos/inventario/ajustes', [ModuloController::class, 'ajustes'])->name('modulos.inventario.ajustes');
+
+    // Módulo Comercial
     Route::get('/modulos/inventario/reportes', [ModuloController::class, 'inventarioReportes'])->name('modulos.inventario.reportes');
 
     // Comercial / Ventas

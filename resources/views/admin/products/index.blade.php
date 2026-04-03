@@ -23,6 +23,21 @@
                         class="text-qsp-green-600">Productos</span></h1>
                 <p class="text-sm text-qsp-black-500 mt-0.5">Gestión completa de productos del catálogo</p>
             </div>
+
+            @php
+                $allProducts = \App\Models\Product::with('category')->latest()->get();
+                $totalProducts = $allProducts->count();
+                $skuCounts = $allProducts
+                    ->groupBy('sku')
+                    ->map(function ($items) {
+                        return $items->count();
+                    })
+                    ->filter(function ($count) {
+                        return $count > 1;
+                    });
+                $duplicateSkus = $skuCounts->keys()->toArray();
+            @endphp
+
             <div class="flex items-center gap-3">
                 <button type="button" onclick="document.getElementById('importModal').classList.remove('hidden')"
                     class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium flex items-center gap-2 shadow-md">
@@ -47,7 +62,7 @@
         </div>
 
         <!-- KPI Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
             <div class="bg-white rounded-xl shadow-md border border-qsp-green-100 p-6">
                 <div class="flex items-center gap-3 mb-3">
                     <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
@@ -55,7 +70,7 @@
                     </div>
                     <h4 class="font-semibold text-qsp-black-800">Total Productos</h4>
                 </div>
-                <p class="text-3xl font-bold text-blue-600">{{ \App\Models\Product::count() }}</p>
+                <p class="text-3xl font-bold text-blue-600">{{ $totalProducts }}</p>
                 <p class="text-xs text-qsp-black-500 mt-1">Productos registrados</p>
             </div>
 
@@ -66,7 +81,7 @@
                     </div>
                     <h4 class="font-semibold text-qsp-black-800">Activos</h4>
                 </div>
-                <p class="text-3xl font-bold text-green-600">{{ \App\Models\Product::where('active', true)->count() }}</p>
+                <p class="text-3xl font-bold text-green-600">{{ $allProducts->where('active', true)->count() }}</p>
                 <p class="text-xs text-qsp-black-500 mt-1">Productos publicados</p>
             </div>
 
@@ -77,8 +92,7 @@
                     </div>
                     <h4 class="font-semibold text-qsp-black-800">Stock Bajo</h4>
                 </div>
-                <p class="text-3xl font-bold text-orange-600">{{ \App\Models\Product::where('stock', '<=', 10)->count() }}
-                </p>
+                <p class="text-3xl font-bold text-orange-600">{{ $allProducts->where('stock', '<=', 10)->count() }}</p>
                 <p class="text-xs text-qsp-black-500 mt-1">Productos ≤ 10 unidades</p>
             </div>
 
@@ -89,9 +103,34 @@
                     </div>
                     <h4 class="font-semibold text-qsp-black-800">Sin Stock</h4>
                 </div>
-                <p class="text-3xl font-bold text-red-600">{{ \App\Models\Product::where('stock', 0)->count() }}</p>
+                <p class="text-3xl font-bold text-red-600">{{ $allProducts->where('stock', 0)->count() }}</p>
                 <p class="text-xs text-qsp-black-500 mt-1">Productos agotados</p>
             </div>
+
+            @if (count($duplicateSkus) > 0)
+                <div onclick="document.getElementById('duplicatesModal').classList.remove('hidden')"
+                    class="bg-yellow-50 rounded-xl shadow-md border border-yellow-200 p-6 cursor-pointer hover:bg-yellow-100 transition">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-yellow-200 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-yellow-700">warning</span>
+                        </div>
+                        <h4 class="font-semibold text-yellow-800">Duplicados</h4>
+                    </div>
+                    <p class="text-3xl font-bold text-yellow-700">{{ count($duplicateSkus) }}</p>
+                    <p class="text-xs text-yellow-600 mt-1">Códigos duplicados · Click para ver</p>
+                </div>
+            @else
+                <div class="bg-white rounded-xl shadow-md border border-qsp-green-100 p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-gray-400">check_circle</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-500">Sin Duplicados</h4>
+                    </div>
+                    <p class="text-3xl font-bold text-gray-400">0</p>
+                    <p class="text-xs text-gray-400 mt-1">Códigos únicos</p>
+                </div>
+            @endif
         </div>
 
         <!-- Tabla de Productos -->
@@ -174,157 +213,137 @@
                 <table class="w-full" id="productsTable">
                     <thead>
                         <tr class="border-b-2 border-qsp-green-200 bg-qsp-green-50">
-                            <th class="text-center py-3 px-2 text-sm font-bold text-qsp-black-700 w-10">
+                            <th class="text-center py-3 px-1 text-sm font-bold text-qsp-black-700 w-8">
                                 <input type="checkbox"
                                     class="bulk-checkbox-header w-4 h-4 text-qsp-green-600 rounded focus:ring-qsp-green-500"
                                     onchange="toggleSelectAll()" id="selectAllHeader">
                             </th>
-                            <th class="text-left py-3 px-2 text-sm font-bold text-qsp-black-700">N°</th>
-                            <th class="text-center py-3 px-2 text-sm font-bold text-qsp-black-700">FOTO</th>
-                            <th class="text-left py-3 px-2 text-sm font-bold text-qsp-black-700">Código</th>
-                            <th class="text-left py-3 px-2 text-sm font-bold text-qsp-black-700">Categoría</th>
-                            <th class="text-left py-3 px-2 text-sm font-bold text-qsp-black-700">Fabricante</th>
-                            <th class="text-left py-3 px-2 text-sm font-bold text-qsp-black-700">Marca</th>
-                            <th class="text-left py-3 px-2 text-sm font-bold text-qsp-black-700">Material</th>
-                            <th class="text-center py-3 px-2 text-sm font-bold text-qsp-black-700">Espesor</th>
-                            <th class="text-left py-3 px-2 text-sm font-bold text-qsp-black-700">Descripción</th>
-                            <th class="text-left py-3 px-2 text-sm font-bold text-qsp-black-700">Medidas</th>
-                            <th class="text-right py-3 px-2 text-sm font-bold text-qsp-black-700">Precio</th>
-                            <th class="text-center py-3 px-2 text-sm font-bold text-qsp-black-700">Stock</th>
-                            <th class="text-center py-3 px-2 text-sm font-bold text-qsp-black-700">Incorporación</th>
-                            <th class="text-center py-3 px-2 text-sm font-bold text-qsp-black-700">⋮</th>
+                            <th class="text-center py-3 px-1 text-xs font-bold text-qsp-black-700 w-10">N°</th>
+                            <th class="text-center py-3 px-1 text-xs font-bold text-qsp-black-700 w-12">FOTO</th>
+                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Código</th>
+                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Categoría</th>
+                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Fabricante</th>
+                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Marca</th>
+                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Material</th>
+                            <th class="text-center py-3 px-2 text-xs font-bold text-qsp-black-700">Espesor</th>
+                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Descripción</th>
+                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Medidas</th>
+                            <th class="text-right py-3 px-2 text-xs font-bold text-qsp-black-700">Precio</th>
+                            <th class="text-center py-3 px-2 text-xs font-bold text-qsp-black-700">Stock</th>
+                            <th class="text-center py-3 px-2 text-xs font-bold text-qsp-black-700">Incorporación</th>
+                            <th class="text-center py-3 px-1 text-xs font-bold text-qsp-black-700 w-10">⋮</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @php
-                            // Detectar SKUs duplicados
-                            $allProducts = \App\Models\Product::with('category')->latest()->get();
-                            $skuCounts = $allProducts
-                                ->groupBy('sku')
-                                ->map(function ($items) {
-                                    return $items->count();
-                                })
-                                ->filter(function ($count) {
-                                    return $count > 1;
-                                });
-                            $duplicateSkus = $skuCounts->keys()->toArray();
-                        @endphp
-
                         @forelse($allProducts as $index => $producto)
                             @php
                                 $isDuplicate = in_array($producto->sku, $duplicateSkus) && $producto->sku !== null;
                             @endphp
                             <tr class="border-b {{ $isDuplicate ? 'border-yellow-300 bg-yellow-50' : 'border-qsp-green-50' }} hover:bg-qsp-green-50 transition-colors"
                                 data-product-id="{{ $producto->id }}" data-sku="{{ $producto->sku }}">
-                                <td class="py-3 px-2 text-center">
+                                <td class="py-2 px-1 text-center">
                                     <input type="checkbox"
                                         class="bulk-checkbox w-4 h-4 text-qsp-green-600 rounded focus:ring-qsp-green-500"
                                         onchange="updateBulkCount()" data-id="{{ $producto->id }}">
                                 </td>
-                                <td class="py-3 px-2">
-                                    <span
-                                        class="text-sm font-semibold text-qsp-black-800 whitespace-nowrap">{{ $index + 1 }}</span>
+                                <td class="py-2 px-1 text-center">
+                                    <span class="text-xs font-semibold text-qsp-black-800">{{ $index + 1 }}</span>
                                 </td>
-                                <td class="py-3 px-2 text-center">
+                                <td class="py-2 px-1 text-center">
                                     @if ($producto->image)
                                         <img src="{{ asset('storage/' . $producto->image) }}"
-                                            alt="{{ $producto->name }}"
-                                            class="w-10 h-10 object-cover rounded-lg mx-auto flex-shrink-0">
+                                            alt="{{ $producto->name }}" class="w-8 h-8 object-cover rounded mx-auto">
                                     @else
                                         <div
-                                            class="w-10 h-10 bg-qsp-green-100 rounded-lg flex items-center justify-center mx-auto flex-shrink-0">
+                                            class="w-8 h-8 bg-qsp-green-100 rounded flex items-center justify-center mx-auto">
                                             <span
-                                                class="material-symbols-outlined text-qsp-green-600 text-sm">package</span>
+                                                class="material-symbols-outlined text-qsp-green-600 text-xs">package</span>
                                         </div>
                                     @endif
                                 </td>
-                                <td class="py-3 px-2">
-                                    <div class="flex items-center gap-2">
+                                <td class="py-2 px-2">
+                                    <div class="flex items-center gap-1">
                                         <span
-                                            class="text-sm font-mono text-qsp-black-800 whitespace-nowrap">{{ $producto->sku ?? 'N/A' }}</span>
+                                            class="text-xs font-mono text-qsp-black-800">{{ $producto->sku ?? 'N/A' }}</span>
                                         @if ($isDuplicate)
                                             <span class="material-symbols-outlined text-yellow-600 text-sm"
                                                 title="Código duplicado">warning</span>
                                         @endif
                                     </div>
                                 </td>
-                                <td class="py-3 px-2">
+                                <td class="py-2 px-2">
                                     <span
-                                        class="text-sm text-qsp-black-600 whitespace-nowrap">{{ $producto->category->name ?? 'General' }}</span>
+                                        class="text-xs text-qsp-black-600">{{ $producto->category->name ?? 'General' }}</span>
                                 </td>
-                                <td class="py-3 px-2">
+                                <td class="py-2 px-2">
                                     <span
-                                        class="text-sm text-qsp-black-600 whitespace-nowrap">{{ $producto->attributes['fabricante'] ?? 'N/A' }}</span>
+                                        class="text-xs text-qsp-black-600">{{ $producto->attributes['fabricante'] ?? 'N/A' }}</span>
                                 </td>
-                                <td class="py-3 px-2">
+                                <td class="py-2 px-2">
                                     <span
-                                        class="text-sm text-qsp-black-600 whitespace-nowrap">{{ $producto->attributes['marca'] ?? 'N/A' }}</span>
+                                        class="text-xs text-qsp-black-600">{{ $producto->attributes['marca'] ?? 'N/A' }}</span>
                                 </td>
-                                <td class="py-3 px-2">
+                                <td class="py-2 px-2">
                                     <span
-                                        class="text-sm text-qsp-black-600 whitespace-nowrap">{{ $producto->attributes['material'] ?? 'N/A' }}</span>
+                                        class="text-xs text-qsp-black-600">{{ $producto->attributes['material'] ?? 'N/A' }}</span>
                                 </td>
-                                <td class="py-3 px-2 text-center">
+                                <td class="py-2 px-2 text-center">
                                     <span
-                                        class="text-sm text-qsp-black-600 whitespace-nowrap">{{ $producto->attributes['espesor'] ?? 'N/A' }}</span>
+                                        class="text-xs text-qsp-black-600">{{ $producto->attributes['espesor'] ?? 'N/A' }}</span>
                                 </td>
-                                <td class="py-3 px-2 max-w-[200px]" title="{{ $producto->description }}">
+                                <td class="py-2 px-2">
                                     <span
-                                        class="text-sm text-qsp-black-600 block truncate">{{ Str::limit($producto->description ?? 'Sin descripción', 40) }}</span>
+                                        class="text-xs text-qsp-black-600">{{ $producto->description ?? 'Sin descripción' }}</span>
                                 </td>
-                                <td class="py-3 px-2 max-w-[120px]" title="{{ $producto->attributes['medidas'] }}">
+                                <td class="py-2 px-2">
                                     <span
-                                        class="text-sm text-qsp-black-600 block truncate whitespace-nowrap">{{ $producto->attributes['medidas'] ?? 'N/A' }}</span>
+                                        class="text-xs text-qsp-black-600">{{ $producto->attributes['medidas'] ?? 'N/A' }}</span>
                                 </td>
-                                <td class="py-3 px-2 text-right">
+                                <td class="py-2 px-2 text-right">
                                     <span
-                                        class="text-sm font-bold text-qsp-green-600 whitespace-nowrap">${{ number_format($producto->price ?? 0, 2) }}</span>
+                                        class="text-xs font-bold text-qsp-green-600">${{ number_format($producto->price ?? 0, 2) }}</span>
                                 </td>
-                                <td class="py-3 px-2 text-center">
+                                <td class="py-2 px-2 text-center">
                                     @if ($producto->stock == 0)
                                         <span
-                                            class="px-2 py-1 bg-red-100 text-red-700 text-xs font-semibold rounded-full whitespace-nowrap">0</span>
+                                            class="px-1.5 py-0.5 bg-red-100 text-red-700 text-xs font-semibold rounded-full">0</span>
                                     @elseif($producto->stock <= 10)
                                         <span
-                                            class="px-2 py-1 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full whitespace-nowrap">{{ $producto->stock }}</span>
+                                            class="px-1.5 py-0.5 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full">{{ $producto->stock }}</span>
                                     @else
                                         <span
-                                            class="px-2 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full whitespace-nowrap">{{ $producto->stock }}</span>
+                                            class="px-1.5 py-0.5 bg-green-100 text-green-700 text-xs font-semibold rounded-full">{{ $producto->stock }}</span>
                                     @endif
                                 </td>
-                                <td class="py-3 px-2 text-center">
+                                <td class="py-2 px-2 text-center">
                                     <span
-                                        class="text-xs text-qsp-black-500 whitespace-nowrap">{{ $producto->created_at->format('d/m/Y') }}</span>
+                                        class="text-xs text-qsp-black-500">{{ $producto->created_at->format('d/m/Y') }}</span>
                                 </td>
-                                <td class="py-3 px-2 text-center">
+                                <td class="py-2 px-1 text-center">
                                     <div class="relative" x-data="{ open: false }">
                                         <button @click="open = !open" @click.away="open = false"
-                                            class="p-2 text-qsp-black-500 hover:text-qsp-black-700 hover:bg-qsp-green-100 rounded transition">
-                                            <span class="material-symbols-outlined">more_vert</span>
+                                            class="p-1 text-qsp-black-500 hover:text-qsp-black-700 hover:bg-qsp-green-100 rounded transition">
+                                            <span class="material-symbols-outlined text-sm">more_vert</span>
                                         </button>
-
                                         <div x-show="open" x-cloak
-                                            class="absolute right-0 mt-1 w-48 bg-white rounded-lg shadow-lg border border-qsp-green-100 z-50">
+                                            class="absolute right-0 mt-1 w-44 bg-white rounded-lg shadow-lg border border-qsp-green-100 z-50">
                                             <div class="py-1">
                                                 <a href="{{ route('admin.products.show', $producto->id) }}"
-                                                    class="flex items-center gap-2 px-4 py-2 text-sm text-qsp-black-700 hover:bg-qsp-green-50 transition">
-                                                    <span class="material-symbols-outlined text-sm">visibility</span>
-                                                    Ver
+                                                    class="flex items-center gap-2 px-3 py-1.5 text-xs text-qsp-black-700 hover:bg-qsp-green-50 transition">
+                                                    <span class="material-symbols-outlined text-sm">visibility</span>Ver
                                                 </a>
                                                 <a href="{{ route('admin.products.edit', $producto->id) }}"
-                                                    class="flex items-center gap-2 px-4 py-2 text-sm text-qsp-black-700 hover:bg-blue-50 transition">
-                                                    <span class="material-symbols-outlined text-sm">edit</span>
-                                                    Editar
+                                                    class="flex items-center gap-2 px-3 py-1.5 text-xs text-qsp-black-700 hover:bg-blue-50 transition">
+                                                    <span class="material-symbols-outlined text-sm">edit</span>Editar
                                                 </a>
                                                 <form action="{{ route('admin.products.destroy', $producto->id) }}"
                                                     method="POST"
-                                                    onsubmit="return confirm('¿Está seguro de eliminar este producto? Este acción no se puede deshacer.');">
-                                                    @csrf
-                                                    @method('DELETE')
+                                                    onsubmit="return confirm('¿Está seguro de eliminar este producto?');">
+                                                    @csrf @method('DELETE')
                                                     <button type="submit"
-                                                        class="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition">
-                                                        <span class="material-symbols-outlined text-sm">delete</span>
-                                                        Eliminar
+                                                        class="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-red-600 hover:bg-red-50 transition">
+                                                        <span
+                                                            class="material-symbols-outlined text-sm">delete</span>Eliminar
                                                     </button>
                                                 </form>
                                             </div>
@@ -337,15 +356,102 @@
                                 <td colspan="15" class="py-8 text-center text-qsp-black-500">
                                     <span class="material-symbols-outlined text-4xl mb-2">inventory_2</span>
                                     <p>No hay productos registrados</p>
-                                    <button onclick="openModal('productModal')"
-                                        class="mt-3 px-4 py-2 bg-qsp-green-400 text-white rounded-lg hover:bg-qsp-green-600 transition text-sm">
-                                        Agregar primer producto
-                                    </button>
                                 </td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
+            </div>
+
+            <!-- Contador -->
+            <div class="flex items-center justify-between mt-4 pt-4 border-t border-qsp-green-100">
+                <div class="text-sm text-qsp-black-500">
+                    Mostrando {{ $totalProducts }} productos
+                </div>
+                <div class="text-sm text-qsp-black-500">
+                    @if (count($duplicateSkus) > 0)
+                        <span class="text-yellow-600 font-semibold">{{ count($duplicateSkus) }} códigos duplicados
+                            detectados</span>
+                    @else
+                        <span class="text-green-600">✓ Sin duplicados</span>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Duplicados -->
+    <div id="duplicatesModal"
+        class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[85vh] overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between p-5 border-b border-yellow-200 bg-yellow-50 flex-shrink-0">
+                <h3 class="text-lg font-bold text-yellow-800 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-yellow-600">warning</span>
+                    Códigos Duplicados ({{ count($duplicateSkus) }})
+                </h3>
+                <button onclick="document.getElementById('duplicatesModal').classList.add('hidden')"
+                    class="text-yellow-600 hover:text-yellow-800">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="overflow-y-auto flex-1 p-5">
+                <div class="space-y-4">
+                    @foreach ($duplicateSkus as $dupSku)
+                        @php
+                            $dupProducts = $allProducts->where('sku', $dupSku);
+                        @endphp
+                        <div class="border border-yellow-300 rounded-xl overflow-hidden">
+                            <div
+                                class="bg-yellow-50 px-4 py-2 border-b border-yellow-200 flex items-center justify-between">
+                                <span class="font-mono font-bold text-yellow-800">{{ $dupSku }}</span>
+                                <span class="text-xs text-yellow-600">{{ $dupProducts->count() }} registros
+                                    duplicados</span>
+                            </div>
+                            <div class="divide-y divide-yellow-100">
+                                @foreach ($dupProducts as $dupProduct)
+                                    <div class="flex items-center gap-4 px-4 py-3 hover:bg-yellow-50 transition">
+                                        <div
+                                            class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                            @if ($dupProduct->image)
+                                                <img src="{{ asset('storage/' . $dupProduct->image) }}"
+                                                    class="w-8 h-8 object-cover rounded">
+                                            @else
+                                                <span
+                                                    class="material-symbols-outlined text-yellow-600 text-sm">package</span>
+                                            @endif
+                                        </div>
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-sm font-medium text-qsp-black-800 truncate">
+                                                {{ $dupProduct->name }}</p>
+                                            <p class="text-xs text-qsp-black-500">
+                                                {{ $dupProduct->category->name ?? 'General' }} ·
+                                                {{ $dupProduct->attributes['marca'] ?? 'N/A' }}</p>
+                                        </div>
+                                        <span
+                                            class="text-xs text-qsp-black-500 flex-shrink-0">{{ $dupProduct->created_at->format('d/m/Y') }}</span>
+                                        <div class="flex items-center gap-1 flex-shrink-0">
+                                            <a href="{{ route('admin.products.edit', $dupProduct->id) }}"
+                                                class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition"
+                                                title="Editar">
+                                                <span class="material-symbols-outlined text-sm">edit</span>
+                                            </a>
+                                            <form action="{{ route('admin.products.destroy', $dupProduct->id) }}"
+                                                method="POST"
+                                                onsubmit="return confirm('¿Eliminar este producto duplicado?');">
+                                                @csrf @method('DELETE')
+                                                <button type="submit"
+                                                    class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition"
+                                                    title="Eliminar">
+                                                    <span class="material-symbols-outlined text-sm">delete</span>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
             </div>
         </div>
     </div>
@@ -376,7 +482,8 @@
                     <div class="flex items-start gap-2 p-3 bg-blue-50 border border-blue-200 rounded-lg">
                         <span class="material-symbols-outlined text-blue-600 text-sm mt-0.5">info</span>
                         <p class="text-xs text-blue-700">
-                            <strong>Columnas requeridas:</strong> Código, Categoría, Fabricante, Marca, Material, Espesor,
+                            <strong>Columnas requeridas:</strong> Código, Categoría, Fabricante, Marca, Material,
+                            Espesor,
                             Descripción, Medidas, Precio, Stock
                         </p>
                     </div>
@@ -484,7 +591,8 @@
                                                     alt="{{ $product->name }}" class="w-10 h-10 object-cover rounded">
                                             @endif
                                             <div>
-                                                <p class="text-sm font-semibold text-qsp-black-800">{{ $product->name }}
+                                                <p class="text-sm font-semibold text-qsp-black-800">
+                                                    {{ $product->name }}
                                                 </p>
                                                 @if ($product->stock <= 10 && $product->stock > 0)
                                                     <p class="text-xs text-orange-600">⚠️ Stock bajo</p>
@@ -616,14 +724,6 @@
     </div>
 
     <script>
-        // Evitar saltos de línea en todas las celdas de la tabla
-        document.addEventListener('DOMContentLoaded', function() {
-            const cells = document.querySelectorAll('#productsTable td, #productsTable th');
-            cells.forEach(cell => {
-                cell.style.whiteSpace = 'nowrap';
-            });
-        });
-
         function openModal(modalId) {
             const modal = document.getElementById(modalId);
             if (modal) modal.classList.remove('hidden');

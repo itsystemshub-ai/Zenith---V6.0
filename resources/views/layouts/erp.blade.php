@@ -82,7 +82,7 @@
                                 :class="open ? 'rotate-180' : ''">expand_more</span>
                         </button>
                         <div x-show="open" x-cloak x-transition
-                            class="absolute left-0 mt-1 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
+                            class="absolute left-0 mt-1 w-52 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
                             <a href="{{ route('admin.products.index') }}"
                                 class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
                                 <span
@@ -93,10 +93,35 @@
                                 <span
                                     class="material-symbols-outlined text-sm align-middle mr-2">category</span>Categorías
                             </a>
+                            <div class="border-t border-gray-100 my-1"></div>
                             <a href="{{ route('modulos.inventario') }}"
                                 class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
                                 <span
+                                    class="material-symbols-outlined text-sm align-middle mr-2">dashboard</span>Dashboard
+                            </a>
+                            <a href="{{ route('modulos.inventario.reportes') }}"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
+                                <span
                                     class="material-symbols-outlined text-sm align-middle mr-2">assessment</span>Reportes
+                            </a>
+                            <a href="{{ route('modulos.inventario.movimientos') }}"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
+                                <span
+                                    class="material-symbols-outlined text-sm align-middle mr-2">swap_horiz</span>Movimientos
+                            </a>
+                            <a href="{{ route('modulos.inventario.kardex') }}"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
+                                <span class="material-symbols-outlined text-sm align-middle mr-2">history</span>Kardex
+                            </a>
+                            <a href="{{ route('modulos.inventario.valoracion') }}"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
+                                <span
+                                    class="material-symbols-outlined text-sm align-middle mr-2">attach_money</span>Valoración
+                            </a>
+                            <a href="{{ route('modulos.inventario.ajustes') }}"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
+                                <span
+                                    class="material-symbols-outlined text-sm align-middle mr-2">edit_note</span>Ajustes
                             </a>
                         </div>
                     </div>

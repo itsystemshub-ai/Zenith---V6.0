@@ -154,12 +154,14 @@ class ProductController extends Controller
     {
         $deletedCount = Product::count();
 
-        foreach (Product::all() as $product) {
-            if ($product->image) {
-                Storage::disk('public')->delete($product->image);
-            }
-            $product->delete();
+        // Eliminar imágenes del storage antes de borrar la tabla
+        $images = Product::pluck('image')->filter()->toArray();
+        foreach ($images as $image) {
+            Storage::disk('public')->delete($image);
         }
+
+        // Eliminar todos los registros en una sola consulta (instantáneo)
+        \Illuminate\Support\Facades\DB::table('products')->truncate();
 
         return redirect()->route('admin.products.index')
             ->with('success', "✅ Se eliminaron {$deletedCount} productos. La tabla de productos ha sido limpiada completamente.");
