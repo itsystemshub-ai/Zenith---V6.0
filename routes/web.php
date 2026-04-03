@@ -81,6 +81,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/admin/products-bulk', [App\Http\Controllers\Admin\ProductController::class, 'bulkDestroy'])
         ->name('admin.products.bulk-destroy');
 
+    // Eliminar TODOS los productos (limpiar tabla)
+    Route::delete('/admin/products-truncate', [App\Http\Controllers\Admin\ProductController::class, 'truncate'])
+        ->name('admin.products.truncate');
+
     // Importar productos desde Excel
     Route::post('/admin/products/import', [App\Http\Controllers\Admin\ProductController::class, 'import'])
         ->name('admin.products.import');

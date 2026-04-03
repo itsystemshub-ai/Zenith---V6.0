@@ -88,6 +88,14 @@ class Order extends Model
     }
 
     /**
+     * Alias para orderItems (compatibilidad)
+     */
+    public function orderItems(): HasMany
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+
+    /**
      * Descontar inventario cuando se completa una orden
      */
     public function decreaseInventory(): void
