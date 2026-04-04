@@ -21,13 +21,6 @@
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <!-- Material Symbols -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-        rel="stylesheet" />
-
     <!-- Alpine.js x-cloak -->
     <style>
         [x-cloak] {
@@ -38,9 +31,10 @@
     @stack('styles')
 </head>
 
-<body class="font-sans antialiased bg-gray-50">
-    <!-- Header -->
-    <header class="bg-white shadow-md border-b-4 border-qsp-green-400 sticky top-0 z-50">
+<body class="font-sans antialiased bg-qsp-green-50/30 selection:bg-qsp-green-200">
+
+    <!-- Header Premium -->
+    <header class="glass-panel sticky top-0 z-50 border-b-2 border-qsp-green-400/30">
         <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <div class="flex justify-between items-center">
                 <!-- Logo LA CIMA -->
@@ -138,10 +132,11 @@
         @yield('content')
     </main>
 
-    <!-- Footer -->
+    <!-- Footer Premium -->
     <footer
-        class="bg-gradient-to-br from-qsp-black-900 via-qsp-black-800 to-qsp-black-900 text-white py-12 mt-16 border-t-4 border-qsp-green-400">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        class="bg-qsp-black-950 text-white py-16 mt-24 border-t-2 border-qsp-green-400/50 relative overflow-hidden">
+        <div class="absolute inset-0 bg-linear-to-br from-qsp-green-400/5 to-transparent pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <!-- Logo & Info Fiscal -->
                 <div class="md:col-span-2">
@@ -155,7 +150,7 @@
                     <div class="flex space-x-4">
                         <!-- Instagram -->
                         <a href="https://www.instagram.com/mayorderepuestoslacima" target="_blank"
-                            class="w-10 h-10 bg-gradient-to-br from-purple-500 via-pink-500 to-orange-500 rounded-full flex items-center justify-center hover:scale-110 transition transform shadow-lg">
+                            class="w-10 h-10 bg-linear-to-br from-purple-500 via-pink-500 to-orange-500 rounded-full flex items-center justify-center hover:scale-110 transition transform shadow-lg">
                             <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
                                 <path
                                     d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z" />

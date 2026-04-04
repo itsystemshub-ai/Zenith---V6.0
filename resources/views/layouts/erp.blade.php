@@ -19,12 +19,9 @@
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- Material Symbols -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-        rel="stylesheet" />
+
+
 
     <!-- Alpine.js x-cloak -->
     <style>
@@ -48,9 +45,10 @@
     @stack('styles')
 </head>
 
-<body class="font-sans antialiased bg-gray-50 flex flex-col min-h-screen">
-    <!-- Header Superior -->
-    <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50 h-16">
+<body class="font-sans antialiased bg-qsp-green-50/30 flex flex-col min-h-screen text-qsp-black-900 selection:bg-qsp-green-200">
+
+    <!-- Header Superior Premium -->
+    <header class="glass-panel sticky top-0 z-50 h-16 border-b border-qsp-green-200/50">
         <nav class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 h-full">
             <div class="flex justify-between items-center h-full">
                 <!-- Logo -->
@@ -291,10 +289,11 @@
         </div>
     </main>
 
-    <!-- Footer ERP -->
+    <!-- Footer ERP Premium -->
     <footer
-        class="bg-gradient-to-br from-qsp-black-900 via-qsp-black-800 to-qsp-black-900 text-white py-8 border-t-4 border-qsp-green-400">
-        <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8">
+        class="bg-qsp-black-950 text-white py-10 border-t-2 border-qsp-green-400/50 relative overflow-hidden mt-auto">
+        <div class="absolute inset-0 bg-linear-to-br from-qsp-green-400/5 to-transparent pointer-events-none"></div>
+        <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Logo & Info -->
                 <div>
@@ -384,11 +383,7 @@
                 if (isIOS) {
                     alert(
                         'Para instalar en iOS:\n1. Toca el botón compartir (↑)\n2. Selecciona "Añadir a la pantalla de inicio"'
-<<<<<<< Updated upstream
-                    );
-=======
                         );
->>>>>>> Stashed changes
                 } else {
                     alert('La instalación está disponible solo en navegadores compatibles (Chrome/Edge en desktop)');
                 }

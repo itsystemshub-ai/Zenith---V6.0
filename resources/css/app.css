@@ -1,194 +1,125 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-/* ========================================
-   DESIGN SYSTEM - ERP ZENITH
-   Basado en Paleta QSP - Quality Sealing Products
-   Logo: "Logo QSP - color.png"
-   ======================================== */
+@theme {
+    /* Fonts */
+    --font-sans: "League Spartan", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "League Spartan", sans-serif;
 
-:root {
-    /* ========================================
-       COLORES CORPORATIVOS QSP
-       ======================================== */
+    /* QSP Color Palette & Aliases */
+    --color-qsp-green-50: #f8fcf4;
+    --color-qsp-green-100: #f0f9e8;
+    --color-qsp-green-200: #e0f3d0;
+    --color-qsp-green-300: #c9e8a8;
+    --color-qsp-green-400: #a4d65e;
+    --color-qsp-green-500: #8fc44a;
+    --color-qsp-green-600: #77a33d;
+    --color-qsp-green-700: #5f8231;
+    --color-qsp-green-800: #4a6626;
+    --color-qsp-green-900: #3d5420;
+    --color-qsp-green-950: #1f2f12;
 
-    /* Verde Lima QSP - Color Principal */
-    --qsp-green-50: #f8fcf4;
-    --qsp-green-100: #f0f9e8;
-    --qsp-green-200: #e0f3d0;
-    --qsp-green-300: #c9e8a8;
-    --qsp-green-400: #a4d65e; /* Verde Lima QSP - Principal */
-    --qsp-green-500: #8fc44a;
-    --qsp-green-600: #77a33d;
-    --qsp-green-700: #5f8231;
-    --qsp-green-800: #4a6626;
-    --qsp-green-900: #3d5420;
-    --qsp-green-950: #1f2f12;
+    /* Legacy Variable Aliases (Required for var() calls in app.css) */
+    --qsp-green-50: var(--color-qsp-green-50);
+    --qsp-green-400: var(--color-qsp-green-400);
+    --qsp-green-500: var(--color-qsp-green-500);
+    --qsp-green-600: var(--color-qsp-green-600);
+    --qsp-black-900: var(--color-qsp-black-900);
+    --qsp-black-950: var(--color-qsp-black-950);
 
-    /* Negro QSP */
-    --qsp-black: #000000;
-    --qsp-black-50: #f9f9f9;
-    --qsp-black-100: #e8e8e8;
-    --qsp-black-200: #d1d1d1;
-    --qsp-black-300: #b0b0b0;
-    --qsp-black-400: #8a8a8a;
-    --qsp-black-500: #666666;
-    --qsp-black-600: #525252;
-    --qsp-black-700: #424242;
-    --qsp-black-800: #333333;
-    --qsp-black-900: #1a1a1a;
-    --qsp-black-950: #0d0d0d;
+    --color-qsp-black-50: #f9f9f9;
+    --color-qsp-black-100: #e8e8e8;
+    --color-qsp-black-200: #d1d1d1;
+    --color-qsp-black-300: #b0b0b0;
+    --color-qsp-black-400: #8a8a8a;
+    --color-qsp-black-500: #666666;
+    --color-qsp-black-600: #525252;
+    --color-qsp-black-700: #424242;
+    --color-qsp-black-800: #333333;
+    --color-qsp-black-900: #1a1a1a;
+    --color-qsp-black-950: #0d0d0d;
 
-    /* Gris QSP - Degradado */
-    --qsp-gray-50: #fafafa;
-    --qsp-gray-100: #f5f5f5;
-    --qsp-gray-200: #e5e5e5;
-    --qsp-gray-300: #d4d4d4;
-    --qsp-gray-400: #a3a3a3;
-    --qsp-gray-500: #737373;
-    --qsp-gray-600: #525252;
-    --qsp-gray-700: #404040;
-    --qsp-gray-800: #262626;
-    --qsp-gray-900: #171717;
-    --qsp-gray-950: #0a0a0a;
-
-    /* ========================================
-       DESIGN SYSTEM ERP ZENITH
-       ======================================== */
-
-    /* Primary - Basado en Verde QSP */
-    --color-primary-50: var(--qsp-green-50);
-    --color-primary-100: var(--qsp-green-100);
-    --color-primary-200: var(--qsp-green-200);
-    --color-primary-300: var(--qsp-green-300);
-    --color-primary-400: var(--qsp-green-400);
-    --color-primary-500: var(--qsp-green-500);
-    --color-primary-600: var(--qsp-green-600);
-    --color-primary-700: var(--qsp-green-700);
-    --color-primary-800: var(--qsp-green-800);
-    --color-primary-900: var(--qsp-green-900);
-
-    /* Secondary - Basado en Gris QSP */
-    --color-secondary-50: var(--qsp-gray-50);
-    --color-secondary-100: var(--qsp-gray-100);
-    --color-secondary-200: var(--qsp-gray-200);
-    --color-secondary-300: var(--qsp-gray-300);
-    --color-secondary-400: var(--qsp-gray-400);
-    --color-secondary-500: var(--qsp-gray-500);
-    --color-secondary-600: var(--qsp-gray-600);
-    --color-secondary-700: var(--qsp-gray-700);
-    --color-secondary-800: var(--qsp-gray-800);
-    --color-secondary-900: var(--qsp-gray-900);
-
-    /* Warning - Naranja */
-    --color-warning-50: #fff7ed;
-    --color-warning-100: #ffedd5;
-    --color-warning-200: #fed7aa;
-    --color-warning-300: #fdba74;
-    --color-warning-400: #fb923c;
-    --color-warning-500: #f97316;
-    --color-warning-600: #ea580c;
-    --color-warning-700: #c2410c;
-    --color-warning-800: #9a3412;
-    --color-warning-900: #7c2d12;
-
-    /* Success - Verde */
-    --color-success-50: #f0fdf4;
-    --color-success-100: #dcfce7;
-    --color-success-200: #bbf7d0;
-    --color-success-300: #86efac;
-    --color-success-400: #4ade80;
-    --color-success-500: #22c55e;
-    --color-success-600: #16a34a;
-    --color-success-700: #15803d;
-    --color-success-800: #166534;
-    --color-success-900: #14532d;
-
-    /* Error - Rojo */
-    --color-error-50: #fef2f2;
-    --color-error-100: #fee2e2;
-    --color-error-200: #fecaca;
-    --color-error-300: #fca5a5;
-    --color-error-400: #f87171;
-    --color-error-500: #ef4444;
-    --color-error-600: #dc2626;
-    --color-error-700: #b91c1c;
-    --color-error-800: #991b1b;
-    --color-error-900: #7f1d1d;
-
-    /* Neutral Colors */
+    /* Semantic Mappings - Zenith Premium */
     --color-surface: #ffffff;
-    --color-surface-elevated: #f8fcf4;
-    --color-surface-container: #f5f7f3;
-    --color-surface-container-high: #e8ece3;
-    --color-surface-container-low: #fafbf9;
-    --color-on-surface: #0d0d0d;
-    --color-on-surface-variant: #525252;
-    --color-outline: #d4d4d4;
-    --color-outline-variant: #e5e5e5;
+    --color-on-surface: var(--color-qsp-black-900);
+    --color-on-surface-variant: var(--color-qsp-black-600);
+    --color-surface-container: var(--color-qsp-green-50);
+    --color-surface-container-high: var(--color-qsp-green-100);
+    --color-outline: var(--color-qsp-black-200);
+    --color-outline-variant: var(--color-qsp-black-100);
 
-    /* Typography */
-    --font-family-primary: "League Spartan", sans-serif;
-    --font-family-secondary: "League Spartan", sans-serif;
-    --font-family-mono: "JetBrains Mono", monospace;
+    --color-primary-50: var(--color-qsp-green-50);
+    --color-primary-100: var(--color-qsp-green-100);
+    --color-primary-400: var(--color-qsp-green-400);
+    --color-primary-500: var(--color-qsp-green-500);
+    --color-primary-600: var(--color-qsp-green-600);
+    --color-primary-700: var(--color-qsp-green-700);
 
-    /* Spacing Scale */
+    /* Spacing & Sizes */
     --space-xs: 0.25rem;
     --space-sm: 0.5rem;
     --space-md: 1rem;
     --space-lg: 1.5rem;
-    --space-xl: 2rem;
-    --space-2xl: 3rem;
-    --space-3xl: 4rem;
+    --space-xl: 3rem;
 
-    /* Border Radius */
-    --radius-sm: 0.375rem;
-    --radius-md: 0.5rem;
-    --radius-lg: 0.75rem;
+    /* Spacing & Borders */
+    --radius-card: 1rem;
     --radius-xl: 1rem;
-    --radius-2xl: 1.5rem;
+    --radius-lg: 0.75rem;
     --radius-full: 9999px;
 
-    /* Shadows */
-    --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-    --shadow-md:
-        0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg:
-        0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    --shadow-xl:
-        0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    /* Custom Shadows - Zenith Premium */
     --shadow-glow: 0 0 20px rgba(164, 214, 94, 0.3);
     --shadow-glow-lg: 0 0 40px rgba(164, 214, 94, 0.4);
+    --shadow-elevated: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
 
     /* Transitions */
-    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-slower: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 0.3s ease;
+    --transition-fast: 0.15s ease;
+    --transition-slow: 0.5s ease;
+    --transition-slower: 0.8s ease;
 
-    /* Z-Index Scale */
-    --z-dropdown: 1000;
-    --z-sticky: 1020;
-    --z-fixed: 1030;
-    --z-modal-backdrop: 1040;
-    --z-modal: 1050;
-    --z-popover: 1060;
-    --z-tooltip: 1070;
+    /* Keyframes for Advanced Animations */
+    @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes slide-up {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
 }
+
+/* ========================================
+   ADVANCED UTILITIES (Tailwind 4)
+   ======================================== */
+
+@layer utilities {
+    .glass-panel {
+        @apply bg-white/80 backdrop-blur-md border border-qsp-green-100/50 shadow-md;
+    }
+
+    .premium-card {
+        @apply bg-white rounded-card border border-qsp-black-100 shadow-elevated transition-all duration-300 hover:shadow-glow hover:-translate-y-1;
+    }
+
+    .bg-qsp-gradient {
+        background: linear-gradient(135deg, var(--color-qsp-green-400) 0%, var(--color-qsp-green-600) 100%);
+    }
+}
+
 
 /* ========================================
    BASE STYLES
    ======================================== */
 
 * {
-    font-family: var(--font-family-primary);
+    font-family: var(--font-sans);
 }
 
 body {
-    font-family: var(--font-family-primary);
+    font-family: var(--font-sans);
     font-weight: 400;
     line-height: 1.6;
     color: var(--color-on-surface);
@@ -207,7 +138,7 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: var(--font-family-primary);
+    font-family: var(--font-sans);
     font-weight: 700;
     line-height: 1.2;
     color: var(--color-on-surface);

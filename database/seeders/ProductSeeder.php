@@ -335,6 +335,15 @@ class ProductSeeder extends Seeder
             // RADIADORES ALUMINIO
             ['name' => 'Radiador de Aluminio Toyota Corolla', 'category' => 'RADIADORES ALUMINIO', 'price' => 220.00, 'stock' => 8, 'description' => 'Radiador de aluminio de alta eficiencia para Toyota Corolla.'],
             ['name' => 'Radiador de Aluminio Nissan Sentra', 'category' => 'RADIADORES ALUMINIO', 'price' => 235.00, 'stock' => 6, 'description' => 'Radiador de aluminio para Nissan Sentra.'],
+
+            // SELLADO QSP (PREMIUM)
+            ['name' => 'Retén Cigüeñal Delantero QSP-7734', 'category' => 'ESTOPERA CIGÜEÑAL', 'price' => 12.50, 'stock' => 100, 'description' => 'Retén de cigüeñal premium QSP con tecnología de sellado dual.'],
+            ['name' => 'Retén Cigüeñal Trasero QSP-8821', 'category' => 'ESTOPERA CIGÜEÑAL TRASERA', 'price' => 18.75, 'stock' => 85, 'description' => 'Sello de aceite trasero de alto rendimiento. Material: Poliacrilato.'],
+            ['name' => 'Sello de Válvula Viton QSP-SV16 (Set 16pcs)', 'category' => 'GORROS DE VÁLVULAS', 'price' => 24.00, 'stock' => 150, 'description' => 'Juego de sellos de válvula fabricados en Viton original para alta temperatura.'],
+            ['name' => 'Full Gasket Set Toyota 4Runner 4.0L QSP-K99', 'category' => 'KITS DE CARETA', 'price' => 145.00, 'stock' => 25, 'description' => 'Kit completo de empacaduras QSP para motor 1GR-FE. Incluye sellos y retenes.'],
+            ['name' => 'Empacadura de Cámara MLS Toyota Hilux QSP-HG101', 'category' => 'EMPACADURA CULATA', 'price' => 45.00, 'stock' => 60, 'description' => 'Empacadura de culata multi-lámina de acero (MLS). Máxima compresión.'],
+            ['name' => 'O-Ring Injector Kit QSP-ORK200', 'category' => 'O-RINGS', 'price' => 1.50, 'stock' => 1000, 'description' => 'Microsellos de inyectores en nitrilo de alta calidad.'],
+            ['name' => 'Estopera Árbol de Levas QSP-CAM01', 'category' => 'ESTOPERA ÁRBOL LEVAS', 'price' => 7.80, 'stock' => 200, 'description' => 'Estopera de eje de levas con labios de nitrilo reforzado.'],
         ];
 
         foreach ($productos as $producto) {

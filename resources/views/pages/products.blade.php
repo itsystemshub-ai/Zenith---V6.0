@@ -4,83 +4,75 @@
 
 @section('content')
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" x-data="productFilter()">
+        <!-- Advanced Visuals: Floating Stats / Glow -->
+        <div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-qsp-green-400/20 blur-3xl pointer-events-none animate-pulse"></div>
+
         <!-- Header -->
-        <div class="text-center mb-8">
-            <h1 class="text-3xl font-bold text-qsp-black-800 mb-2">Nuestros Productos</h1>
-            <p class="text-qsp-black-600">Encuentra el repuesto perfecto para tu vehículo</p>
+        <div class="relative text-center mb-12 animate-fade-in">
+            <span class="inline-block px-4 py-1.5 mb-4 text-[10px] font-black tracking-widest text-qsp-green-600 bg-qsp-green-100 rounded-full uppercase">Catálogo Maestro</span>
+            <h1 class="text-4xl md:text-5xl font-black text-qsp-black-900 mb-4 tracking-tighter">Nuestros <span class="text-qsp-green-500">Productos</span></h1>
+            <p class="text-qsp-black-500 max-w-2xl mx-auto text-lg leading-relaxed font-medium">Soluciones integrales en sellado y repuestos automotrices con calidad QSP garantizada.</p>
         </div>
 
-        <!-- Filtros Inteligentes (Estilo Imagen) -->
-        <div class="bg-white rounded-xl shadow-lg p-6 mb-8 border border-qsp-green-100">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Columna Izquierda -->
-                <div class="space-y-4">
-                    <!-- CÓDIGO -->
-                    <div class="flex items-center gap-2">
-                        <label
-                            class="w-24 font-bold text-qsp-black-700 text-sm bg-qsp-green-100 px-3 py-1 rounded text-center">CÓDIGO</label>
-                        <input type="text" x-model="filters.codigo" placeholder="..."
-                            class="flex-1 border-b-2 border-qsp-black-300 focus:border-qsp-green-500 outline-none py-1 bg-transparent text-sm">
-                    </div>
-                    <!-- CATEGORÍA 1 -->
-                    <div class="flex items-center gap-2">
-                        <label
-                            class="w-24 font-bold text-qsp-black-700 text-sm bg-qsp-green-100 px-3 py-1 rounded text-center">CATEGORÍA
-                            1</label>
-                        <select x-model="filters.categoria1"
-                            class="flex-1 border-b-2 border-qsp-black-300 focus:border-qsp-green-500 outline-none py-1 bg-transparent text-sm">
-                            <option value="">Todas</option>
-                            @foreach ($categories as $cat)
-                                <option value="{{ $cat->name }}">{{ $cat->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <!-- CATEGORÍA 2 -->
-                    <div class="flex items-center gap-2">
-                        <label
-                            class="w-24 font-bold text-qsp-black-700 text-sm bg-qsp-green-100 px-3 py-1 rounded text-center">CATEGORÍA
-                            2</label>
-                        <select x-model="filters.categoria2"
-                            class="flex-1 border-b-2 border-qsp-black-300 focus:border-qsp-green-500 outline-none py-1 bg-transparent text-sm">
-                            <option value="">Todas</option>
-                            @foreach ($categories as $cat)
-                                <option value="{{ $cat->name }}">{{ $cat->name }}</option>
-                            @endforeach
-                        </select>
+        <!-- Filtros Premium (Glassmorphism) -->
+        <div class="glass-panel rounded-3xl p-8 mb-12 border border-qsp-green-200/30 shadow-glow/5 relative overflow-hidden group">
+            <div class="absolute inset-0 bg-linear-to-br from-qsp-green-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end relative z-10">
+                <!-- Buscador Principal -->
+                <div class="md:col-span-5">
+                    <label class="flex items-center gap-2 text-[10px] font-black text-qsp-black-400 uppercase tracking-widest mb-3">
+                        <span class="material-symbols-outlined text-sm">search</span>
+                        Búsqueda Inteligente
+                    </label>
+                    <div class="relative">
+                        <input type="text" x-model="search" placeholder="Buscar por SKU, Nombre o Descripción..."
+                            class="w-full bg-white/40 border-b-2 border-qsp-black-200 focus:border-qsp-green-400 p-3 pl-2 outline-hidden transition-all placeholder:text-qsp-black-300 font-medium">
+                        <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-qsp-green-500 transition-all duration-500 group-focus-within:w-full"></div>
                     </div>
                 </div>
-                <!-- Columna Derecha -->
-                <div class="space-y-4">
-                    <!-- FABRICANTE -->
-                    <div class="flex items-center gap-2">
-                        <label
-                            class="w-24 font-bold text-qsp-black-700 text-sm bg-qsp-green-100 px-3 py-1 rounded text-center">FABRICANTE</label>
-                        <input type="text" x-model="filters.fabricante" placeholder="..."
-                            class="flex-1 border border-qsp-outline bg-white py-1 bg-transparent text-sm rounded px-3 focus:border-qsp-green-500 outline-none">
-                    </div>
-                    <!-- MARCA -->
-                    <div class="flex items-center gap-2">
-                        <label
-                            class="w-24 font-bold text-qsp-black-700 text-sm bg-qsp-green-100 px-3 py-1 rounded text-center">MARCA</label>
-                        <input type="text" x-model="filters.marca" placeholder="..."
-                            class="flex-1 border border-qsp-outline bg-white py-1 bg-transparent text-sm rounded px-3 focus:border-qsp-green-500 outline-none">
-                    </div>
-                    <!-- DESCRIPCIÓN -->
-                    <div class="flex items-center gap-2">
-                        <label
-                            class="w-24 font-bold text-qsp-black-700 text-sm bg-qsp-green-100 px-3 py-1 rounded text-center">DESCRIPCIÓN</label>
-                        <input type="text" x-model="filters.descripcion" placeholder="..."
-                            class="flex-1 border border-qsp-outline bg-white py-1 bg-transparent text-sm rounded px-3 focus:border-qsp-green-500 outline-none">
-                    </div>
-                    <!-- MEDIDAS -->
-                    <div class="flex items-center gap-2">
-                        <label
-                            class="w-24 font-bold text-qsp-black-700 text-sm bg-qsp-green-100 px-3 py-1 rounded text-center">MEDIDAS</label>
-                        <input type="text" x-model="filters.medidas" placeholder="..."
-                            class="flex-1 border border-qsp-outline bg-white py-1 bg-transparent text-sm rounded px-3 focus:border-qsp-green-500 outline-none">
-                    </div>
+
+                <!-- Categoría -->
+                <div class="md:col-span-3">
+                    <label class="flex items-center gap-2 text-[10px] font-black text-qsp-black-400 uppercase tracking-widest mb-3">
+                        <span class="material-symbols-outlined text-sm">category</span>
+                        Categoría
+                    </label>
+                    <select x-model="category"
+                        class="w-full bg-white/40 border-b-2 border-qsp-black-200 focus:border-qsp-green-400 p-3 outline-hidden transition-all cursor-pointer font-medium appearance-none">
+                        <option value="">Todas las Familias</option>
+                        @foreach ($categories as $cat)
+                            <option value="{{ $cat->name }}">{{ $cat->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <!-- Marca -->
+                <div class="md:col-span-2">
+                    <label class="flex items-center gap-2 text-[10px] font-black text-qsp-black-400 uppercase tracking-widest mb-3">
+                        <span class="material-symbols-outlined text-sm">directions_car</span>
+                        Marca
+                    </label>
+                    <select x-model="marca"
+                        class="w-full bg-white/40 border-b-2 border-qsp-black-200 focus:border-qsp-green-400 p-3 outline-hidden transition-all cursor-pointer font-medium appearance-none">
+                        <option value="">Cualquier Marca</option>
+                        @foreach ($marcas as $m)
+                            <option value="{{ $m }}">{{ $m }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <!-- Botón de Limpieza -->
+                <div class="md:col-span-2">
+                    <button @click="resetFilters()"
+                        class="w-full bg-qsp-black-900 text-white rounded-xl py-3 px-4 flex items-center justify-center gap-2 hover:bg-qsp-green-600 transition-all hover:shadow-lg active:scale-95 font-bold text-xs">
+                        <span class="material-symbols-outlined text-sm">filter_list_off</span>
+                        Limpiar
+                    </button>
                 </div>
             </div>
+        </div>
+
+
         </div>
     </div>
 
@@ -114,9 +106,9 @@
         </div>
     </div>
 
-    <!-- Productos Grid (Vista Cuadrícula) -->
-    <div x-show="viewMode === 'grid'" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-        @forelse($products as $product)
+    <!-- Productos Grid (Vista Cuadrícula Premium) -->
+    <div x-show="viewMode === 'grid'" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        @foreach($products as $product)
             <div x-show="isVisible({{ json_encode([
                 'sku' => $product->sku,
                 'category' => $product->category?->name,
@@ -125,45 +117,75 @@
                 'descripcion' => $product->description,
                 'medidas' => $product->attributes['medidas'] ?? '',
             ]) }})"
-                class="product-card bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition border border-qsp-green-100">
-                <a href="{{ route('products.show', $product->slug) }}">
-                    <div class="h-40 bg-gray-100 flex items-center justify-center overflow-hidden">
+                x-transition:enter="transition ease-out duration-300"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                class="premium-card group">
+                <a href="{{ route('products.show', $product->slug) }}" class="block">
+                    <div class="h-44 bg-qsp-green-50/50 flex items-center justify-center overflow-hidden relative">
+                        <!-- Badge de Categoría -->
+                        @if($product->category)
+                            <span class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[10px] font-bold px-2 py-0.5 rounded-full text-qsp-black-700 shadow-sm z-10 border border-qsp-green-100">
+                                {{ $product->category->name }}
+                            </span>
+                        @endif
+
                         @if ($product->image)
                             <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
-                                class="w-full h-full object-cover hover:scale-110 transition-transform">
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                         @else
                             <div class="text-center p-4">
-                                <span class="material-symbols-outlined text-5xl text-gray-300">package</span>
+                                <span class="material-symbols-outlined text-6xl text-qsp-green-300 group-hover:scale-110 transition-transform duration-500">package_2</span>
                             </div>
                         @endif
+
+                        <!-- Overlay Brillo -->
+                        <div class="absolute inset-0 bg-linear-to-tr from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     </div>
-                    <div class="p-3">
-                        <h3 class="font-semibold text-qsp-black-800 mb-1 text-sm truncate">{{ $product->name }}</h3>
-                        <p class="text-xs text-qsp-black-500 mb-1">{{ $product->category?->name ?? 'Sin categoría' }}
-                        </p>
-                        @if ($product->price)
-                            <p class="text-lg font-bold text-qsp-green-600 mb-2">
-                                ${{ number_format($product->price, 2) }}</p>
-                        @endif
-                        @if ($product->stock > 0)
-                            <p class="text-xs text-green-600 font-medium">✓ {{ $product->stock }} disponibles</p>
-                        @else
-                            <p class="text-xs text-red-600 font-medium">✕ Agotado</p>
-                        @endif
+                    <div class="p-4 bg-linear-to-b from-white to-qsp-green-50/20">
+                        <div class="flex flex-col gap-1 mb-3">
+                            <span class="text-[10px] font-mono text-qsp-black-400 uppercase leading-none">{{ $product->sku }}</span>
+                            <h3 class="font-bold text-qsp-black-900 group-hover:text-qsp-green-600 transition-colors text-sm line-clamp-2 leading-tight h-10">{{ $product->name }}</h3>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-auto">
+                             @if ($product->price)
+                                <div class="flex flex-col">
+                                    <span class="text-[10px] text-qsp-black-400 font-bold uppercase leading-none">Precio</span>
+                                    <p class="text-xl font-black text-qsp-black-900 tracking-tighter">
+                                        ${{ number_format($product->price, 2) }}
+                                    </p>
+                                </div>
+                            @endif
+                            <div @click.prevent="alert('Agregado al carrito')" class="w-8 h-8 bg-qsp-black-900 text-white rounded-lg flex items-center justify-center hover:bg-qsp-green-500 transition-colors shadow-lg cursor-pointer">
+                                <span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-t border-qsp-green-100 flex items-center justify-between">
+                            @if ($product->stock > 0)
+                                <span class="flex items-center gap-1 text-[10px] text-qsp-green-600 font-bold">
+                                    <span class="w-1.5 h-1.5 bg-qsp-green-500 rounded-full animate-pulse"></span>
+                                    DISPONIBLE
+                                </span>
+                            @else
+                                <span class="flex items-center gap-1 text-[10px] text-red-500 font-bold">
+                                    <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+                                    AGOTADO
+                                </span>
+                            @endif
+                            <span class="text-[9px] text-qsp-black-400 font-medium">{{ $product->attributes['marca'] ?? '' }}</span>
+                        </div>
                     </div>
                 </a>
             </div>
-        @empty
-            <div class="col-span-full text-center py-12">
-                <span class="material-symbols-outlined text-6xl text-gray-300 mb-4">inventory_2</span>
-                <p class="text-qsp-black-500 text-lg">No se encontraron productos disponibles</p>
-            </div>
-        @endforelse
+        @endforeach
     </div>
 
-    <!-- Productos List (Vista Lista) -->
-    <div x-show="viewMode === 'list'" class="space-y-3">
-        @forelse($products as $product)
+
+    <!-- Productos List (Vista Lista Premium) -->
+    <div x-show="viewMode === 'list'" class="space-y-4">
+        @foreach($products as $product)
             <div x-show="isVisible({{ json_encode([
                 'sku' => $product->sku,
                 'category' => $product->category?->name,
@@ -172,47 +194,64 @@
                 'descripcion' => $product->description,
                 'medidas' => $product->attributes['medidas'] ?? '',
             ]) }})"
-                class="bg-white rounded-lg shadow-sm border border-qsp-green-100 p-4 flex items-center gap-4 hover:shadow-md transition">
+                class="glass-panel rounded-xl p-4 flex items-center gap-6 hover:shadow-glow/10 transition-all group">
                 <a href="{{ route('products.show', $product->slug) }}"
-                    class="flex-shrink-0 w-16 h-16 bg-gray-100 rounded-lg overflow-hidden">
+                    class="shrink-0 w-24 h-24 bg-qsp-green-50/50 rounded-lg overflow-hidden border border-qsp-green-100 flex items-center justify-center">
                     @if ($product->image)
                         <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
-                            class="w-full h-full object-cover">
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
                     @else
-                        <div class="w-full h-full flex items-center justify-center">
-                            <span class="material-symbols-outlined text-3xl text-gray-300">package</span>
-                        </div>
+                        <span class="material-symbols-outlined text-4xl text-qsp-green-300">package_2</span>
                     @endif
                 </a>
                 <div class="flex-1 min-w-0">
-                    <h3 class="font-semibold text-qsp-black-800 truncate">{{ $product->name }}</h3>
-                    <p class="text-xs text-qsp-black-500">{{ $product->category?->name ?? 'Sin categoría' }} ·
-                        {{ $product->attributes['marca'] ?? '' }}</p>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="bg-qsp-black-900 text-white text-[9px] px-1.5 py-0.5 rounded font-mono">{{ $product->sku }}</span>
+                        <span class="text-[10px] font-bold text-qsp-green-600 uppercase">{{ $product->category?->name }}</span>
+                    </div>
+                    <h3 class="font-bold text-qsp-black-900 group-hover:text-qsp-green-600 transition-colors text-base truncate">{{ $product->name }}</h3>
+                    <div class="flex items-center gap-4 mt-2">
+                        <div class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-sm text-qsp-black-400">directions_car</span>
+                            <span class="text-xs text-qsp-black-500">{{ $product->attributes['marca'] ?? 'Universal' }}</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span class="material-symbols-outlined text-sm text-qsp-black-400">straighten</span>
+                            <span class="text-xs text-qsp-black-500">{{ $product->attributes['medidas'] ?? 'N/A' }}</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="text-right flex-shrink-0">
+                <div class="text-right shrink-0 px-6 border-x border-qsp-green-100/50">
+                    <span class="text-[10px] text-qsp-black-400 font-bold uppercase block mb-1">Precio Unit.</span>
                     @if ($product->price)
-                        <p class="text-lg font-bold text-qsp-green-600">${{ number_format($product->price, 2) }}</p>
-                    @endif
-                    @if ($product->stock > 0)
-                        <p class="text-xs text-green-600">✓ Stock: {{ $product->stock }}</p>
-                    @else
-                        <p class="text-xs text-red-600">Agotado</p>
+                        <p class="text-2xl font-black text-qsp-black-900 tracking-tighter">${{ number_format($product->price, 2) }}</p>
                     @endif
                 </div>
-                <div class="flex-shrink-0">
+                <div class="shrink-0 flex flex-col items-end gap-2">
                     <a href="{{ route('products.show', $product->slug) }}"
-                        class="bg-qsp-green-400 text-white px-4 py-2 rounded-lg hover:bg-qsp-green-600 transition text-sm font-medium">
-                        Ver
+                        class="bg-linear-to-r from-qsp-black-900 to-qsp-black-800 text-white px-6 py-2 rounded-lg hover:from-qsp-green-600 hover:to-qsp-green-500 transition-all text-xs font-bold shadow-lg shadow-black/10">
+                        Ver Detalles
                     </a>
+                    @if ($product->stock > 0)
+                        <span class="text-[10px] font-bold text-qsp-green-600">EN STOCK ({{ $product->stock }})</span>
+                    @else
+                        <span class="text-[10px] font-bold text-red-500">AGOTADO</span>
+                    @endif
                 </div>
             </div>
-        @empty
-            <div class="text-center py-12">
-                <span class="material-symbols-outlined text-6xl text-gray-300 mb-4">inventory_2</span>
-                <p class="text-qsp-black-500 text-lg">No se encontraron productos disponibles</p>
-            </div>
-        @endforelse
+        @endforeach
     </div>
+
+
+    <!-- Mensaje si no hay productos (Backend) -->
+    @if($products->isEmpty())
+        <div class="text-center py-20 bg-white rounded-2xl shadow-sm border border-qsp-green-100">
+            <span class="material-symbols-outlined text-8xl text-qsp-green-200 mb-4 animate-pulse">inventory_2</span>
+            <h3 class="text-xl font-bold text-qsp-black-800">Catálogo Vacío</h3>
+            <p class="text-qsp-black-500">Actualmente no hay productos disponibles en esta sección.</p>
+        </div>
+    @endif
+
 
     <!-- Mensaje si no hay resultados en el filtro -->
     <div x-show="visibleCount === 0" class="text-center py-12" style="display:none;">
@@ -231,53 +270,47 @@
             function productFilter() {
                 return {
                     viewMode: 'grid',
-                    filters: {
-                        codigo: '',
-                        categoria1: '',
-                        categoria2: '',
-                        fabricante: '',
-                        marca: '',
-                        descripcion: '',
-                        medidas: ''
-                    },
+                    search: '',
+                    category: '',
+                    marca: '',
                     visibleCount: 0,
                     init() {
-                        this.$nextTick(() => {
-                            this.updateCount();
-                        });
+                        this.updateCount();
                     },
-                    isVisible(product) {
-                        const f = this.filters;
-                        const categoryMatch =
-                            (!f.categoria1 && !f.categoria2) ||
-                            (f.categoria1 && product.category && product.category.toUpperCase().includes(f.categoria1
-                                .toUpperCase())) ||
-                            (f.categoria2 && product.category && product.category.toUpperCase().includes(f.categoria2
-                                .toUpperCase()));
+                    resetFilters() {
+                        this.search = '';
+                        this.category = '';
+                        this.marca = '';
+                        this.updateCount();
+                    },
+                    isVisible(p) {
+                        const s = this.search.toLowerCase();
+                        const c = this.category;
+                        const m = this.marca;
 
                         const match =
-                            (!f.codigo || (product.sku && product.sku.toUpperCase().includes(f.codigo.toUpperCase()))) &&
-                            categoryMatch &&
-                            (!f.fabricante || (product.fabricante && product.fabricante.toUpperCase().includes(f.fabricante
-                                .toUpperCase()))) &&
-                            (!f.marca || (product.marca && product.marca.toUpperCase().includes(f.marca.toUpperCase()))) &&
-                            (!f.descripcion || (product.descripcion && product.descripcion.toUpperCase().includes(f.descripcion
-                                .toUpperCase()))) &&
-                            (!f.medidas || (product.medidas && product.medidas.toUpperCase().includes(f.medidas
-                                .toUpperCase())));
+                            (s === '' ||
+                                (p.sku && p.sku.toLowerCase().includes(s)) ||
+                                (p.category && p.category.toLowerCase().includes(s)) ||
+                                (p.descripcion && p.descripcion.toLowerCase().includes(s))
+                            ) &&
+                            (c === '' || (p.category && p.category === c)) &&
+                            (m === '' || (p.marca && p.marca === m));
 
-                        this.$nextTick(() => this.updateCount());
                         return match;
                     },
                     updateCount() {
-                        let count = 0;
-                        document.querySelectorAll('.product-card').forEach(el => {
-                            if (el.offsetParent !== null) count++;
+                        this.$nextTick(() => {
+                            let count = 0;
+                            document.querySelectorAll('.premium-card').forEach(el => {
+                                if (el.offsetParent !== null) count++;
+                            });
+                            this.visibleCount = count;
                         });
-                        this.visibleCount = count;
                     }
                 }
             }
         </script>
     @endpush
+
 @endsection

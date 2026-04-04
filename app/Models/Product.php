@@ -106,6 +106,37 @@ class Product extends Model
     }
 
     /**
+     * Get price in VES (Bolívares)
+     */
+    public function getPriceVesAttribute(): float
+    {
+        $rate = ExchangeRate::latestRate();
+        return (float) $this->price * (float) $rate;
+    }
+
+    /**
+     * Get cost in VES (Bolívares)
+     */
+    public function getCostVesAttribute(): float
+    {
+        $rate = ExchangeRate::latestRate();
+        return (float) $this->cost * (float) $rate;
+    }
+
+    /**
+     * Formatted prices for UI
+     */
+    public function getFormattedPriceUsdAttribute(): string
+    {
+        return '$' . number_format((float) $this->price, 2);
+    }
+
+    public function getFormattedPriceVesAttribute(): string
+    {
+        return 'Bs. ' . number_format($this->price_ves, 2);
+    }
+
+    /**
      * Descontar stock del producto
      */
     public function decreaseStock(float $quantity): bool
