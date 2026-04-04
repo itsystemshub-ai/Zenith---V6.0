@@ -71,10 +71,28 @@ class HomeController extends Controller
             $query->where('price', '<=', $request->max_price);
         }
 
-        $products = $query->latest()->paginate(12)->withQueryString();
+        $products = $query->latest()->paginate(100)->withQueryString();
         $categories = Category::withCount('products')->get();
 
-        return view('pages.products', compact('products', 'categories'));
+        // Obtener valores únicos para los filtros inteligentes (Dropdowns)
+        // Esto permite que los selects se llenen dinámicamente con los datos existentes
+        $fabricantes = Product::where('active', true)
+            ->get()
+            ->pluck('attributes.fabricante')
+            ->filter()
+            ->unique()
+            ->sort()
+            ->values();
+
+        $marcas = Product::where('active', true)
+            ->get()
+            ->pluck('attributes.marca')
+            ->filter()
+            ->unique()
+            ->sort()
+            ->values();
+
+        return view('pages.products', compact('products', 'categories', 'fabricantes', 'marcas'));
     }
 
     /**

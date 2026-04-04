@@ -21,6 +21,9 @@
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
     <!-- Alpine.js x-cloak -->
     <style>
         [x-cloak] {
@@ -64,15 +67,6 @@
 
                 <!-- Icons & Auth -->
                 <div class="flex items-center space-x-4">
-                    <!-- Instagram Icon -->
-                    <a href="https://www.instagram.com/mayorderepuestoslacima" target="_blank"
-                        class="text-qsp-black-700 hover:text-pink-600 transition" title="Síguenos en Instagram">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z" />
-                        </svg>
-                    </a>
-
                     <!-- Carrito Icon -->
                     <a href="{{ route('cart.index') }}"
                         class="relative text-qsp-black-700 hover:text-qsp-green-600 transition">
