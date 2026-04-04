@@ -47,6 +47,7 @@ Route::middleware('web')->group(function () {
     Route::get('/contactenos', [PageController::class, 'contact'])->name('contact');
     Route::post('/contactenos', [PageController::class, 'contactSubmit'])->name('contact.submit');
     Route::get('/nosotros', [PageController::class, 'about'])->name('about');
+    Route::get('/catalogo-tecnico', [PageController::class, 'catalogoTecnico'])->name('catalogo.tecnico');
 
     // Chatbot
     Route::post('/chat/search', [ChatController::class, 'search'])->name('chat.search');
@@ -153,6 +154,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/modulos/inventario/kardex/{productId?}', [ModuloController::class, 'kardex'])->name('modulos.inventario.kardex');
     Route::get('/modulos/inventario/valoracion', [ModuloController::class, 'valoracion'])->name('modulos.inventario.valoracion');
     Route::get('/modulos/inventario/ajustes', [ModuloController::class, 'ajustes'])->name('modulos.inventario.ajustes');
+    Route::get('/modulos/inventario/logistica', [ModuloController::class, 'logistica'])->name('modulos.inventario.logistica');
 
     // Instalación PWA - Botón en header, no requiere página
     // Route::get('/admin/install', ...) - PWA install via JS button
@@ -167,12 +169,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/modulos/comercial/crm', [ModuloController::class, 'crm'])->name('modulos.comercial.crm');
     Route::get('/modulos/comercial/pos', [ModuloController::class, 'pos'])->name('modulos.comercial.pos');
     Route::get('/modulos/comercial/marketing', [ModuloController::class, 'marketing'])->name('modulos.comercial.marketing');
+    Route::get('/modulos/comercial/cotizador', [ModuloController::class, 'cotizador'])->name('modulos.comercial.cotizador');
 
     // Configuración
     Route::get('/modulos/configuracion', [ModuloController::class, 'configuracion'])->name('modulos.configuracion');
     Route::get('/modulos/configuracion/usuarios', [ModuloController::class, 'usuarios'])->name('modulos.configuracion.usuarios');
     Route::get('/modulos/configuracion/seguridad', [ModuloController::class, 'seguridad'])->name('modulos.configuracion.seguridad');
     Route::get('/modulos/configuracion/tablas', [ModuloController::class, 'tablas'])->name('modulos.configuracion.tablas');
+    Route::get('/modulos/soporte', [ModuloController::class, 'soporte'])->name('modulos.soporte');
 
     // BI Avanzado
     Route::get('/modulos/bi-avanzado', [ModuloController::class, 'biAvanzado'])->name('modulos.bi-avanzado');

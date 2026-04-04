@@ -67,4 +67,12 @@ class PageController extends Controller
     {
         return redirect()->route('login');
     }
+
+    /**
+     * Búsqueda avanzada y catálogo técnico paramétrico
+     */
+    public function catalogoTecnico()
+    {
+        return view('pages.catalogo-tecnico');
+    }
 }

@@ -264,4 +264,19 @@ class ModuloController extends Controller
     {
         return view('modulos.configuracion.tablas');
     }
+
+    public function logistica()
+    {
+        return view('modulos.inventario.logistica');
+    }
+
+    public function cotizador()
+    {
+        return view('modulos.comercial.cotizador');
+    }
+
+    public function soporte()
+    {
+        return view('modulos.configuracion.soporte');
+    }
 }
