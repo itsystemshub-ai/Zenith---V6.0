@@ -292,14 +292,48 @@
     </main>
 
     <!-- Footer ERP -->
-    <footer class="bg-white border-t border-gray-200 py-4">
+    <footer
+        class="bg-gradient-to-br from-qsp-black-900 via-qsp-black-800 to-qsp-black-900 text-white py-8 border-t-4 border-qsp-green-400">
         <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center">
-                <p class="text-sm text-gray-500">
-                    &copy; {{ date('Y') }} <span class="text-qsp-green-600 font-semibold">Mayor de Repuestos LA
-                        CIMA</span>. RIF: {{ config('app.rif', 'J-40308741-5') }}
-                </p>
-                <p class="text-sm text-gray-500">ERP Zenith v6.0</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Logo & Info -->
+                <div>
+                    <div class="flex items-center gap-2 mb-2">
+                        <img src="{{ asset('assets/images/logo-qsp.png') }}" alt="QSP"
+                            class="h-10 w-auto bg-white p-1 rounded">
+                        <div>
+                            <p class="text-sm font-bold text-qsp-green-400">ERP Zenith</p>
+                            <p class="text-xs text-gray-400">QSP System</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400">
+                        &copy; {{ date('Y') }} Mayor de Repuestos LA CIMA
+                    </p>
+                </div>
+
+                <!-- Enlaces Rápidos -->
+                <div>
+                    <h4 class="text-sm font-bold text-qsp-green-400 mb-2">Enlaces Rápidos</h4>
+                    <div class="flex flex-wrap gap-3 text-xs">
+                        <a href="{{ route('home') }}"
+                            class="text-gray-300 hover:text-qsp-green-400 transition">Inicio</a>
+                        <a href="{{ route('products.index') }}"
+                            class="text-gray-300 hover:text-qsp-green-400 transition">Productos</a>
+                        <a href="{{ route('categories.index') }}"
+                            class="text-gray-300 hover:text-qsp-green-400 transition">Categorías</a>
+                        <a href="{{ route('about') }}"
+                            class="text-gray-300 hover:text-qsp-green-400 transition">Nosotros</a>
+                        <a href="{{ route('contact') }}"
+                            class="text-gray-300 hover:text-qsp-green-400 transition">Contacto</a>
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div class="text-right">
+                    <p class="text-xs text-gray-400">RIF: {{ config('app.rif', 'J-40308741-5') }}</p>
+                    <p class="text-xs text-gray-400">Valencia, Estado Carabobo, Venezuela</p>
+                    <p class="text-xs text-qsp-green-400 mt-1">ERP Zenith v6.0</p>
+                </div>
             </div>
         </div>
     </footer>
@@ -350,7 +384,11 @@
                 if (isIOS) {
                     alert(
                         'Para instalar en iOS:\n1. Toca el botón compartir (↑)\n2. Selecciona "Añadir a la pantalla de inicio"'
+<<<<<<< Updated upstream
                     );
+=======
+                        );
+>>>>>>> Stashed changes
                 } else {
                     alert('La instalación está disponible solo en navegadores compatibles (Chrome/Edge en desktop)');
                 }
