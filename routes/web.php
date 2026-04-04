@@ -25,12 +25,12 @@ Route::middleware('web')->group(function () {
     Route::redirect('/', '/inicio');
 
     // Productos
-    Route::get('/productospublic', [HomeController::class, 'products'])->name('products.index');
-    Route::get('/producto/{slug}', [HomeController::class, 'showProduct'])->name('products.show');
+    Route::get('/productos', [HomeController::class, 'products'])->name('products.index');
+    Route::get('/productos/{slug}', [HomeController::class, 'showProduct'])->name('products.show');
 
     // Categorías
-    Route::get('/categoriapublic', [HomeController::class, 'categories'])->name('categories.index');
-    Route::get('/categoria/{slug}', [HomeController::class, 'showCategory'])->name('categories.show');
+    Route::get('/categorias', [HomeController::class, 'categories'])->name('categories.index');
+    Route::get('/categorias/{slug}', [HomeController::class, 'showCategory'])->name('categories.show');
 
     // Carrito de compras
     Route::get('/carrito', [CartController::class, 'index'])->name('cart.index');

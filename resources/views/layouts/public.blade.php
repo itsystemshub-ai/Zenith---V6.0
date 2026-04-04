@@ -231,10 +231,12 @@
             </div>
 
             <!-- Copyright -->
-            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
-                <p>&copy; {{ date('Y') }} <span class="text-qsp-green-400 font-semibold">Mayor de Repuestos LA
-                        CIMA</span>. RIF: {{ config('app.rif') }}. Todos los derechos reservados.</p>
-                <p class="text-xs mt-2">Valencia, Estado Carabobo, Venezuela</p>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center">
+                <p class="text-gray-400 text-sm">
+                    &copy; {{ date('Y') }} <span class="text-qsp-green-400 font-semibold">Mayor de Repuestos LA
+                        CIMA</span>.
+                    Todos los derechos reservados.
+                </p>
             </div>
         </div>
     </footer>

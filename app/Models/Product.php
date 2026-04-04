@@ -26,7 +26,7 @@ class Product extends Model
     protected $casts = [
         'price' => 'decimal:2',
         'cost' => 'decimal:2',
-        'stock' => 'integer',
+        'stock' => 'decimal:2',
         'active' => 'boolean',
         'attributes' => 'array',
     ];
@@ -58,7 +58,19 @@ class Product extends Model
             date('Y'), // Año (4 dígitos)
             strtoupper(bin2hex(random_bytes(3))), // 6 caracteres hex aleatorios
             random_int(100000, 999999) // 6 dígitos aleatorios
-        );
+          );
+    }
+
+    public function warehouses(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Warehouse::class)
+            ->withPivot('stock')
+            ->withTimestamps();
+    }
+
+    public function stockMovements(): HasMany
+    {
+        return $this->hasMany(StockMovement::class);
     }
 
     /**
@@ -80,7 +92,7 @@ class Product extends Model
     /**
      * Obtener todas las órdenes que contienen este producto
      */
-    public function orders(): HasMany
+    public function orders(): \Illuminate\Database\Eloquent\Relations\HasManyThrough
     {
         return $this->hasManyThrough(Order::class, OrderItem::class);
     }
@@ -88,24 +100,24 @@ class Product extends Model
     /**
      * Verificar si el producto tiene stock disponible
      */
-    public function hasStock(int $quantity = 1): bool
+    public function hasStock(float $quantity = 1.0): bool
     {
-        return $this->stock >= $quantity;
+        return (float) $this->stock >= $quantity;
     }
 
     /**
      * Descontar stock del producto
      */
-    public function decreaseStock(int $quantity): bool
+    public function decreaseStock(float $quantity): bool
     {
         if (!$this->hasStock($quantity)) {
             return false;
         }
 
-        $this->stock -= $quantity;
+        $this->stock = (float) $this->stock - $quantity;
 
         // Desactivar si no hay stock
-        if ($this->stock === 0) {
+        if ((float) $this->stock <= 0) {
             $this->active = false;
         }
 
@@ -115,12 +127,12 @@ class Product extends Model
     /**
      * Aumentar stock del producto
      */
-    public function increaseStock(int $quantity): bool
+    public function increaseStock(float $quantity): bool
     {
-        $this->stock += $quantity;
+        $this->stock = (float) $this->stock + $quantity;
 
         // Activar si tenía stock 0 y ahora tiene
-        if ($this->stock > 0 && !$this->active) {
+        if ((float) $this->stock > 0 && !$this->active) {
             $this->active = true;
         }
 

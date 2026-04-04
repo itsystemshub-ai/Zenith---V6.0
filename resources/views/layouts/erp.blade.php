@@ -26,7 +26,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
         rel="stylesheet" />
 
-    <!-- Alpine.js x-cloak & Bootstrap fixes -->
+    <!-- Alpine.js x-cloak -->
     <style>
         [x-cloak] {
             display: none !important;
@@ -36,20 +36,6 @@
         body {
             overflow-x: hidden;
             max-width: 100vw;
-        }
-
-        /* Bootstrap table fixes */
-        .table th,
-        .table td {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 150px;
-        }
-
-        .table th.nowrap,
-        .table td.nowrap {
-            white-space: nowrap;
         }
 
         /* Scroll horizontal para tablas anchas */

@@ -1098,20 +1098,5 @@
             if (importDetail) importDetail.textContent = message.includes('completada') || message.includes('Error') ?
                 'Redirigiendo...' : 'Por favor no cierre esta ventana...';
         }
-
-        // Inicializar Bootstrap tooltips y dropdowns
-        document.addEventListener('DOMContentLoaded', function() {
-            // Activar tooltips
-            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-            var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
-                return new bootstrap.Tooltip(tooltipTriggerEl);
-            });
-
-            // Activar dropdowns
-            var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'));
-            var dropdownList = dropdownElementList.map(function(dropdownToggleEl) {
-                return new bootstrap.Dropdown(dropdownToggleEl);
-            });
-        });
     </script>
 @endsection

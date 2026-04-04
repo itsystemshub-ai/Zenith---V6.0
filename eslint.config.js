@@ -16,6 +16,11 @@ export default tseslint.config(
           jsx: true,
         },
       },
+      globals: {
+        window: true,
+        document: true,
+        navigator: true,
+      },
     },
     plugins: {
       react,
