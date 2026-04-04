@@ -1,193 +1,233 @@
 @extends('layouts.public')
 
-@section('title', 'Productos')
+@section('title', 'Catálogo de Repuestos - Mayor de Repuestos LA CIMA, C.A.')
 
 @section('content')
-    <div class="zn-container" style="padding-top:20px; padding-bottom:60px;" x-data="productFilter()">
-        
-        <!-- Header -->
-        <div style="text-align:center; margin-bottom:60px;" class="zn-fade-up">
-            <span class="zn-badge zn-badge-green" style="margin-bottom:20px;">
-                <span class="material-symbols-outlined" style="font-size:16px">catalog</span>
-                Catálogo Maestro
-            </span>
-            <h1 class="zn-heading-xl" style="margin-bottom:12px;">
-                Nuestros <span class="zn-text-gradient">Productos</span>
-            </h1>
-            <p class="zn-text-muted" style="font-size:1.1rem; max-width:600px; margin:0 auto;">
-                Soluciones integrales en sellado y repuestos automotrices con calidad QSP garantizada.
-            </p>
-        </div>
-
-        <!-- Filtros Premium (Glassmorphism) -->
-        <div class="zn-glass zn-fade-up" style="padding:40px; margin-bottom:60px; position:relative; overflow:hidden;">
-            <div style="position:relative; z-index:10; display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:24px; align-items:flex-end;">
-                <!-- Buscador Principal -->
-                <div style="grid-column: span 2;">
-                    <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#8a8a8a; text-transform:uppercase; margin-bottom:10px;">
-                        <span class="material-symbols-outlined" style="font-size:16px">search</span>
-                        Búsqueda Inteligente
-                    </label>
-                    <input type="text" x-model="search" placeholder="Buscar por SKU, Nombre o Descripción..."
-                        style="width:100%; background:rgba(255,255,255,0.5); border:none; border-bottom:2px solid rgba(164,214,94,0.3); padding:12px; outline:none; font-family:inherit; font-size:15px; transition:border-color 0.3s;"
-                        onfocus="this.style.borderBottomColor='#77a33d'" onblur="this.style.borderBottomColor='rgba(164,214,94,0.3)'">
-                </div>
-
-                <!-- Categoría -->
+<div x-data="productFilter()" class="zn-fade-up">
+    <main class="max-w-[1920px] mx-auto min-h-screen flex flex-col md:flex-row" style="margin-top: -40px;">
+        <!-- Sidebar Filters -->
+        <aside class="w-full md:w-80 bg-[#f0f0f3] p-8 flex flex-col gap-10 shrink-0 border-r border-[#e2e2e5]">
+            <div class="space-y-10">
                 <div>
-                    <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#8a8a8a; text-transform:uppercase; margin-bottom:10px;">
-                        <span class="material-symbols-outlined" style="font-size:16px">category</span>
-                        Categoría
-                    </label>
-                    <select x-model="category"
-                        style="width:100%; background:rgba(255,255,255,0.5); border:none; border-bottom:2px solid rgba(164,214,94,0.3); padding:12px; outline:none; font-family:inherit; font-size:15px; cursor:pointer;">
-                        <option value="">Todas las Familias</option>
-                        @foreach ($categories as $cat)
-                            <option value="{{ $cat->name }}">{{ $cat->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
+                    <h3 style="font-size: 10px; font-weight: 900; text-transform: uppercase; tracking: 3px; color: #888; margin-bottom: 24px;">FILTROS TÉCNICOS</h3>
+                    
+                    <!-- Search bar (High Priority) -->
+                    <div class="mb-10 relative group">
+                        <input x-model="search" 
+                               class="w-full bg-white border-none shadow-sm py-4 px-6 text-sm font-bold placeholder:text-[#acadaf] focus:ring-2 focus:ring-[--zn-primary] rounded-sm transition-all" 
+                               placeholder="OEM, VIN o Nombre..." type="text"/>
+                        <div class="absolute right-4 top-1/2 -translate-y-1/2">
+                            <span class="material-symbols-outlined text-[#888]">search</span>
+                        </div>
+                    </div>
 
-                <!-- Marca -->
-                <div>
-                    <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#8a8a8a; text-transform:uppercase; margin-bottom:10px;">
-                        <span class="material-symbols-outlined" style="font-size:16px">directions_car</span>
-                        Marca
-                    </label>
-                    <select x-model="marca"
-                        style="width:100%; background:rgba(255,255,255,0.5); border:none; border-bottom:2px solid rgba(164,214,94,0.3); padding:12px; outline:none; font-family:inherit; font-size:15px; cursor:pointer;">
-                        <option value="">Cualquier Marca</option>
-                        @foreach ($marcas as $m)
-                            <option value="{{ $m }}">{{ $m }}</option>
-                        @endforeach
-                    </select>
-                </div>
+                    <div class="space-y-8">
+                        <!-- Category -->
+                        <div class="space-y-3">
+                            <label style="display: block; font-size: 10px; font-weight: 800; text-transform: uppercase; color: #5a5c5e;">Categoría de Vehículo</label>
+                            <select x-model="category" class="w-full bg-white border-none text-sm font-bold focus:ring-2 focus:ring-[--zn-primary] py-3 px-4 shadow-sm rounded-sm cursor-pointer">
+                                <option value="">Todas las Categorías</option>
+                                @foreach ($categories as $cat)
+                                    <option value="{{ $cat->name }}">{{ $cat->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
 
-                <!-- Botón de Limpieza -->
-                <div>
-                    <button @click="resetFilters()" class="zn-btn-outline" style="width:100%; padding:14px; font-size:13px; justify-content:center;">
-                        <span class="material-symbols-outlined" style="font-size:16px">filter_list_off</span>
-                        Limpiar
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Toolbar -->
-        <div class="zn-fade-up" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; padding:16px 24px; background:white; border-radius:12px; border:1px solid rgba(164,214,94,0.2);">
-            <div style="font-size:14px; color:#525252;">
-                Mostrando <span x-text="visibleCount" style="font-weight:700; color:#77a33d;"></span> de {{ $products->total() }} productos
-            </div>
-            <div style="display:flex; align-items:center; gap:12px;">
-                <span style="font-size:12px; color:#8a8a8a; font-weight:700; text-transform:uppercase;">Vista:</span>
-                <button @click="viewMode = 'grid'" :style="viewMode === 'grid' ? 'background:#f0f9e8; color:#77a33d;' : 'background:none; color:#8a8a8a;'" 
-                   style="border:none; padding:8px; border-radius:8px; cursor:pointer; display:flex; align-items:center;">
-                   <span class="material-symbols-outlined">grid_view</span>
-                </button>
-                <button @click="viewMode = 'list'" :style="viewMode === 'list' ? 'background:#f0f9e8; color:#77a33d;' : 'background:none; color:#8a8a8a;'"
-                    style="border:none; padding:8px; border-radius:8px; cursor:pointer; display:flex; align-items:center;">
-                    <span class="material-symbols-outlined">view_list</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Grid/List View -->
-        <div :class="viewMode === 'grid' ? 'zn-grid-4' : ''" style="display:grid; gap:24px;">
-            <template x-for="product in filteredProducts" :key="product.id">
-                <div x-show="true" class="zn-card zn-fade-up" style="animation-delay:0.1s;">
-                    <a :href="'/productos/' + product.slug">
-                        <div :style="viewMode === 'list' ? 'display:flex; height:180px;' : ''">
-                            <div :style="viewMode === 'list' ? 'width:240px; flex-shrink:0;' : 'height:220px;'"
-                                 style="background:#f5f7f3; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-                                <template x-if="product.image">
-                                    <img :src="'/storage/' + product.image" :alt="product.name" 
-                                        style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s;"
-                                        onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-                                </template>
-                                <template x-if="!product.image">
-                                    <span class="material-symbols-outlined" style="font-size:48px; color:#d1d5db;">package_2</span>
-                                </template>
+                        <!-- Brand / Manufacturer -->
+                        <div class="space-y-4">
+                            <label style="display: block; font-size: 10px; font-weight: 800; text-transform: uppercase; color: #5a5c5e;">Fabricante / Marca</label>
+                            <div class="space-y-3 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
+                                @foreach ($marcas as $m)
+                                    <label class="flex items-center gap-3 group cursor-pointer">
+                                        <input type="checkbox" value="{{ $m }}" x-model="marcasSeleccionadas" 
+                                               class="w-4 h-4 rounded-none border-[#757779] bg-white text-[--zn-primary] focus:ring-[--zn-primary]">
+                                        <span class="text-sm font-bold text-[#2d2f31] group-hover:text-[--zn-primary] transition-colors uppercase">{{ $m }}</span>
+                                    </label>
+                                @endforeach
                             </div>
+                        </div>
 
-                            <div style="padding:24px; flex-grow:1; display:flex; flex-direction:column; justify-content:center;">
-                                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
-                                    <div>
-                                        <p style="font-size:11px; font-weight:700; color:#a4d65e; text-transform:uppercase; margin-bottom:4px;" x-text="product.category?.name || 'REPUESTO'"></p>
-                                        <h3 style="font-weight:700; color:#1a1a1a; font-size:16px;" x-text="product.name"></h3>
-                                    </div>
-                                    <template x-if="product.price">
-                                        <span class="zn-badge zn-badge-green" style="font-size:11px; padding:4px 10px;">
-                                            COD: <span x-text="product.sku || 'N/A'"></span>
-                                        </span>
-                                    </template>
+                        <!-- Price Range -->
+                        <div class="space-y-3">
+                            <label style="display: block; font-size: 10px; font-weight: 800; text-transform: uppercase; color: #5a5c5e;">Rango de Precio (USD)</label>
+                            <div class="flex items-center gap-3">
+                                <input x-model="minPrice" class="w-full bg-white border-none text-xs font-bold text-center py-2 shadow-sm rounded-sm" placeholder="Mín" type="number"/>
+                                <span style="color: #757779;">/</span>
+                                <input x-model="maxPrice" class="w-full bg-white border-none text-xs font-bold text-center py-2 shadow-sm rounded-sm" placeholder="Máx" type="number"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-auto pt-8 border-t border-[#dbdde0]">
+                <button @click="resetFilters()" 
+                        class="w-full bg-[#0c0e10] text-white text-[10px] font-bold py-4 uppercase tracking-[3px] hover:bg-[--zn-primary] hover:text-[#000] transition-all rounded-sm">
+                    Limpiar Filtros
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Canvas -->
+        <section class="flex-1 bg-[#f6f6f9] p-10">
+            <!-- Contextual Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+                <div>
+                    <span style="color: var(--zn-primary); font-weight: 900; font-size: 10px; text-transform: uppercase; tracking: 4px;">MAYOR DE REPUESTOS LA CIMA, C.A.</span>
+                    <h1 style="font-size: 48px; font-weight: 900; color: #000; text-transform: uppercase; letter-spacing: -2px; line-height: 1; margin-top: 8px;">CATÁLOGO MAESTRO</h1>
+                    <p style="font-size: 14px; color: #5a5c5e; font-weight: 600; margin-top: 8px;">
+                        Mostrando <span x-text="filteredProducts.length" style="color: var(--zn-primary); font-weight: 900;"></span> 
+                        componentes industriales en stock activo.
+                    </p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div style="display: flex; background: #e7e8eb; padding: 4px; border-radius: 4px;">
+                        <button @click="viewMode = 'grid'" :class="viewMode === 'grid' ? 'bg-white shadow-sm' : 'text-[#888]'" style="padding: 8px; border: none; border-radius: 2px; cursor: pointer; transition: all 0.3s;">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">grid_view</span>
+                        </button>
+                        <button @click="viewMode = 'list'" :class="viewMode === 'list' ? 'bg-white shadow-sm' : 'text-[#888]'" style="padding: 8px; border: none; border-radius: 2px; cursor: pointer; transition: all 0.3s;">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">view_list</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div :class="viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6' : 'flex flex-col gap-4'">
+                <template x-for="product in filteredProducts" :key="product.id">
+                    <div class="group bg-white overflow-hidden flex flex-col transition-all hover:translate-y-[-4px] shadow-sm border border-[#e2e2e5] zn-card-industrial"
+                         :style="viewMode === 'list' ? 'flex-direction: row; height: 180px;' : ''">
+                        <div class="relative overflow-hidden bg-[#f0f0f3]" 
+                             :style="viewMode === 'list' ? 'width: 200px; flex-shrink: 0;' : 'aspect-square'">
+                            <template x-if="product.image">
+                                <img :src="'/storage/' + product.image" :alt="product.name" 
+                                     style="width: 100%; height: 100%; object-fit: contain; padding: 20px; transition: transform 0.7s;" 
+                                     class="group-hover:scale-110">
+                            </template>
+                            <template x-if="!product.image">
+                                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #ccc;">
+                                    <span class="material-symbols-outlined" style="font-size: 48px;">package_2</span>
                                 </div>
-                                
-                                <p x-show="viewMode === 'list'" style="font-size:14px; color:#666; margin-bottom:16px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;" x-text="product.description"></p>
+                            </template>
+                            <div class="absolute top-3 left-3 flex flex-col gap-2">
+                                <span style="background: var(--zn-primary); color: #000; font-size: 8px; font-weight: 900; text-transform: uppercase; padding: 4px 8px; border-radius: 1px;">STOCK OK</span>
+                            </div>
+                        </div>
 
-                                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto;">
-                                    <p class="zn-text-green" style="font-weight:800; font-size:20px;">
-                                        $ <span x-text="formatPrice(product.price)"></span>
-                                    </p>
-                                    <button class="zn-btn-primary" style="padding:8px 16px; font-size:12px; border-radius:8px;">
+                        <div class="p-6 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <span style="font-size: 9px; font-weight: 900; color: var(--zn-primary); text-transform: uppercase; tracking: 1px;" x-text="'SKU: ' + (product.sku || 'N/A')"></span>
+                                <span style="font-size: 8px; font-weight: 900; color: #5a5c5e; background: #e2e2e5; padding: 2px 6px; text-transform: uppercase;" x-text="product.category?.name || 'REPUESTO'"></span>
+                            </div>
+                            <h4 style="font-size: 16px; font-weight: 900; color: #000; text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 4px; line-height: 1.2; height: 38px; overflow: hidden;" 
+                                x-text="product.name" class="group-hover:text-[--zn-primary] transition-colors"></h4>
+                            <p style="font-size: 11px; color: #888; font-weight: 600;" x-text="product.attributes?.fabricante || 'CALIDAD QSP'"></p>
+                            
+                            <div class="mt-auto pt-6 border-t border-[#f0f0f3] flex flex-col gap-4">
+                                <div class="flex items-baseline gap-2">
+                                    <span style="font-size: 22px; font-weight: 900; color: #000;">$ <span x-text="formatPrice(product.price)"></span></span>
+                                    <span style="font-size: 9px; font-weight: 800; color: #acadaf; text-transform: uppercase;">/ Unidad</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <a :href="'/productos/' + product.slug" class="flex-1 bg-[#0c0e10] text-white text-[10px] font-bold py-3 text-center uppercase tracking-widest hover:bg-[--zn-primary] hover:text-[#000] transition-all rounded-sm">
                                         Detalles
+                                    </a>
+                                    <button class="bg-[#e2e2e5] hover:bg-[--zn-primary] text-[#000] p-3 transition-all rounded-sm flex items-center justify-center">
+                                        <span class="material-symbols-outlined" style="font-size: 18px;">add_shopping_cart</span>
                                     </button>
                                 </div>
                             </div>
                         </div>
-                    </a>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Empty State -->
+            <template x-if="filteredProducts.length === 0">
+                <div style="text-align:center; padding:120px 40px; background: white; border-radius: 8px; border: 2px dashed #dbdde0; margin-top: 40px;">
+                    <span class="material-symbols-outlined" style="font-size:64px; color:#dbdde0; margin-bottom:20px;">inventory_2</span>
+                    <h2 style="font-size: 24px; font-weight: 900; color:#5a5c5e; text-transform: uppercase; letter-spacing: -1px;">Compatibilidad no encontrada</h2>
+                    <p style="color:#888; font-weight: 600; margin-top: 8px;">Ajuste sus criterios de búsqueda o contacte con ingeniería LA CIMA.</p>
                 </div>
             </template>
-        </div>
 
-        <!-- Empty State -->
-        <div x-show="filteredProducts.length === 0" style="text-align:center; padding:100px 0;">
-            <span class="material-symbols-outlined" style="font-size:80px; color:#e5e7eb; margin-bottom:20px;">search_off</span>
-            <h2 class="zn-heading-md" style="color:#8a8a8a;">No encontramos productos con esos filtros.</h2>
-            <p style="color:#b0b0b0;">Prueba con otros términos o limpia los filtros.</p>
-        </div>
+            <!-- Pagination (Legacy Blade) -->
+            <div class="mt-16">
+                {{ $products->links() }}
+            </div>
+        </section>
+    </main>
+</div>
 
-        <!-- Pagination -->
-        <div class="mt-12">
-            {{ $products->links() }}
-        </div>
-    </div>
+<style>
+    .zn-card-industrial {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+    }
+    .zn-card-industrial:hover {
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #dbdde0;
+        border-radius: 10px;
+    }
+</style>
 
-    @push('scripts')
-        <script>
-            function productFilter() {
-                return {
-                    products: @json($products->items()),
-                    search: '',
-                    category: '',
-                    marca: '',
-                    viewMode: 'grid',
+@push('scripts')
+<script>
+    function productFilter() {
+        return {
+            products: @json($products->items()),
+            search: '',
+            category: '',
+            marcasSeleccionadas: [],
+            minPrice: '',
+            maxPrice: '',
+            viewMode: 'grid',
+            
+            get filteredProducts() {
+                return this.products.filter(p => {
+                    const searchTerm = this.search.toLowerCase();
+                    const searchMatch = !this.search || 
+                        p.name.toLowerCase().includes(searchTerm) || 
+                        (p.sku && p.sku.toLowerCase().includes(searchTerm)) ||
+                        (p.description && p.description.toLowerCase().includes(searchTerm));
                     
-                    get filteredProducts() {
-                        return this.products.filter(p => {
-                            const nameMatch = !this.search || p.name.toLowerCase().includes(this.search.toLowerCase());
-                            const skuMatch = !this.search || (p.sku && p.sku.toLowerCase().includes(this.search.toLowerCase()));
-                            const categoryMatch = !this.category || (p.category && p.category.name === this.category);
-                            const marcaMatch = !this.marca || (p.attributes && p.attributes.marca === this.marca);
-                            return (nameMatch || skuMatch) && categoryMatch && marcaMatch;
-                        });
-                    },
+                    const categoryMatch = !this.category || (p.category && p.category.name === this.category);
+                    
+                    const marcaMatch = this.marcasSeleccionadas.length === 0 || 
+                        (p.attributes && this.marcasSeleccionadas.includes(p.attributes.marca));
+                    
+                    const price = parseFloat(p.price) || 0;
+                    const minPriceMatch = !this.minPrice || price >= parseFloat(this.minPrice);
+                    const maxPriceMatch = !this.maxPrice || price <= parseFloat(this.maxPrice);
+                    
+                    return searchMatch && categoryMatch && marcaMatch && minPriceMatch && maxPriceMatch;
+                });
+            },
 
-                    get visibleCount() {
-                        return this.filteredProducts.length;
-                    },
+            resetFilters() {
+                this.search = '';
+                this.category = '';
+                this.marcasSeleccionadas = [];
+                this.minPrice = '';
+                this.maxPrice = '';
+            },
 
-                    resetFilters() {
-                        this.search = '';
-                        this.category = '';
-                        this.marca = '';
-                    },
-
-                    formatPrice(price) {
-                        if (!price) return '0.00';
-                        return parseFloat(price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                    }
-                }
+            formatPrice(price) {
+                if (!price) return '0.00';
+                return parseFloat(price).toLocaleString('en-US', { 
+                    minimumFractionDigits: 2, 
+                    maximumFractionDigits: 2 
+                });
             }
-        </script>
-    @endpush
+        }
+    }
+</script>
+@endpush
 @endsection

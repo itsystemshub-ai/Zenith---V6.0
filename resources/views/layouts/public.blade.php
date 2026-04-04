@@ -11,8 +11,8 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
 
     <!-- Vite Assets -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -23,16 +23,27 @@
         [x-cloak] { display: none !important; }
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         
+        :root {
+            --zn-primary: #A2D033;
+            --zn-primary-dim: #8bb32b;
+            --zn-background: #f6f6f9;
+            --zn-surface: #ffffff;
+            --zn-on-surface: #1a1a1a;
+            --zn-outline: #e2e2e5;
+        }
+
         body {
-            font-family: 'League Spartan', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(135deg, #f8fcf4 0%, #f0f9e8 30%, #f5f7f3 100%);
-            color: #1a1a1a;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--zn-background);
+            color: var(--zn-on-surface);
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             min-height: 100vh;
         }
 
-        a { color: inherit; text-decoration: none; transition: color 0.2s; }
+        h1, h2, h3, h4, .zn-headline { font-family: 'Manrope', sans-serif; }
+
+        a { color: inherit; text-decoration: none; transition: all 0.2s; }
         img { max-width: 100%; height: auto; display: inline-block; vertical-align: middle; }
         
         /* Global Logo Fix */
@@ -41,59 +52,59 @@
         /* ===== HEADER ===== */
         .zn-header {
             position: sticky; top: 0; z-index: 50;
-            background: rgba(255,255,255,0.85);
+            background: rgba(10, 10, 10, 0.95);
             backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border-bottom: 2px solid rgba(164,214,94,0.25);
-            box-shadow: 0 4px 30px rgba(0,0,0,0.04);
+            border-bottom: 1px solid rgba(162, 208, 51, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
         .zn-header-inner {
-            max-width: 1280px; margin: 0 auto;
-            padding: 12px 24px;
+            max-width: 1400px; margin: 0 auto;
+            padding: 16px 32px;
             display: flex; justify-content: space-between; align-items: center;
         }
-        .zn-logo { display: flex; align-items: center; gap: 12px; }
-        .zn-logo img { height: 48px; width: auto; }
-        .zn-logo-text h2 { font-size: 14px; font-weight: 700; color: #333; line-height: 1.2; }
-        .zn-logo-text p { font-size: 12px; color: #8a8a8a; }
+        .zn-logo { display: flex; align-items: center; gap: 14px; }
+        .zn-logo img { height: 44px; width: auto; filter: brightness(0) invert(1); }
+        .zn-logo-text h2 { font-size: 16px; font-weight: 800; color: #fff; line-height: 1.1; text-transform: uppercase; letter-spacing: -0.5px; }
+        .zn-logo-text p { font-size: 10px; color: var(--zn-primary); font-weight: 800; text-transform: uppercase; letter-spacing: 2px; }
 
-        .zn-nav { display: flex; align-items: center; gap: 32px; }
+        .zn-nav { display: flex; align-items: center; gap: 40px; }
         .zn-nav a {
-            font-size: 15px; font-weight: 500; color: #525252;
-            transition: color 0.2s;
+            font-size: 12px; font-weight: 700; color: #a1a1a1;
+            text-transform: uppercase; letter-spacing: 1px;
+            transition: all 0.3s;
             position: relative;
         }
-        .zn-nav a:hover { color: #77a33d; }
-        .zn-nav a::after {
-            content: ''; position: absolute; bottom: -4px; left: 0; width: 0;
-            height: 2px; background: linear-gradient(90deg, #a4d65e, #77a33d);
-            transition: width 0.3s;
+        .zn-nav a:hover, .zn-nav a.active { color: var(--zn-primary); }
+        .zn-nav a.active::after {
+            content: ''; position: absolute; bottom: -8px; left: 0; width: 100%;
+            height: 2px; background: var(--zn-primary);
         }
-        .zn-nav a:hover::after { width: 100%; }
 
-        .zn-auth { display: flex; align-items: center; gap: 16px; }
-        .zn-auth a { font-size: 14px; font-weight: 500; color: #525252; }
-        .zn-auth a:hover { color: #77a33d; }
+        .zn-auth { display: flex; align-items: center; gap: 24px; }
+        .zn-auth a { font-size: 12px; font-weight: 700; color: #f0f0f0; text-transform: uppercase; letter-spacing: 1px; }
 
         .zn-btn-primary {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: linear-gradient(135deg, #a4d65e 0%, #77a33d 100%);
-            color: white; padding: 10px 24px; border-radius: 10px;
-            font-weight: 600; font-size: 14px; border: none; cursor: pointer;
-            transition: all 0.3s; box-shadow: 0 4px 15px rgba(164,214,94,0.3);
-            font-family: inherit;
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--zn-primary);
+            color: #000; padding: 12px 28px; border-radius: 4px;
+            font-weight: 800; font-size: 12px; border: none; cursor: pointer;
+            transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+            font-family: 'Manrope', sans-serif;
         }
         .zn-btn-primary:hover {
+            background: var(--zn-primary-dim);
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(164,214,94,0.45);
+            box-shadow: 0 8px 20px rgba(162, 208, 51, 0.3);
         }
 
         .zn-btn-outline {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: transparent; color: #77a33d;
-            padding: 10px 24px; border-radius: 10px;
-            font-weight: 600; font-size: 14px; cursor: pointer;
-            border: 2px solid rgba(164,214,94,0.4);
-            transition: all 0.3s; font-family: inherit;
+            display: inline-flex; align-items: center; gap: 10px;
+            background: transparent; color: var(--zn-primary);
+            padding: 11px 26px; border-radius: 4px;
+            font-weight: 800; font-size: 12px; cursor: pointer;
+            border: 2px solid var(--zn-primary);
+            transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+            font-family: 'Manrope', sans-serif;
         }
         .zn-btn-outline:hover {
             background: rgba(164,214,94,0.08);
@@ -177,33 +188,28 @@
 
         /* ===== FOOTER ===== */
         .zn-footer {
-            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+            background: #0a0a0a;
             color: #e0e0e0; padding: 80px 0 0;
-            margin-top: 80px; position: relative; overflow: hidden;
+            margin-top: 80px; position: relative;
         }
-        .zn-footer::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #a4d65e, #77a33d, transparent);
-        }
-        .zn-footer h3 { color: #a4d65e; font-size: 16px; font-weight: 700; margin-bottom: 16px; }
-        .zn-footer a { color: #b0b0b0; transition: color 0.2s; }
-        .zn-footer a:hover { color: #a4d65e; }
-        .zn-footer-logo { height: 56px; width: auto; background: #fff; padding: 8px; border-radius: 10px; }
+        .zn-footer h3 { color: #fff; font-size: 12px; font-weight: 800; margin-bottom: 24px; text-transform: uppercase; letter-spacing: 2px; }
+        .zn-footer a { color: #888; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: color 0.2s; }
+        .zn-footer a:hover { color: var(--zn-primary); }
+        .zn-footer-logo { filter: brightness(0) invert(1); height: 50px; width: auto; margin-bottom: 20px; }
         .zn-footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.08);
-            margin-top: 48px; padding: 24px 0; text-align: center;
-            color: #666; font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 60px; padding: 30px 0; text-align: center;
+            color: #555; font-size: 10px; text-transform: uppercase; font-weight: 700; letter-spacing: 2px;
         }
 
         /* ===== CART ICON ===== */
-        .zn-cart { position: relative; color: #525252; transition: color 0.2s; }
-        .zn-cart:hover { color: #77a33d; }
+        .zn-cart { position: relative; color: #fff; transition: color 0.2s; }
+        .zn-cart:hover { color: var(--zn-primary); }
         .zn-cart-count {
             position: absolute; top: -8px; right: -8px;
-            background: linear-gradient(135deg, #a4d65e, #77a33d);
-            color: white; font-size: 11px; font-weight: 700;
-            width: 20px; height: 20px; border-radius: 50%;
+            background: var(--zn-primary);
+            color: #000; font-size: 10px; font-weight: 800;
+            width: 18px; height: 18px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
         }
 
@@ -247,10 +253,10 @@
         <div class="zn-header-inner">
             <!-- Logo -->
             <a href="{{ route('home') }}" class="zn-logo">
-                <img src="{{ asset('assets/images/logo-qsp.png') }}" alt="Mayor de Repuestos La Cima">
+                <img src="{{ asset('assets/images/logo-qsp.png') }}" alt="Mayor de Repuestos LA CIMA, C.A.">
                 <div class="zn-logo-text">
                     <h2>Mayor de Repuestos</h2>
-                    <p>La Cima</p>
+                    <p>LA CIMA, C.A.</p>
                 </div>
             </a>
 
@@ -278,12 +284,9 @@
                 @auth
                     <div style="position:relative" x-data="{ open: false }">
                         <button @click="open = !open" @click.away="open = false"
-                            style="display:flex; align-items:center; gap:8px; background:none; border:none; cursor:pointer; font-family:inherit; color:#525252;">
-                            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                            </svg>
-                            <span style="font-size:14px; font-weight:500;">{{ auth()->user()->name }}</span>
+                            style="display:flex; align-items:center; gap:10px; background:none; border:none; cursor:pointer; font-family:inherit; color:#fff;">
+                            <span class="material-symbols-outlined" style="color:var(--zn-primary)">account_circle</span>
+                            <span style="font-size:12px; font-weight:700; text-transform:uppercase;">{{ auth()->user()->name }}</span>
                         </button>
                         <div x-show="open" x-cloak x-transition class="zn-dropdown">
                             <a href="{{ route('dashboard') }}">

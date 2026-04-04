@@ -209,3 +209,11 @@ Route::middleware(['auth', 'role:admin|manager'])->prefix('admin')->name('admin.
 
 // Rutas de autenticación (Breeze)
 require __DIR__ . '/auth.php';
+
+// Rutas para previsualización de archivos Stitch migrados
+Route::get('/stitch-preview/{view}', function ($view) {
+    if (view()->exists("stitch.$view")) {
+        return view("stitch.$view");
+    }
+    abort(404);
+})->name('stitch.preview');
