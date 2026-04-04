@@ -1,47 +1,59 @@
 <x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
-
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+    <div class="zn-card zn-glass">
+        <!-- Header -->
+        <div style="margin-bottom: 40px; text-align: center;">
+            <div class="zn-icon-circle">
+                <span class="material-symbols-outlined" style="font-size: 32px; color: #77a33d;">lock_person</span>
+            </div>
+            <h1 class="zn-heading-lg">Zenith <span class="zn-text-green">Premium</span></h1>
+            <p class="zn-text-muted">Ingresa tus credenciales autorizadas</p>
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+        <!-- Session Status -->
+        <x-auth-session-status class="mb-4" :status="session('status')" />
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+        <form method="POST" action="{{ route('login') }}">
+            @csrf
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+            <!-- Email Address -->
+            <div class="zn-input-group">
+                <label for="email" class="zn-label">Correo Electrónico</label>
+                <div class="zn-input-wrapper">
+                    <span class="material-symbols-outlined zn-input-icon">mail</span>
+                    <input id="email" class="zn-input" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" placeholder="admin@zenith.com">
+                </div>
+                <x-input-error :messages="$errors->get('email')" style="color: #dc2626; font-size: 12px; margin-top: 4px;" />
+            </div>
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+            <!-- Password -->
+            <div class="zn-input-group">
+                <label for="password" class="zn-label">Contraseña</label>
+                <div class="zn-input-wrapper">
+                    <span class="material-symbols-outlined zn-input-icon">lock</span>
+                    <input id="password" class="zn-input" type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+                </div>
+                <x-input-error :messages="$errors->get('password')" style="color: #dc2626; font-size: 12px; margin-top: 4px;" />
+            </div>
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+            <!-- Remember Me & Forgot Password -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 14px;">
+                <label for="remember_me" style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: #666;">
+                    <input id="remember_me" type="checkbox" name="remember" style="width: 16px; height: 16px; accent-color: #77a33d; cursor: pointer;">
+                    <span>Recordarme</span>
+                </label>
+                @if (Route::has('password.request'))
+                    <a href="{{ route('password.request') }}" style="color: #77a33d; font-weight: 700; text-decoration: none;">¿Olvidaste tu clave?</a>
+                @endif
+            </div>
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
+            <button type="submit" class="zn-btn-primary">
+                <span class="material-symbols-outlined">login</span>
+                Iniciar Sesión
+            </button>
+
+            <div style="text-align: center; margin-top: 24px; font-size: 14px; color: #888;">
+                ¿No tienes una cuenta? <a href="{{ route('register') }}" style="color: #77a33d; font-weight: 700; text-decoration: none;">Regístrate</a>
+            </div>
+        </form>
+    </div>
 </x-guest-layout>

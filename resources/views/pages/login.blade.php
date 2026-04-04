@@ -1,99 +1,73 @@
-@extends('layouts.app')
+@extends('layouts.public')
+
+@section('title', 'Ingreso al Sistema')
 
 @section('content')
-<div class="container" style="padding: 80px 15px; background-color: #f8f9fa;">
-    <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5 mx-auto" style="max-width: 500px; margin: 0 auto;">
-            <div class="login-wrapper" style="background: #fff; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #eef0f2;">
-                
-                <div class="text-center mb-4" style="text-align: center; margin-bottom: 30px;">
-                    <div style="width: 60px; height: 60px; background: rgba(29, 158, 74, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
-                        <span class="fa fa-user" style="font-size: 24px; color: #1d9e4a;"></span>
-                    </div>
-                    <h2 style="font-weight: 700; color: #333; margin-bottom: 10px; font-size: 24px;">¡Bienvenido de nuevo!</h2>
-                    <p style="color: #777; font-size: 14px;">Ingresa tus credenciales para acceder</p>
-                </div>
-
-                @if ($errors->any())
-                    <div class="alert alert-danger" style="background: #fff5f5; border: 1px solid #fed7d7; color: #c53030; padding: 12px; border-radius: 8px; margin-bottom: 25px; font-size: 14px;">
-                        <div style="display: flex; align-items: center;">
-                            <span class="fa fa-exclamation-circle" style="margin-right: 10px;"></span>
-                            <ul style="margin: 0; padding-left: 15px; list-style: none;">
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    </div>
-                @endif
-
-                <form method="POST" action="{{ route('login.post') }}">
-                    @csrf
-                    
-                    <div class="form-group" style="margin-bottom: 25px;">
-                        <label for="email" style="display: block; margin-bottom: 8px; font-weight: 600; color: #444; font-size: 14px;">Correo Electrónico</label>
-                        <div style="position: relative;">
-                            <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 45px; display: flex; align-items: center; justify-content: center; color: #999;">
-                                <span class="fa fa-envelope"></span>
-                            </div>
-                            <input type="email" name="email" id="email" class="form-control" required autofocus value="{{ old('email') }}" 
-                                placeholder="ejemplo@correo.com"
-                                style="width: 100%; padding: 12px 15px 12px 45px; border: 2px solid #eef0f2; border-radius: 8px; background: #fff; transition: all 0.3s; color: #333; font-size: 15px;">
-                        </div>
-                    </div>
-
-                    <div class="form-group" style="margin-bottom: 25px;">
-                        <label for="password" style="display: block; margin-bottom: 8px; font-weight: 600; color: #444; font-size: 14px;">Contraseña</label>
-                        <div style="position: relative;">
-                            <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 45px; display: flex; align-items: center; justify-content: center; color: #999;">
-                                <span class="fa fa-lock"></span>
-                            </div>
-                            <input type="password" name="password" id="password" class="form-control" required 
-                                placeholder="••••••••"
-                                style="width: 100%; padding: 12px 15px 12px 45px; border: 2px solid #eef0f2; border-radius: 8px; background: #fff; transition: all 0.3s; color: #333; font-size: 15px;">
-                        </div>
-                    </div>
-
-                    <div class="d-flex justify-content-between align-items-center mb-4" style="display: flex; justify-content: space-between; margin-bottom: 30px; font-size: 14px;">
-                        <label style="display: flex; align-items: center; cursor: pointer; color: #666; margin: 0;">
-                            <input type="checkbox" name="remember" style="margin-right: 8px; width: auto;"> <span style="position: relative; top: 1px;">Recordarme</span>
-                        </label>
-                        <a href="#" style="color: #1d9e4a; text-decoration: none; font-weight: 500;">¿Olvidaste tu clave?</a>
-                    </div>
-
-                    <button type="submit" style="width: 100%; padding: 14px; border: none; border-radius: 8px; background: #1d9e4a; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(29, 158, 74, 0.2);">
-                        INGRESAR
-                    </button>
-                    
-                    <div style="margin-top: 25px; text-align: center; font-size: 14px; color: #777;">
-                        ¿No tienes una cuenta? <a href="{{ route('contact') }}" style="color: #1d9e4a; font-weight: 600; text-decoration: none;">Contáctanos</a>
-                    </div>
-                </form>
+<div class="zn-container" style="display:flex; justify-content:center; align-items:center; min-height:80vh;">
+    <div class="zn-glass zn-fade-up" style="max-width:480px; width:100%; padding:48px; border:1px solid rgba(164,214,94,0.3); box-shadow:0 40px 100px rgba(0,0,0,0.1);">
+        <!-- Header -->
+        <div style="text-align:center; margin-bottom:40px;">
+            <div class="zn-icon-circle zn-icon-circle-green" style="width:72px; height:72px; margin:0 auto 24px; background:rgba(164,214,94,0.1);">
+                <span class="material-symbols-outlined" style="font-size:32px; color:#77a33d;">lock_person</span>
             </div>
-            
-            <div style="text-align: center; margin-top: 30px; color: #999; font-size: 13px;">
-                &copy; {{ date('Y') }} Radiadores y Tanques de Venezuela. Todos los derechos reservados.
-            </div>
+            <h1 class="zn-heading-lg" style="margin-bottom:8px;">Zenith <span class="zn-text-green">Premium</span></h1>
+            <p class="zn-text-muted" style="font-size:14px; font-weight:500;">Ingresa tus credenciales autorizadas</p>
         </div>
+
+        @if ($errors->any())
+            <div style="background:rgba(220,38,38,0.05); border:1px solid rgba(220,38,38,0.2); padding:16px; border-radius:12px; margin-bottom:32px; color:#dc2626; font-size:14px;">
+                <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:4px;">
+                    @foreach ($errors->all() as $error)
+                        <li style="display:flex; align-items:center; gap:8px;">
+                            <span class="material-symbols-outlined" style="font-size:16px;">error</span>
+                            {{ $error }}
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form method="POST" action="{{ route('login.post') }}" style="display:flex; flex-direction:column; gap:24px;">
+            @csrf
+            
+            <div>
+                <label style="display:block; font-weight:700; font-size:12px; color:#525252; margin-bottom:10px; text-transform:uppercase; letter-spacing:1px;">Correo Electrónico</label>
+                <div style="position:relative;">
+                    <span class="material-symbols-outlined" style="position:absolute; left:16px; top:50%; transform:translateY(-50%); font-size:20px; color:#a4d65e;">mail</span>
+                    <input type="email" name="email" required autofocus value="{{ old('email') }}" 
+                        placeholder="ejemplo@correo.com"
+                        style="width:100%; padding:14px 14px 14px 48px; background:rgba(255,255,255,0.7); border:2px solid rgba(0,0,0,0.05); border-radius:12px; font-family:inherit; outline:none; transition:all 0.3s;"
+                        onfocus="this.style.borderColor='#a4d65e'; this.style.background='#fff'" onblur="this.style.borderColor='rgba(0,0,0,0.05)'; this.style.background='rgba(255,255,255,0.7)'">
+                </div>
+            </div>
+
+            <div>
+                <label style="display:block; font-weight:700; font-size:12px; color:#525252; margin-bottom:10px; text-transform:uppercase; letter-spacing:1px;">Contraseña</label>
+                <div style="position:relative;">
+                    <span class="material-symbols-outlined" style="position:absolute; left:16px; top:50%; transform:translateY(-50%); font-size:20px; color:#a4d65e;">lock</span>
+                    <input type="password" name="password" required 
+                        placeholder="••••••••"
+                        style="width:100%; padding:14px 14px 14px 48px; background:rgba(255,255,255,0.7); border:2px solid rgba(0,0,0,0.05); border-radius:12px; font-family:inherit; outline:none; transition:all 0.3s;"
+                        onfocus="this.style.borderColor='#a4d65e'; this.style.background='#fff'" onblur="this.style.borderColor='rgba(0,0,0,0.05)'; this.style.background='rgba(255,255,255,0.7)'">
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:14px;">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#666;">
+                    <input type="checkbox" name="remember" style="width:16px; height:16px; accent-color:#77a33d; cursor:pointer;"> Recordarme
+                </label>
+                <a href="#" style="color:#77a33d; font-weight:700; text-decoration:none;">¿Olvidaste tu clave?</a>
+            </div>
+
+            <button type="submit" class="zn-btn-primary" style="justify-content:center; padding:18px; font-size:16px; gap:12px; margin-top:8px;">
+                <span class="material-symbols-outlined">login</span>
+                Iniciar Sesión
+            </button>
+            
+            <div style="text-align:center; margin-top:16px; font-size:14px; color:#888;">
+                Si tienes problemas para acceder, <a href="{{ route('contact') }}" style="color:#77a33d; font-weight:700; text-decoration:none;">contáctanos</a>
+            </div>
+        </form>
     </div>
 </div>
-
-<style>
-    .login-wrapper input:focus {
-        border-color: #1d9e4a !important;
-        outline: none;
-        box-shadow: 0 0 0 4px rgba(29, 158, 74, 0.1);
-    }
-    .login-wrapper button:hover {
-        background: #157a38 !important;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(29, 158, 74, 0.3) !important;
-    }
-    .login-wrapper button:active {
-        transform: translateY(0);
-    }
-    .login-wrapper a:hover {
-        text-decoration: underline !important;
-    }
-</style>
 @endsection

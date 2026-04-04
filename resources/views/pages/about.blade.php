@@ -1,111 +1,112 @@
 @extends('layouts.public')
 
-@section('title', 'Nosotros - LA CIMA')
+@section('title', 'Nosotros')
 
 @section('content')
-<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Header -->
-    <div class="text-center mb-12">
-        <h1 class="text-4xl font-bold text-qsp-black-800 mb-4">Sobre LA CIMA</h1>
-        <p class="text-gray-600 text-lg">MAYOR DE REPUESTO LA CIMA, C.A</p>
-        <p class="text-qsp-green-600 font-semibold">RIF: {{ config('app.rif') }}</p>
+<div class="zn-container" style="padding-top:20px; padding-bottom:40px;">
+
+    <!-- Hero -->
+    <div style="text-align:center; margin-bottom:60px;" class="zn-fade-up">
+        <span class="zn-badge zn-badge-green" style="margin-bottom:20px;">
+            <span class="material-symbols-outlined" style="font-size:16px">storefront</span>
+            Sobre Nosotros
+        </span>
+        <h1 class="zn-heading-xl" style="margin-bottom:12px;">
+            Mayor de Repuestos <span class="zn-text-gradient">LA CIMA</span>
+        </h1>
+        <p class="zn-text-muted" style="font-size:1.1rem; max-width:600px; margin:0 auto;">
+            MAYOR DE REPUESTO LA CIMA, C.A &mdash;
+            <span class="zn-text-green" style="font-weight:600;">RIF: {{ config('app.rif', 'J-40308741-5') }}</span>
+        </p>
     </div>
 
-    <div class="bg-white rounded-xl shadow-md p-8 mb-8">
-        <!-- Información Principal -->
-        <div class="prose prose-blue max-w-none">
-            <p class="text-gray-600 text-lg mb-6 leading-relaxed">
-                Somos una empresa venezolana dedicada a la comercialización de repuestos automotrices, 
-                especializados en sistemas de refrigeración, sellado y componentes para vehículos. 
-                Con años de experiencia en el mercado, nos hemos posicionado como un proveedor confiable 
-                de productos de calidad para el sector automotriz.
+    <!-- Descripción -->
+    <div class="zn-glass zn-fade-up" style="padding:40px; margin-bottom:48px; animation-delay:0.1s;">
+        <p style="font-size:1.1rem; line-height:1.9; color:#424242;">
+            Somos una empresa venezolana dedicada a la comercialización de repuestos automotrices,
+            especializados en sistemas de refrigeración, sellado y componentes para vehículos.
+            Con años de experiencia en el mercado, nos hemos posicionado como un proveedor confiable
+            de productos de calidad para el sector automotriz.
+        </p>
+    </div>
+
+    <!-- Misión y Visión -->
+    <div class="zn-grid-2" style="margin-bottom:48px;">
+        <div class="zn-card zn-fade-up" style="padding:32px; animation-delay:0.2s;">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+                <div class="zn-icon-circle zn-icon-circle-green">
+                    <span class="material-symbols-outlined">bolt</span>
+                </div>
+                <h2 class="zn-heading-md">Nuestra Misión</h2>
+            </div>
+            <p style="color:#525252; line-height:1.8;">
+                Proveer a nuestros clientes de repuestos automotrices de la más alta calidad,
+                ofreciendo un servicio personalizado, atención rápida y precios competitivos,
+                contribuyendo al óptimo funcionamiento de sus vehículos.
             </p>
+        </div>
 
-            <!-- Misión y Visión -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-                <div class="bg-qsp-green-50 p-6 rounded-xl">
-                    <h2 class="text-xl font-bold text-qsp-black-800 mb-3 flex items-center">
-                        <svg class="w-6 h-6 mr-2 text-qsp-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                        Nuestra Misión
-                    </h2>
-                    <p class="text-gray-700">
-                        Proveer a nuestros clientes de repuestos automotrices de la más alta calidad, 
-                        ofreciendo un servicio personalizado, atención rápida y precios competitivos, 
-                        contribuyendo al óptimo funcionamiento de sus vehículos.
-                    </p>
+        <div class="zn-card zn-fade-up" style="padding:32px; animation-delay:0.3s;">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+                <div class="zn-icon-circle zn-icon-circle-green">
+                    <span class="material-symbols-outlined">visibility</span>
                 </div>
-                <div class="bg-qsp-green-50 p-6 rounded-xl">
-                    <h2 class="text-xl font-bold text-qsp-black-800 mb-3 flex items-center">
-                        <svg class="w-6 h-6 mr-2 text-qsp-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                        </svg>
-                        Nuestra Visión
-                    </h2>
-                    <p class="text-gray-700">
-                        Ser reconocidos como la empresa líder en la distribución de repuestos automotrices 
-                        en Venezuela, destacándonos por la calidad de nuestros productos, la excelencia 
-                        en el servicio al cliente y la innovación constante.
-                    </p>
-                </div>
+                <h2 class="zn-heading-md">Nuestra Visión</h2>
             </div>
+            <p style="color:#525252; line-height:1.8;">
+                Ser reconocidos como la empresa líder en la distribución de repuestos automotrices
+                en Venezuela, destacándonos por la calidad de nuestros productos, la excelencia
+                en el servicio al cliente y la innovación constante.
+            </p>
+        </div>
+    </div>
 
-            <!-- Valores -->
-            <h2 class="text-2xl font-bold text-qsp-black-800 mt-8 mb-4">Nuestros Valores</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                <div class="text-center p-4 border border-qsp-green-200 rounded-lg">
-                    <div class="w-12 h-12 bg-qsp-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                        <span class="text-2xl">🤝</span>
+    <!-- Valores -->
+    <div style="margin-bottom:48px;">
+        <h2 class="zn-heading-lg" style="text-align:center; margin-bottom:32px;">Nuestros Valores</h2>
+        <div class="zn-grid-4">
+            @php
+                $values = [
+                    ['icon' => 'handshake', 'title' => 'Compromiso', 'delay' => '0.15s'],
+                    ['icon' => 'verified', 'title' => 'Calidad', 'delay' => '0.25s'],
+                    ['icon' => 'bolt', 'title' => 'Rapidez', 'delay' => '0.35s'],
+                    ['icon' => 'shield', 'title' => 'Confianza', 'delay' => '0.45s'],
+                ];
+            @endphp
+            @foreach ($values as $v)
+                <div class="zn-card zn-fade-up" style="padding:28px; text-align:center; animation-delay:{{ $v['delay'] }};">
+                    <div class="zn-icon-circle zn-icon-circle-green" style="width:56px; height:56px; margin:0 auto 16px;">
+                        <span class="material-symbols-outlined">{{ $v['icon'] }}</span>
                     </div>
-                    <h3 class="font-bold text-qsp-black-800">Compromiso</h3>
+                    <h3 style="font-weight:700; color:#333;">{{ $v['title'] }}</h3>
                 </div>
-                <div class="text-center p-4 border border-qsp-green-200 rounded-lg">
-                    <div class="w-12 h-12 bg-qsp-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                        <span class="text-2xl">✅</span>
-                    </div>
-                    <h3 class="font-bold text-qsp-black-800">Calidad</h3>
-                </div>
-                <div class="text-center p-4 border border-qsp-green-200 rounded-lg">
-                    <div class="w-12 h-12 bg-qsp-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                        <span class="text-2xl">⚡</span>
-                    </div>
-                    <h3 class="font-bold text-qsp-black-800">Rapidez</h3>
-                </div>
-                <div class="text-center p-4 border border-qsp-green-200 rounded-lg">
-                    <div class="w-12 h-12 bg-qsp-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                        <span class="text-2xl">💯</span>
-                    </div>
-                    <h3 class="font-bold text-qsp-black-800">Confianza</h3>
-                </div>
-            </div>
+            @endforeach
+        </div>
+    </div>
 
-            <!-- Información de Contacto -->
-            <h2 class="text-2xl font-bold text-qsp-black-800 mt-8 mb-4">Información de Contacto</h2>
-            <div class="bg-gray-50 rounded-xl p-6">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                        <h3 class="font-bold text-qsp-black-800 mb-3">📍 Dirección</h3>
-                        <p class="text-gray-700">{{ config('app.address') }}</p>
+    <!-- Contacto -->
+    <div class="zn-glass zn-fade-up" style="padding:40px; animation-delay:0.2s;">
+        <h2 class="zn-heading-lg" style="margin-bottom:28px;">Información de Contacto</h2>
+        <div class="zn-grid-4" style="gap:28px;">
+            @php
+                $contacts = [
+                    ['icon' => 'location_on', 'label' => 'Dirección', 'value' => config('app.address', 'VALENCIA, EDO. CARABOBO')],
+                    ['icon' => 'call', 'label' => 'Teléfonos', 'value' => config('app.phone', '+58424-4582766')],
+                    ['icon' => 'mail', 'label' => 'Email', 'value' => config('app.email', 'lacima.repuestos@gmail.com')],
+                    ['icon' => 'schedule', 'label' => 'Horario', 'value' => 'Lun - Vie: 8AM - 5PM'],
+                ];
+            @endphp
+            @foreach ($contacts as $c)
+                <div style="display:flex; align-items:flex-start; gap:12px;">
+                    <div class="zn-icon-circle zn-icon-circle-green" style="width:40px; height:40px;">
+                        <span class="material-symbols-outlined" style="font-size:18px;">{{ $c['icon'] }}</span>
                     </div>
                     <div>
-                        <h3 class="font-bold text-qsp-black-800 mb-3">📞 Teléfonos</h3>
-                        <p class="text-gray-700">Telf: {{ config('app.phone') }}</p>
-                        <p class="text-gray-700">Celular: {{ config('app.cell') }}</p>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-qsp-black-800 mb-3">✉️ Email</h3>
-                        <p class="text-gray-700">{{ config('app.email') }}</p>
-                        <p class="text-qsp-green-600 font-medium">Pedidos: {{ config('app.email_pedidos') }}</p>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-qsp-black-800 mb-3">🕐 Horario</h3>
-                        <p class="text-gray-700">Lunes a Viernes</p>
-                        <p class="text-gray-700">8:00 AM - 5:00 PM</p>
+                        <h4 style="font-weight:700; font-size:14px; color:#333; margin-bottom:4px;">{{ $c['label'] }}</h4>
+                        <p style="color:#666; font-size:14px;">{{ $c['value'] }}</p>
                     </div>
                 </div>
-            </div>
+            @endforeach
         </div>
     </div>
 </div>

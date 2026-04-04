@@ -3,31 +3,29 @@
 @section('title', $category->name)
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="zn-container" style="padding-top:20px; padding-bottom:40px;">
     <!-- Breadcrumb -->
-    <nav class="flex mb-8" aria-label="Breadcrumb">
-        <ol class="inline-flex items-center space-x-2">
-            <li><a href="{{ route('home') }}" class="text-gray-600 hover:text-blue-600">Inicio</a></li>
-            <li class="text-gray-400">/</li>
-            <li><a href="{{ route('categories.index') }}" class="text-gray-600 hover:text-blue-600">Categorías</a></li>
-            <li class="text-gray-400">/</li>
-            <li class="text-gray-800 font-semibold">{{ $category->name }}</li>
-        </ol>
+    <nav style="display:flex; gap:12px; align-items:center; margin-bottom:40px; font-size:14px;" class="zn-fade-up">
+        <a href="{{ route('home') }}" class="zn-text-muted hover:zn-text-green">Inicio</a>
+        <span class="zn-text-muted">/</span>
+        <a href="{{ route('categories.index') }}" class="zn-text-muted hover:zn-text-green">Categorías</a>
+        <span class="zn-text-muted">/</span>
+        <span class="zn-text-green" style="font-weight:700;">{{ $category->name }}</span>
     </nav>
 
     <!-- Header -->
-    <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-800 mb-2">{{ $category->name }}</h1>
-        <p class="text-gray-600">{{ $products->total() }} productos encontrados</p>
+    <div style="margin-bottom:48px;" class="zn-fade-up">
+        <h1 class="zn-heading-lg" style="margin-bottom:8px;">{{ $category->name }}</h1>
+        <p class="zn-text-muted">{{ $products->total() }} productos encontrados</p>
     </div>
 
     <!-- Subcategorías -->
     @if($category->children->count() > 0)
-        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
-            <h2 class="text-lg font-semibold text-gray-800 mb-4">Subcategorías</h2>
-            <div class="flex flex-wrap gap-3">
+        <div class="zn-glass zn-fade-up" style="padding:24px; margin-bottom:48px; display:flex; flex-direction:column; gap:16px;">
+            <h2 class="zn-heading-md" style="font-size:1rem; text-transform:uppercase; letter-spacing:1px; color:#8a8a8a;">Subcategorías</h2>
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
                 @foreach($category->children as $child)
-                    <a href="{{ route('categories.show', $child->slug) }}" class="bg-blue-50 text-blue-700 px-4 py-2 rounded-full hover:bg-blue-100 transition">
+                    <a href="{{ route('categories.show', $child->slug) }}" class="zn-btn-outline" style="padding:8px 20px; font-size:13px; border-radius:99px;">
                         {{ $child->name }}
                     </a>
                 @endforeach
@@ -36,38 +34,49 @@
     @endif
 
     <!-- Productos Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <div class="zn-grid-4">
         @forelse($products as $product)
-            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+            <div class="zn-card zn-fade-up" style="animation-delay: {{ $loop->index * 0.05 }}s;">
                 <a href="{{ route('products.show', $product->slug) }}">
-                    <div class="h-48 bg-gray-200 flex items-center justify-center overflow-hidden">
+                    <div style="height:200px; background:#f5f7f3; display:flex; align-items:center; justify-content:center; overflow:hidden;">
                         @if($product->image)
-                            <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" class="w-full h-full object-cover hover:scale-110 transition">
+                            <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" 
+                                style="width:100%; height:100%; object-cover; transition:transform 0.4s;"
+                                onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
                         @else
-                            <span class="text-gray-400">Sin imagen</span>
+                            <span class="material-symbols-outlined" style="font-size:48px; color:#d1d5db;">package_2</span>
                         @endif
                     </div>
-                    <div class="p-4">
-                        <h3 class="font-semibold text-gray-800 mb-2 truncate">{{ $product->name }}</h3>
-                        <p class="text-sm text-gray-500 mb-2">{{ $product->category?->name ?? 'Sin categoría' }}</p>
-                        @if($product->price)
-                            <p class="text-lg font-bold text-blue-600">${{ number_format($product->price, 2) }}</p>
-                        @else
-                            <p class="text-sm text-gray-500">Consultar precio</p>
-                        @endif
+                    <div style="padding:20px;">
+                        <h3 style="font-weight:700; color:#1a1a1a; font-size:15px; margin-bottom:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                            {{ $product->name }}
+                        </h3>
+                        <p style="font-size:12px; color:#8a8a8a; margin-bottom:12px;">{{ $product->category?->name ?? 'Sin categoría' }}</p>
+                        
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            @if($product->price)
+                                <p class="zn-text-green" style="font-weight:800; font-size:18px;">${{ number_format($product->price, 2) }}</p>
+                            @else
+                                <p style="font-size:12px; color:#8a8a8a; font-style:italic;">Consultar precio</p>
+                            @endif
+                            <span class="material-symbols-outlined zn-text-green" style="font-size:20px;">add_shopping_cart</span>
+                        </div>
                     </div>
                 </a>
             </div>
         @empty
-            <div class="col-span-full text-center py-12">
-                <p class="text-gray-500 text-lg">No hay productos en esta categoría</p>
+            <div style="grid-column: span 4; text-align:center; padding:100px 0;">
+                <span class="material-symbols-outlined" style="font-size:64px; color:#d1d5db; margin-bottom:20px;">inventory_2</span>
+                <p class="zn-text-muted" style="font-size:1.1rem;">No hay productos en esta categoría aún.</p>
             </div>
         @endforelse
     </div>
 
     <!-- Paginación -->
-    <div class="mt-8">
-        {{ $products->links() }}
-    </div>
+    @if($products->hasPages())
+        <div style="margin-top:60px; display:flex; justify-content:center;">
+            {{ $products->links() }}
+        </div>
+    @endif
 </div>
 @endsection

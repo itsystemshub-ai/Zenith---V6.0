@@ -33,12 +33,76 @@
         body {
             overflow-x: hidden;
             max-width: 100vw;
+            font-family: 'League Spartan', sans-serif;
+            background-color: #f8fcf4;
         }
 
-        /* Scroll horizontal para tablas anchas */
-        .table-responsive {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
+        /* Zenith Premium Design System (zn-*) */
+        .zn-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(164, 214, 94, 0.3);
+        }
+
+        .zn-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .zn-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(164, 214, 94, 0.15);
+            border-color: rgba(164, 214, 94, 0.4);
+        }
+
+        .zn-btn-primary {
+            background: linear-gradient(135deg, #a4d65e 0%, #77a33d 100%);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            border: none;
+            box-shadow: 0 4px 12px rgba(164, 214, 94, 0.3);
+        }
+
+        .zn-btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(164, 214, 94, 0.4);
+            filter: brightness(1.05);
+        }
+
+        .zn-icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .zn-text-green { color: #77a33d; }
+        .zn-bg-green-soft { background: rgba(164, 214, 94, 0.1); color: #77a33d; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a4d65e; }
+
+        /* Sidebar & Header Refining */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(164, 214, 94, 0.2);
         }
     </style>
 
@@ -48,238 +112,69 @@
 <body class="font-sans antialiased bg-qsp-green-50/30 flex flex-col min-h-screen text-qsp-black-900 selection:bg-qsp-green-200">
 
     <!-- Header Superior Premium -->
-    <header class="glass-panel sticky top-0 z-50 h-16 border-b border-qsp-green-200/50">
-        <nav class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 h-full">
-            <div class="flex justify-between items-center h-full">
-                <!-- Logo -->
-                <div class="flex items-center gap-4">
-                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2">
-                        <img src="{{ asset('assets/images/logo-qsp.png') }}" alt="QSP" class="h-8 w-auto">
-                        <div>
-                            <p class="text-sm font-bold text-gray-800">ERP Zenith</p>
-                            <p class="text-xs text-gray-500">QSP System</p>
-                        </div>
+    <header class="zn-glass" style="position: sticky; top: 0; z-index: 100; height: 72px; border-bottom: 1px solid rgba(164,214,94,0.3); background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);">
+        <div style="max-width: 1440px; margin: 0 auto; padding: 0 24px; height: 100%; display: flex; justify-content: space-between; align-items: center;">
+            <!-- Left Side: Logo -->
+            <div style="display: flex; align-items: center; gap: 40px;">
+                <a href="{{ route('dashboard') }}" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                    <img src="{{ asset('assets/images/logo-qsp.png') }}" alt="QSP" style="height: 44px; width: auto; object-fit: contain;">
+                    <div style="display: flex; flex-direction: column;">
+                        <span style="font-size: 16px; font-weight: 800; color: #1a1a1a; line-height: 1.1;">ERP Zenith</span>
+                        <span style="font-size: 11px; font-weight: 700; color: #77a33d; text-transform: uppercase;">QSP PREMIUM</span>
+                    </div>
+                </a>
+
+                <!-- Main Nav -->
+                <nav style="display: flex; align-items: center; gap: 8px;">
+                    <a href="{{ route('dashboard') }}" class="zn-bg-green-soft" style="padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">dashboard</span>
+                        <span class="hidden md:inline">Dashboard</span>
                     </a>
-                </div>
-
-                <!-- Navegación Desktop -->
-                <div class="flex items-center space-x-1">
-                    <!-- Dashboard -->
-                    <a href="{{ route('dashboard') }}"
-                        class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-qsp-green-600 hover:bg-gray-50 rounded-lg transition flex items-center gap-2">
-                        <span class="material-symbols-outlined text-lg">dashboard</span>
-                        Dashboard
-                    </a>
-
-                    <!-- Público Dropdown -->
-                    <div class="relative" x-data="{ open: false }">
-                        <button @click="open = !open" @click.away="open = false"
-                            class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-qsp-green-600 hover:bg-gray-50 rounded-lg transition flex items-center gap-2">
-                            <span class="material-symbols-outlined text-lg">public</span>
-                            Público
-                            <span class="material-symbols-outlined text-sm"
-                                :class="open ? 'rotate-180' : ''">expand_more</span>
-                        </button>
-                        <div x-show="open" x-cloak x-transition
-                            class="absolute left-0 mt-1 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
-                            <a href="{{ route('home') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span class="material-symbols-outlined text-sm align-middle mr-2">home</span>Inicio
-                            </a>
-                            <a href="{{ route('products.index') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span
-                                    class="material-symbols-outlined text-sm align-middle mr-2">storefront</span>Productos
-                            </a>
-                            <a href="{{ route('categories.index') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span
-                                    class="material-symbols-outlined text-sm align-middle mr-2">category</span>Categorías
-                            </a>
-                            <a href="{{ route('about') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span class="material-symbols-outlined text-sm align-middle mr-2">info</span>Nosotros
-                            </a>
-                            <a href="{{ route('contact') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span class="material-symbols-outlined text-sm align-middle mr-2">mail</span>Contacto
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Inventario Dropdown -->
-                    <div class="relative" x-data="{ open: false }">
-                        <button @click="open = !open" @click.away="open = false"
-                            class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-qsp-green-600 hover:bg-gray-50 rounded-lg transition flex items-center gap-2">
-                            <span class="material-symbols-outlined text-lg">inventory_2</span>
-                            Inventario
-                            <span class="material-symbols-outlined text-sm"
-                                :class="open ? 'rotate-180' : ''">expand_more</span>
-                        </button>
-                        <div x-show="open" x-cloak x-transition
-                            class="absolute left-0 mt-1 w-52 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
-                            <a href="{{ route('admin.products.index') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span
-                                    class="material-symbols-outlined text-sm align-middle mr-2">package</span>Productos
-                            </a>
-                            <a href="{{ route('admin.categories.index') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span
-                                    class="material-symbols-outlined text-sm align-middle mr-2">category</span>Categorías
-                            </a>
-                            <div class="border-t border-gray-100 my-1"></div>
-                            <a href="{{ route('modulos.inventario.reportes') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span
-                                    class="material-symbols-outlined text-sm align-middle mr-2">assessment</span>Reportes
-                            </a>
-                            <a href="{{ route('modulos.inventario.movimientos') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span
-                                    class="material-symbols-outlined text-sm align-middle mr-2">swap_horiz</span>Movimientos
-                            </a>
-                            <a href="{{ route('modulos.inventario.kardex') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span class="material-symbols-outlined text-sm align-middle mr-2">history</span>Kardex
-                            </a>
-                            <a href="{{ route('modulos.inventario.valoracion') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span
-                                    class="material-symbols-outlined text-sm align-middle mr-2">attach_money</span>Valoración
-                            </a>
-                            <a href="{{ route('modulos.inventario.ajustes') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span
-                                    class="material-symbols-outlined text-sm align-middle mr-2">edit_note</span>Ajustes
-                            </a>
-                            <a href="{{ route('modulos.bi-avanzado') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span class="material-symbols-outlined text-sm align-middle mr-2">analytics</span>BI
-                                Avanzado
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Ventas Dropdown -->
-                    <div class="relative" x-data="{ open: false }">
-                        <button @click="open = !open" @click.away="open = false"
-                            class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-qsp-green-600 hover:bg-gray-50 rounded-lg transition flex items-center gap-2">
-                            <span class="material-symbols-outlined text-lg">point_of_sale</span>
-                            Ventas
-                            <span class="material-symbols-outlined text-sm"
-                                :class="open ? 'rotate-180' : ''">expand_more</span>
-                        </button>
-                        <div x-show="open" x-cloak x-transition
-                            class="absolute left-0 mt-1 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
-                            <a href="{{ route('modulos.comercial.ventas') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span
-                                    class="material-symbols-outlined text-sm align-middle mr-2">shopping_cart</span>Ventas
-                            </a>
-                            <a href="{{ route('modulos.comercial.pos') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span class="material-symbols-outlined text-sm align-middle mr-2">storefront</span>POS
-                            </a>
-                            <a href="{{ route('modulos.comercial.crm') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span class="material-symbols-outlined text-sm align-middle mr-2">group</span>CRM
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Configuración Dropdown -->
-                    <div class="relative" x-data="{ open: false }">
-                        <button @click="open = !open" @click.away="open = false"
-                            class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-qsp-green-600 hover:bg-gray-50 rounded-lg transition flex items-center gap-2">
-                            <span class="material-symbols-outlined text-lg">settings</span>
-                            Configuración
-                            <span class="material-symbols-outlined text-sm"
-                                :class="open ? 'rotate-180' : ''">expand_more</span>
-                        </button>
-                        <div x-show="open" x-cloak x-transition
-                            class="absolute left-0 mt-1 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
-                            <a href="{{ route('modulos.configuracion.usuarios') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span class="material-symbols-outlined text-sm align-middle mr-2">person</span>Usuarios
-                            </a>
-                            <a href="{{ route('modulos.configuracion.seguridad') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span
-                                    class="material-symbols-outlined text-sm align-middle mr-2">security</span>Seguridad
-                            </a>
-                            <a href="{{ route('modulos.configuracion.tablas') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span
-                                    class="material-symbols-outlined text-sm align-middle mr-2">table_chart</span>Tablas
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Icons & User -->
-                <div class="flex items-center gap-2">
-                    <!-- Carrito -->
-                    <a href="{{ route('cart.index') }}"
-                        class="relative p-2 rounded-full hover:bg-gray-100 text-gray-700 hover:text-qsp-green-600 transition">
-                        <span class="material-symbols-outlined text-xl">shopping_cart</span>
-                        @if (session('cart_count') ?? 0 > 0)
-                            <span
-                                class="absolute top-1 right-1 bg-qsp-green-400 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
-                                {{ session('cart_count', 0) }}
-                            </span>
-                        @endif
+                    
+                    <a href="{{ route('home') }}" style="padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 13px; text-decoration: none; color: #555; display: flex; align-items: center; gap: 8px;">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">public</span>
+                        <span class="hidden md:inline">Tienda</span>
                     </a>
 
-                    <!-- Notificaciones -->
-                    <a href="{{ route('notifications.index') }}"
-                        class="relative p-2 rounded-full hover:bg-gray-100 text-gray-700 hover:text-qsp-green-600 transition">
-                        <span class="material-symbols-outlined text-xl">notifications</span>
-                        @if (auth()->user()->unreadNotifications()->count() > 0)
-                            <span
-                                class="absolute top-1 right-1 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
-                                {{ auth()->user()->unreadNotifications()->count() }}
-                            </span>
-                        @endif
-                    </a>
-
-                    <!-- Botón Instalar (Estilo WhatsApp Web - Visible) -->
-                    <button onclick="installPWA()" id="pwa-install-btn"
-                        class="flex items-center gap-1.5 px-4 py-2 bg-qsp-green-400 hover:bg-qsp-green-600 text-white rounded-full transition text-sm font-medium shadow-md hover:shadow-lg"
-                        style="display:none;">
-                        <span class="material-symbols-outlined text-base">download</span>
-                        <span class="hidden md:inline">Instalar</span>
-                    </button>
-
-                    <!-- User Dropdown -->
-                    <div class="relative ml-1" x-data="{ open: false }">
-                        <button @click="open = !open" @click.away="open = false"
-                            class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:text-qsp-green-600 hover:bg-gray-50 rounded-lg transition">
-                            <span class="material-symbols-outlined text-xl">person</span>
-                            <span class="hidden lg:block max-w-[120px] truncate">{{ auth()->user()->name }}</span>
-                            <span class="material-symbols-outlined text-sm"
-                                :class="open ? 'rotate-180' : ''">expand_more</span>
+                    <div style="position: relative;" x-data="{ open: false }">
+                        <button @click="open = !open" @click.away="open = false" style="padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; color: #555; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">inventory_2</span>
+                            <span class="hidden md:inline">Inventario</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">expand_more</span>
                         </button>
-                        <div x-show="open" x-cloak x-transition
-                            class="absolute right-0 mt-1 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
-                            <a href="{{ route('dashboard') }}"
-                                class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition">
-                                <span class="material-symbols-outlined text-lg">dashboard</span>
-                                Dashboard
+                        <div x-show="open" x-cloak class="zn-card zn-glass" style="position: absolute; top: 110%; left: 0; width: 220px; z-index: 200; padding: 12px;">
+                            <a href="{{ route('admin.products.index') }}" style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; color: #333; text-decoration: none; font-size: 14px; font-weight: 600;">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">package_2</span> Perfil de Productos
                             </a>
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button type="submit"
-                                    class="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition text-left">
-                                    <span class="material-symbols-outlined text-lg">logout</span>
-                                    Cerrar Sesión
-                                </button>
-                            </form>
+                            <a href="{{ route('admin.categories.index') }}" style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 8px; color: #333; text-decoration: none; font-size: 14px; font-weight: 600;">
+                                <span class="material-symbols-outlined" style="font-size: 18px;">category</span> Categorías
+                            </a>
                         </div>
                     </div>
+
+                    <a href="{{ route('modulos.comercial.ventas') }}" style="padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; color: #555; display: flex; align-items: center; gap: 8px;">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">receipt_long</span>
+                        <span class="hidden lg:inline">Ventas</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Right Side: Utils & Profile -->
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="display: flex; align-items: center; background: #f0f0f0; padding: 4px; border-radius: 12px;">
+                     <button style="padding: 8px; background: white; border: none; border-radius: 8px; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                        <span class="material-symbols-outlined" style="font-size: 20px; color: #77a33d;">person</span>
+                        <span style="font-size: 13px; font-weight: 700; color: #333;">{{ auth()->user()->name }}</span>
+                     </button>
+                     <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" style="padding: 8px 12px; background: transparent; border: none; color: #dc2626; cursor: pointer; display: flex; align-items: center;">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">logout</span>
+                        </button>
+                     </form>
                 </div>
             </div>
-        </nav>
+        </div>
     </header>
 
     <!-- Contenido Principal ERP -->
@@ -290,49 +185,44 @@
     </main>
 
     <!-- Footer ERP Premium -->
-    <footer
-        class="bg-qsp-black-950 text-white py-10 border-t-2 border-qsp-green-400/50 relative overflow-hidden mt-auto">
-        <div class="absolute inset-0 bg-linear-to-br from-qsp-green-400/5 to-transparent pointer-events-none"></div>
-        <div class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <footer class="zn-footer" style="padding: 60px 0 30px; margin-top: 60px; background: #1a1a1a; color: #fff; border-t: 1px solid rgba(164,214,94,0.3);">
+        <div style="max-width: 1440px; margin: 0 auto; padding: 0 24px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-bottom: 40px;">
                 <!-- Logo & Info -->
                 <div>
-                    <div class="flex items-center gap-2 mb-2">
-                        <img src="{{ asset('assets/images/logo-qsp.png') }}" alt="QSP"
-                            class="h-10 w-auto bg-white p-1 rounded">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+                        <img src="{{ asset('assets/images/logo-qsp.png') }}" alt="QSP" style="height: 40px; width: auto; background: white; padding: 6px; border-radius: 8px;">
                         <div>
-                            <p class="text-sm font-bold text-qsp-green-400">ERP Zenith</p>
-                            <p class="text-xs text-gray-400">QSP System</p>
+                            <p style="font-size: 14px; font-weight: 800; color: #a4d65e; margin: 0;">ERP Zenith</p>
+                            <p style="font-size: 10px; color: #888; margin: 0; text-transform: uppercase;">QSP System Premium</p>
                         </div>
                     </div>
-                    <p class="text-xs text-gray-400">
-                        &copy; {{ date('Y') }} Mayor de Repuestos LA CIMA
+                    <p style="font-size: 13px; color: #aaa; line-height: 1.6;">
+                        Sistema de Gestión Empresarial Optimizado para repuestos automotrices. 
+                        Control total de inventario y ventas en una sola plataforma.
                     </p>
                 </div>
 
                 <!-- Enlaces Rápidos -->
                 <div>
-                    <h4 class="text-sm font-bold text-qsp-green-400 mb-2">Enlaces Rápidos</h4>
-                    <div class="flex flex-wrap gap-3 text-xs">
-                        <a href="{{ route('home') }}"
-                            class="text-gray-300 hover:text-qsp-green-400 transition">Inicio</a>
-                        <a href="{{ route('products.index') }}"
-                            class="text-gray-300 hover:text-qsp-green-400 transition">Productos</a>
-                        <a href="{{ route('categories.index') }}"
-                            class="text-gray-300 hover:text-qsp-green-400 transition">Categorías</a>
-                        <a href="{{ route('about') }}"
-                            class="text-gray-300 hover:text-qsp-green-400 transition">Nosotros</a>
-                        <a href="{{ route('contact') }}"
-                            class="text-gray-300 hover:text-qsp-green-400 transition">Contacto</a>
+                    <h4 style="font-size: 14px; font-weight: 700; color: #a4d65e; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">Navegación</h4>
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                        <a href="{{ route('home') }}" style="color: #ccc; font-size: 13px; text-decoration: none; font-weight: 500;">Inicio</a>
+                        <a href="{{ route('products.index') }}" style="color: #ccc; font-size: 13px; text-decoration: none; font-weight: 500;">Productos</a>
+                        <a href="{{ route('categories.index') }}" style="color: #ccc; font-size: 13px; text-decoration: none; font-weight: 500;">Categorías</a>
                     </div>
                 </div>
 
-                <!-- Info -->
-                <div class="text-right">
-                    <p class="text-xs text-gray-400">RIF: {{ config('app.rif', 'J-40308741-5') }}</p>
-                    <p class="text-xs text-gray-400">Valencia, Estado Carabobo, Venezuela</p>
-                    <p class="text-xs text-qsp-green-400 mt-1">ERP Zenith v6.0</p>
+                <!-- Info Legal -->
+                <div style="text-align: right;">
+                    <p style="font-size: 12px; color: #888; margin-bottom: 4px;">RIF: {{ config('app.rif', 'J-40308741-5') }}</p>
+                    <p style="font-size: 12px; color: #888; margin-bottom: 4px;">Mayor de Repuestos LA CIMA, C.A.</p>
+                    <p style="font-size: 12px; color: #a4d65e; font-weight: 700;">Versión 6.0 Stable</p>
                 </div>
+            </div>
+            
+            <div style="padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center;">
+                <p style="font-size: 11px; color: #555;">&copy; {{ date('Y') }} Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>

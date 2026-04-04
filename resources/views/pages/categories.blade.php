@@ -3,47 +3,61 @@
 @section('title', 'Categorías de Repuestos')
 
 @section('content')
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-            <h1 class="text-3xl font-bold text-gray-800 mb-4">Nuestras Categorías</h1>
-            <p class="text-gray-600">Explora nuestros productos por categoría</p>
-        </div>
+<div class="zn-container" style="padding-top:20px; padding-bottom:40px;">
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @foreach ($categories as $category)
-                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
-                    <div class="p-6">
-                        <div class="flex items-center mb-4">
-                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
-                                <span class="text-2xl">🔧</span>
-                            </div>
-                            <h3 class="text-xl font-semibold text-gray-800">{{ $category->name }}</h3>
+    <!-- Header -->
+    <div style="text-align:center; margin-bottom:60px;" class="zn-fade-up">
+        <span class="zn-badge zn-badge-green" style="margin-bottom:20px;">
+            <span class="material-symbols-outlined" style="font-size:16px">category</span>
+            Catálogo por Familias
+        </span>
+        <h1 class="zn-heading-xl" style="margin-bottom:12px;">
+            Nuestras <span class="zn-text-gradient">Categorías</span>
+        </h1>
+        <p class="zn-text-muted" style="font-size:1.1rem; max-width:600px; margin:0 auto;">
+            Explora nuestra amplia gama de repuestos organizados para tu comodidad.
+        </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="zn-grid-3">
+        @foreach ($categories as $category)
+            <div class="zn-card zn-fade-up" style="animation-delay: {{ $loop->index * 0.05 }}s;">
+                <div style="padding:32px;">
+                    <div style="display:flex; align-items:center; gap:16px; margin-bottom:24px;">
+                        <div class="zn-icon-circle zn-icon-circle-green" style="width:56px; height:56px;">
+                            <span class="material-symbols-outlined" style="font-size:28px;">settings_suggest</span>
                         </div>
+                        <h3 class="zn-heading-md">{{ $category->name }}</h3>
+                    </div>
 
-                        @if ($category->children->count() > 0)
-                            <ul class="space-y-2 mb-4">
-                                @foreach ($category->children as $child)
-                                    <li>
-                                        <a href="{{ route('categories.show', $child->slug) }}"
-                                            class="text-gray-600 hover:text-blue-600 transition flex items-center">
-                                            <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
-                                            {{ $child->name }}
-                                        </a>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
+                    @if ($category->children->count() > 0)
+                        <ul style="list-style:none; display:flex; flex-direction:column; gap:8px; margin-bottom:24px;">
+                            @foreach ($category->children as $child)
+                                <li>
+                                    <a href="{{ route('categories.show', $child->slug) }}"
+                                        style="font-size:14px; color:#525252; display:flex; align-items:center; gap:8px; transition:color 0.2s;"
+                                        onmouseover="this.style.color='#77a33d'" onmouseout="this.style.color='#525252'">
+                                        <span style="width:6px; height:6px; background:#a4d65e; border-radius:50%;"></span>
+                                        {{ $child->name }}
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
 
-                        <div class="flex justify-between items-center pt-4 border-t border-gray-200">
-                            <span class="text-sm text-gray-500">{{ $category->products_count }} productos</span>
-                            <a href="{{ route('categories.show', $category->slug) }}"
-                                class="text-blue-600 hover:text-blue-800 font-semibold transition">
-                                Ver productos →
-                            </a>
-                        </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:20px; border-top:1px solid rgba(164,214,94,0.15);">
+                        <span style="font-size:13px; font-weight:600; color:#8a8a8a;">
+                            {{ $category->products_count }} productos
+                        </span>
+                        <a href="{{ route('categories.show', $category->slug) }}" class="zn-text-green" style="font-weight:700; font-size:14px; display:flex; align-items:center; gap:4px;">
+                            Explorar
+                            <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+                        </a>
                     </div>
                 </div>
-            @endforeach
-        </div>
+            </div>
+        @endforeach
     </div>
+</div>
 @endsection

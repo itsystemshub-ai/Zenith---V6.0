@@ -1,277 +1,168 @@
 @extends('layouts.public')
 
-@section('title', 'Inicio - Repuestos de Motor para Todo Tipo de Vehículos')
+@section('title', 'Inicio - Zenith Premium - Expertos en Repuestos de Motor')
 
 @section('content')
     <!-- Hero Section -->
-    <div class="bg-gradient-to-br from-primary-700 via-primary-600 to-secondary-600 text-white py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 class="text-4xl md:text-6xl font-bold mb-6 drop-shadow-lg">
-                Expertos en Repuestos de Motor para Todo Tipo de Vehículos
-            </h1>
-            <p class="text-xl md:text-2xl mb-10 max-w-4xl mx-auto drop-shadow-md">
-                La más amplia variedad de repuestos para autos, camionetas, camiones, tractores, autobuses y maquinaria
-                pesada. Calidad garantizada y servicio experto.
-            </p>
-            <div class="flex justify-center gap-4 flex-wrap">
-                <a href="#productos"
-                    class="bg-white text-primary-700 px-10 py-4 rounded-full font-bold hover:bg-gray-100 transition shadow-lg hover:shadow-xl hover:scale-105 transform duration-300">
-                    Ver Catálogo
-                </a>
-                <a href="{{ route('contact') }}"
-                    class="bg-transparent border-2 border-white text-white px-10 py-4 rounded-full font-bold hover:bg-white hover:text-primary-700 transition shadow-lg hover:scale-105 transform duration-300">
-                    Contáctenos
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Estadísticas -->
-    <div class="bg-white py-12 border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                <div class="p-4">
-                    <div class="text-4xl font-bold text-primary-600 mb-2">{{ number_format($stats['total_products']) }}+
-                    </div>
-                    <div class="text-gray-600">Productos Disponibles</div>
-                </div>
-                <div class="p-4">
-                    <div class="text-4xl font-bold text-primary-600 mb-2">{{ number_format($stats['total_categories']) }}+
-                    </div>
-                    <div class="text-gray-600">Categorías</div>
-                </div>
-                <div class="p-4">
-                    <div class="text-4xl font-bold text-primary-600 mb-2">{{ number_format($stats['total_brands']) }}+</div>
-                    <div class="text-gray-600">Marcas Compatibles</div>
-                </div>
-                <div class="p-4">
-                    <div class="text-4xl font-bold text-primary-600 mb-2">100%</div>
-                    <div class="text-gray-600">Calidad Garantizada</div>
+    <div style="position: relative; overflow: hidden; padding: 100px 0; background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);">
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('{{ asset('assets/images/hero-pattern.png') }}'); opacity: 0.1; pointer-events: none;"></div>
+        <div class="zn-container" style="position: relative; z-index: 10; text-align: center;">
+            <div class="zn-fade-up">
+                <span style="display: inline-block; padding: 8px 16px; background: rgba(164,214,94,0.1); border: 1px solid rgba(164,214,94,0.3); border-radius: 50px; color: #a4d65e; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px;">Líderes en Repuestos de Motor</span>
+                <h1 class="zn-heading-lg" style="font-size: 48px; line-height: 1.1; color: white; max-width: 900px; margin: 0 auto 24px;">Expertos en <span class="zn-text-green">Repuestos Premium</span> para Todo Tipo de Vehículos</h1>
+                <p style="color: #ccc; font-size: 18px; max-width: 700px; margin: 0 auto 40px; font-weight: 500;">
+                    La más amplia variedad de repuestos para autos, camiones, tractores y maquinaria pesada. 
+                    Calidad garantizada **QSP System** para el mercado venezolano.
+                </p>
+                <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+                    <a href="{{ route('products.index') }}" class="zn-btn-primary" style="padding: 18px 40px; font-size: 16px;">
+                        <span class="material-symbols-outlined">storefront</span>
+                        Explorar Catálogo
+                    </a>
+                    <a href="{{ route('contact') }}" class="zn-btn-outline" style="padding: 18px 40px; font-size: 16px;">
+                        <span class="material-symbols-outlined">mail</span>
+                        Contáctenos
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Categorías Principales -->
-    <div class="bg-gradient-to-br from-gray-50 to-gray-100 py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Categorías Principales</h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-primary-600 to-secondary-600 mx-auto mb-4"></div>
-                <p class="text-gray-600 text-lg">Encuentra fácilmente lo que necesitas para tu vehículo</p>
+    <!-- Quick Stats -->
+    <div style="background: white; border-bottom: 1px solid #efefef;">
+        <div class="zn-container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; padding: 60px 0;">
+                <div style="text-align: center;">
+                    <div style="font-size: 40px; font-weight: 800; color: #1a1a1a; margin-bottom: 8px;">{{ number_format($stats['total_products']) }}+</div>
+                    <div style="color: #888; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Productos</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 40px; font-weight: 800; color: #77a33d; margin-bottom: 8px;">{{ number_format($stats['total_categories']) }}</div>
+                    <div style="color: #888; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Categorías</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 40px; font-weight: 800; color: #1a1a1a; margin-bottom: 8px;">{{ number_format($stats['total_brands']) }}+</div>
+                    <div style="color: #888; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Marcas QSP</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 40px; font-weight: 800; color: #77a33d; margin-bottom: 8px;">100%</div>
+                    <div style="color: #888; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Garantía</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categorías Destacadas -->
+    <section style="padding: 100px 0; background: #f8fcf4;">
+        <div class="zn-container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px;">
+                <div>
+                    <h2 class="zn-heading-lg" style="text-align: left; margin-bottom: 8px;">Busca por <span class="zn-text-green">Categoría</span></h2>
+                    <p style="color: #666; font-size: 16px;">Encuentra el componente exacto para tu motor</p>
+                </div>
+                <a href="{{ route('categories.index') }}" class="zn-text-green" style="font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                    Ver todas <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px;">
                 @foreach ($categories as $category)
-                    @if ($category->slug)
-                        <a href="{{ route('categories.show', $category->slug) }}"
-                            class="bg-white rounded-xl shadow-md p-6 text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 group">
-                            <div
-                                class="w-16 h-16 bg-gradient-to-br from-primary-100 to-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
-                                <span class="text-3xl">🔧</span>
-                            </div>
-                            <h3
-                                class="font-bold text-gray-800 text-sm mb-2 group-hover:text-primary-600 transition-colors line-clamp-2">
-                                {{ $category->name }}</h3>
-                            <p class="text-xs text-gray-500">{{ $category->products_count }} productos</p>
-                        </a>
-                    @endif
+                    <a href="{{ route('categories.show', $category->slug) }}" class="zn-card" style="padding: 32px; text-align: center; text-decoration: none; display: block;">
+                        <div class="zn-icon-circle zn-icon-circle-green" style="width: 64px; height: 64px; margin: 0 auto 20px;">
+                            <span class="material-symbols-outlined" style="font-size: 28px;">settings_suggest</span>
+                        </div>
+                        <h3 style="font-size: 16px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px;">{{ $category->name }}</h3>
+                        <p style="font-size: 13px; color: #888;">{{ $category->products_count }} productos</p>
+                    </a>
                 @endforeach
             </div>
-
-            <div class="text-center mt-12">
-                <a href="{{ route('categories.index') }}"
-                    class="inline-block bg-gradient-to-r from-primary-600 to-secondary-600 text-white px-10 py-4 rounded-full font-bold hover:from-primary-700 hover:to-secondary-700 transition shadow-lg hover:shadow-xl hover:scale-105 transform duration-300">
-                    Ver Todas las Categorías
-                </a>
-            </div>
         </div>
-    </div>
+    </section>
 
     <!-- Productos Destacados -->
-    <div id="productos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="text-center mb-16">
-            <h2 class="text-4xl font-bold text-gray-800 mb-4">Productos Destacados</h2>
-            <div class="w-24 h-1 bg-gradient-to-r from-primary-600 to-secondary-600 mx-auto mb-4"></div>
-            <p class="text-gray-600 text-lg">Explora nuestra amplia gama de productos de calidad</p>
-        </div>
+    <section style="padding: 100px 0;">
+        <div class="zn-container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 class="zn-heading-lg">Novedades <span class="zn-text-green">Zenith</span></h2>
+                <div style="width: 60px; height: 4px; background: #a4d65e; margin: 20px auto; border-radius: 10px;"></div>
+                <p style="color: #666;">Selección diaria de componentes en stock</p>
+            </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            @foreach ($products as $product)
-                <div
-                    class="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100">
-                    @if ($product->slug)
-                        <a href="{{ route('products.show', $product->slug) }}" class="block">
-                    @endif
-                    <div class="relative h-56 bg-gradient-to-br from-gray-100 to-gray-200 overflow-hidden">
-                        @if ($product->image)
-                            <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
-                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                            <div
-                                class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px;">
+                @foreach ($products as $product)
+                    <div class="zn-card" style="padding: 0; overflow: hidden; position: relative;">
+                        <a href="{{ route('products.show', $product->slug) }}" style="text-decoration: none; color: inherit;">
+                            <div style="aspect-ratio: 4/3; background: #f5f5f5; position: relative; overflow: hidden;">
+                                @if ($product->image)
+                                    <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                                @else
+                                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #ccc;">
+                                        <span class="material-symbols-outlined" style="font-size: 64px;">inventory_2</span>
+                                    </div>
+                                @endif
+                                <div style="position: absolute; top: 12px; left: 12px; background: rgba(119,163,61,0.9); color: white; padding: 4px 12px; border-radius: 50px; font-size: 10px; font-weight: 800; text-transform: uppercase;">STOCK OK</div>
                             </div>
-                        @else
-                            <div class="w-full h-full flex items-center justify-center text-gray-400">
-                                <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
-                                    </path>
-                                </svg>
+                            <div style="padding: 24px;">
+                                <div style="font-size: 11px; font-weight: 700; color: #a4d65e; text-transform: uppercase; margin-bottom: 8px;">{{ $product->category->name }}</div>
+                                <h3 style="font-size: 18px; font-weight: 700; color: #1a1a1a; margin-bottom: 12px; line-height: 1.2;">{{ $product->name }}</h3>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid #f0f0f0;">
+                                    <span style="font-size: 20px; font-weight: 800; color: #1a1a1a;">${{ number_format($product->price, 2) }}</span>
+                                    <div class="zn-btn-primary" style="padding: 8px 16px; border-radius: 8px; font-size: 12px;">
+                                        Detalles
+                                    </div>
+                                </div>
                             </div>
-                        @endif
-                        <div
-                            class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="bg-primary-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                                Ver detalle
-                            </span>
-                        </div>
-                        @if ($product->stock > 0)
-                            <div class="absolute top-2 left-2">
-                                <span class="bg-green-500 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                                    En stock
-                                </span>
-                            </div>
-                        @endif
-                    </div>
-                    <div class="p-4">
-                        <p class="text-xs text-primary-600 font-semibold mb-1 uppercase tracking-wide">
-                            {{ $product->category?->name ?? 'Sin categoría' }}</p>
-                        <h3
-                            class="font-bold text-gray-800 mb-2 line-clamp-2 group-hover:text-primary-600 transition-colors duration-300">
-                            {{ $product->name }}</h3>
-                        @if ($product->price)
-                            <div class="flex items-center justify-between">
-                                <p
-                                    class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-secondary-600">
-                                    ${{ number_format($product->price, 2) }}</p>
-                                <svg class="w-5 h-5 text-gray-400 group-hover:text-primary-600 transition-colors"
-                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
-                                    </path>
-                                </svg>
-                            </div>
-                        @else
-                            <p class="text-sm text-gray-500 italic">Consultar precio</p>
-                        @endif
-                    </div>
-                    @if ($product->slug)
                         </a>
-                    @endif
-                </div>
-            @endforeach
-        </div>
-
-        <div class="text-center mt-12">
-            <a href="{{ route('products.index') }}"
-                class="inline-block bg-gradient-to-r from-primary-600 to-secondary-600 text-white px-10 py-4 rounded-full font-bold hover:from-primary-700 hover:to-secondary-700 transition shadow-lg hover:shadow-xl hover:scale-105 transform duration-300">
-                Ver Todos los Productos
-            </a>
-        </div>
-    </div>
-
-    <!-- Marcas y Tipos de Vehículos -->
-    <div class="bg-white py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Tipos de Vehículos</h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-primary-600 to-secondary-600 mx-auto mb-4"></div>
-                <p class="text-gray-600 text-lg">Repuestos especializados para todo tipo de transporte y maquinaria</p>
+                    </div>
+                @endforeach
             </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center">
-                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
-                    <div class="text-5xl mb-3">🚗</div>
-                    <p class="text-sm font-bold text-gray-700">Autos</p>
-                </div>
-                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
-                    <div class="text-5xl mb-3">🚙</div>
-                    <p class="text-sm font-bold text-gray-700">Camionetas</p>
-                </div>
-                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
-                    <div class="text-5xl mb-3">🚛</div>
-                    <p class="text-sm font-bold text-gray-700">Camiones</p>
-                </div>
-                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
-                    <div class="text-5xl mb-3">🚜</div>
-                    <p class="text-sm font-bold text-gray-700">Tractores</p>
-                </div>
-                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
-                    <div class="text-5xl mb-3">🚌</div>
-                    <p class="text-sm font-bold text-gray-700">Autobuses</p>
-                </div>
-                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
-                    <div class="text-5xl mb-3">🏗️</div>
-                    <p class="text-sm font-bold text-gray-700">Maquinaria</p>
-                </div>
-                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
-                    <div class="text-5xl mb-3">️</div>
-                    <p class="text-sm font-bold text-gray-700">Deportivos</p>
-                </div>
-                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
-                    <div class="text-5xl mb-3">🚐</div>
-                    <p class="text-sm font-bold text-gray-700">Furgonetas</p>
-                </div>
-                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
-                    <div class="text-5xl mb-3">⚙️</div>
-                    <p class="text-sm font-bold text-gray-700">Industrial</p>
-                </div>
-                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
-                    <div class="text-5xl mb-3">🔧</div>
-                    <p class="text-sm font-bold text-gray-700">Repuestos</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Por qué elegirnos -->
-    <div class="bg-gradient-to-br from-primary-700 to-secondary-600 text-white py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4 drop-shadow">¿Por qué elegirnos?</h2>
-                <div class="w-24 h-1 bg-white mx-auto mb-4"></div>
-                <p class="text-xl drop-shadow">Especialistas en repuestos de motor para todo tipo de vehículos</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-white bg-opacity-10 rounded-xl p-8 backdrop-blur-sm">
-                    <div class="text-5xl mb-4">🔧</div>
-                    <h3 class="text-xl font-bold mb-3">Variedad Completa</h3>
-                    <p class="text-gray-100">Repuestos para motores, transmisiones, frenos, suspensión y más. Todo lo que
-                        necesitas en un solo lugar.</p>
-                </div>
-                <div class="bg-white bg-opacity-10 rounded-xl p-8 backdrop-blur-sm">
-                    <div class="text-5xl mb-4">🚚</div>
-                    <h3 class="text-xl font-bold mb-3">Envío Nacional</h3>
-                    <p class="text-gray-100">Despachos rápidos y seguros a todo el país. Llegamos donde estés con tu
-                        repuesto.</p>
-                </div>
-                <div class="bg-white bg-opacity-10 rounded-xl p-8 backdrop-blur-sm">
-                    <div class="text-5xl mb-4">👨‍🔧</div>
-                    <h3 class="text-xl font-bold mb-3">Asesoría Experta</h3>
-                    <p class="text-gray-100">Nuestro equipo técnico te ayuda a identificar el repuesto exacto para tu motor
-                        o maquinaria.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Call to Action -->
-    <div class="bg-gradient-to-r from-primary-600 to-secondary-600 text-white py-20">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-4xl font-bold mb-6 drop-shadow">¿Buscas un repuesto específico?</h2>
-            <p class="text-xl mb-10 drop-shadow">
-                Nuestro equipo de expertos está listo para ayudarte a encontrar la pieza perfecta para tu vehículo.
-            </p>
-            <div class="flex justify-center gap-4 flex-wrap">
-                <a href="{{ route('contact') }}"
-                    class="inline-block bg-white text-primary-600 px-10 py-4 rounded-full font-bold hover:bg-gray-100 transition shadow-lg hover:shadow-xl hover:scale-105 transform duration-300">
-                    Contactar Ahora
-                </a>
-                <a href="https://wa.me/584244582766" target="_blank"
-                    class="inline-block bg-green-500 text-white px-10 py-4 rounded-full font-bold hover:bg-green-600 transition shadow-lg hover:shadow-xl hover:scale-105 transform duration-300">
-                    WhatsApp
+            
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="{{ route('products.index') }}" class="zn-btn-primary" style="padding: 16px 32px;">
+                    Ver todo el catálogo <span class="material-symbols-outlined">expand_circle_right</span>
                 </a>
             </div>
         </div>
-    </div>
+    </section>
+
+    <!-- Marcas Section -->
+    <section style="padding: 100px 0; background: #1a1a1a; color: white;">
+        <div class="zn-container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 class="zn-heading-lg" style="color: white;">Soporte para <span class="zn-text-green">Grandes Marcas</span></h2>
+                <p style="color: #888;">Piezas de motor para los principales fabricantes mundiales</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 40px; opacity: 0.6;">
+                @php
+                    $marcas = ['Cummins', 'Caterpillar', 'Perkins', 'Toyota', 'Ford', 'Chevrolet', 'Isuzu', 'John Deere'];
+                @endphp
+                @foreach ($marcas as $marca)
+                    <div style="text-align: center; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 2px;">{{ $marca }}</div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding: 100px 0; background: linear-gradient(135deg, #a4d65e 0%, #77a33d 100%);">
+        <div class="zn-container">
+             <div class="zn-glass" style="padding: 60px; text-align: center; border: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.15);">
+                <h2 class="zn-heading-lg" style="color: white; margin-bottom: 20px;">¿Necesitas ayuda con un repuesto?</h2>
+                <p style="color: white; font-size: 18px; margin-bottom: 40px; font-weight: 500;">
+                    Nuestro equipo técnico QSP te brinda asesoría experta para encontrar la pieza exacta.
+                </p>
+                <div style="display: flex; justify-content: center; gap: 16px;">
+                    <a href="{{ route('contact') }}" class="zn-btn-primary" style="background: white; color: #77a33d !important; padding: 18px 40px;">
+                        <span class="material-symbols-outlined">message</span>
+                        Asesoría Directa
+                    </a>
+                    <a href="https://wa.me/584244582766" class="zn-btn-primary" style="background: #25d366; border: none; padding: 18px 40px;">
+                        <span class="material-symbols-outlined">chat</span>
+                        WhatsApp QSP
+                    </a>
+                </div>
+             </div>
+        </div>
+    </section>
 @endsection

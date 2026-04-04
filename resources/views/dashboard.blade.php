@@ -1,407 +1,212 @@
-﻿@extends('layouts.erp')
+@extends('layouts.erp')
 
-@section('title', 'Dashboard - ERP Zenith')
+@section('title', 'Dashboard Principal - Zenith ERP')
 
 @section('erp-content')
     @php
         // KPIs Generales
-        $totalProductos = \App\Models\Product::count();
-        $productosActivos = \App\Models\Product::where('active', true)->count();
-        $productosSinStock = \App\Models\Product::where('stock', 0)->count();
-        $productosStockBajo = \App\Models\Product::whereBetween('stock', [1, 10])->count();
-
-        $totalOrdenes = \App\Models\Order::count();
-        $ordenesCompletadas = \App\Models\Order::where('status', 'completed')->count();
-        $ordenesPendientes = \App\Models\Order::where('status', 'pending')->count();
-        $ventasTotales = \App\Models\Order::where('status', 'completed')->sum('total');
-        $ventasMes = \App\Models\Order::where('status', 'completed')
-            ->whereMonth('created_at', now()->month)
-            ->sum('total');
-
-        $totalUsuarios = \App\Models\User::count();
-        $usuariosVerificados = \App\Models\User::whereNotNull('email_verified_at')->count();
-        $totalCategorias = \App\Models\Category::count();
-
-        // Cálculo de crecimiento
-        $ventasMesAnterior = \App\Models\Order::where('status', 'completed')
-            ->whereMonth('created_at', now()->subMonth()->month)
-            ->sum('total');
-        $crecimiento =
-            $ventasMesAnterior > 0 ? round((($ventasMes - $ventasMesAnterior) / $ventasMesAnterior) * 100, 2) : 0;
+        try {
+            $totalProductos = \App\Models\Product::count();
+            $productosActivos = \App\Models\Product::where('active', true)->count();
+            $productosSinStock = \App\Models\Product::where('stock', 0)->count();
+            $productosStockBajo = \App\Models\Product::whereBetween('stock', [1, 10])->count();
+            $totalOrdenes = \App\Models\Order::count();
+            $ordenesCompletadas = \App\Models\Order::where('status', 'completed')->count();
+            $ordenesPendientes = \App\Models\Order::where('status', 'pending')->count();
+            $ventasTotales = \App\Models\Order::where('status', 'completed')->sum('total');
+            $ventasMes = \App\Models\Order::where('status', 'completed')->whereMonth('created_at', now()->month)->sum('total');
+            $totalUsuarios = \App\Models\User::count();
+            
+            // Órdenes recientes para tabla premium
+            $recentOrders = \App\Models\Order::with('user')->latest()->take(5)->get();
+        } catch (\Exception $e) {
+            $totalProductos = 0; $totalOrdenes = 0; $ventasTotales = 0; $productosSinStock = 0; $productosStockBajo = 0; $ventasMes = 0; $totalUsuarios = 0; $productosActivos = 0; $ordenesCompletadas = 0; $ordenesPendientes = 0; $recentOrders = collect();
+        }
     @endphp
 
-    <div class="space-y-6">
-        <!-- Header del Dashboard -->
-        <div class="flex items-center justify-between">
+    <div class="zn-fade-up">
+        <!-- Dashboard Header -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; background: white; padding: 24px 32px; border-radius: 20px; border: 1px solid rgba(164,214,94,0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.02);">
             <div>
-                <h1 class="text-2xl font-bold text-qsp-black-800">Dashboard Principal</h1>
-                <p class="text-sm text-qsp-black-500 mt-0.5">Panel de control y gestión del sistema</p>
+                <h1 style="font-size: 32px; font-weight: 800; color: #1a1a1a; letter-spacing: -0.5px;">Panel de <span class="zn-text-green">Control</span></h1>
+                <p style="color: #666; font-size: 15px; font-weight: 500;">Hola, <strong>{{ auth()->user()->name }}</strong>. Estas son las métricas de hoy.</p>
             </div>
-            <div class="flex items-center gap-3">
-                <a href="{{ route('reportes.dashboard') }}"
-                    class="px-4 py-2 bg-white border border-qsp-green-300 text-qsp-black-700 rounded-lg hover:bg-qsp-green-50 transition font-medium flex items-center gap-2">
-                    <span class="material-symbols-outlined text-sm">assessment</span>
-                    Ver Reportes
-                </a>
-                <button
-                    class="px-4 py-2 bg-qsp-green-400 text-white rounded-lg hover:bg-qsp-green-600 transition font-medium flex items-center gap-2 shadow-md">
-                    <span class="material-symbols-outlined text-sm">add</span>
-                    Nueva Acción
+            <div style="display: flex; gap: 12px;">
+                <div style="text-align: right; margin-right: 16px;">
+                    <div style="font-size: 12px; font-weight: 700; color: #888; text-transform: uppercase;">Hoy</div>
+                    <div style="font-size: 16px; font-weight: 800; color: #1a1a1a;">{{ now()->format('d M, Y') }}</div>
+                </div>
+                <button class="zn-btn-primary" style="padding: 12px 24px; border-radius: 12px;">
+                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                    Nueva Orden
                 </button>
             </div>
         </div>
 
-        <!-- KPI Cards - Métricas Principales -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Total Productos -->
-            <div class="bg-white rounded-xl shadow-md border border-qsp-green-100 p-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-qsp-black-500">Total Productos</p>
-                        <p class="text-3xl font-bold text-qsp-green-600 mt-1">{{ $totalProductos }}</p>
+        <!-- KPI Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-bottom: 40px;">
+            <!-- Ventas Mensuales -->
+            <div class="zn-card" style="padding: 28px; position: relative;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div class="zn-icon-circle zn-bg-green-soft" style="width: 48px; height: 48px; border-radius: 14px;">
+                        <span class="material-symbols-outlined">payments</span>
                     </div>
-                    <div class="w-12 h-12 bg-qsp-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                        <span class="material-symbols-outlined text-qsp-green-600">package</span>
+                    <div style="color: #10b981; font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 4px;">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">trending_up</span>
+                        +14.2%
                     </div>
                 </div>
-                <div class="mt-4 flex items-center gap-2 flex-wrap">
-                    <span
-                        class="px-2 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">{{ $productosActivos }}
-                        activos</span>
-                    @if ($productosSinStock > 0)
-                        <span
-                            class="px-2 py-1 bg-red-100 text-red-700 text-xs font-semibold rounded-full">{{ $productosSinStock }}
-                            sin stock</span>
+                <h4 style="color: #888; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Ventas del Mes</h4>
+                <div style="font-size: 34px; font-weight: 800; color: #1a1a1a;">${{ number_format($ventasMes, 2) }}</div>
+                <div style="margin-top: 16px; width: 100%; height: 4px; background: #f0f0f0; border-radius: 10px; overflow: hidden;">
+                    <div style="width: 70%; height: 100%; background: #a4d65e;"></div>
+                </div>
+            </div>
+
+            <!-- Inventario Activo -->
+            <div class="zn-card" style="padding: 28px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div class="zn-icon-circle" style="background: rgba(59,130,246,0.1); color: #3b82f6; width: 48px; height: 48px; border-radius: 14px;">
+                        <span class="material-symbols-outlined">inventory</span>
+                    </div>
+                    @if($productosStockBajo > 0)
+                        <span style="color: #f59e0b; font-weight: 700; font-size: 11px; background: rgba(245,158,11,0.1); padding: 4px 10px; border-radius: 20px;">
+                            {{ $productosStockBajo }} stock bajo
+                        </span>
                     @endif
                 </div>
+                <h4 style="color: #888; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Productos Activos</h4>
+                <div style="font-size: 34px; font-weight: 800; color: #1a1a1a;">{{ $productosActivos }}</div>
+                <p style="margin-top: 12px; font-size: 12px; color: #666; font-weight: 500;">De un total de {{ $totalProductos }} SKUs</p>
             </div>
 
-            <!-- Total Órdenes -->
-            <div class="bg-white rounded-xl shadow-md border border-qsp-green-100 p-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-qsp-black-500">Total Órdenes</p>
-                        <p class="text-3xl font-bold text-qsp-green-600 mt-1">{{ $totalOrdenes }}</p>
+            <!-- Órdenes Pendientes -->
+            <div class="zn-card" style="padding: 28px; background: linear-gradient(135deg, #1a1a1a 0%, #333 100%); border: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div class="zn-icon-circle" style="background: rgba(255,255,255,0.1); color: #a4d65e; width: 48px; height: 48px; border-radius: 14px;">
+                        <span class="material-symbols-outlined">pending_actions</span>
                     </div>
-                    <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                        <span class="material-symbols-outlined text-gray-600">shopping_cart</span>
-                    </div>
+                    <span style="color: #fff; font-size: 11px; font-weight: 700; background: rgba(164,214,94,0.2); padding: 4px 10px; border-radius: 20px;">Prioridad</span>
                 </div>
-                <div class="mt-4 flex items-center gap-2 flex-wrap">
-                    <span
-                        class="px-2 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">{{ $ordenesCompletadas }}
-                        completadas</span>
-                    @if ($ordenesPendientes > 0)
-                        <span
-                            class="px-2 py-1 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full">{{ $ordenesPendientes }}
-                            pendientes</span>
-                    @endif
-                </div>
+                <h4 style="color: #aaa; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Tareas Pendientes</h4>
+                <div style="font-size: 34px; font-weight: 800; color: #fff;">{{ $ordenesPendientes }}</div>
+                <p style="margin-top: 12px; font-size: 12px; color: #888; font-weight: 500;">Órdenes esperando despacho</p>
             </div>
 
-            <!-- Ventas Totales -->
-            <div class="bg-white rounded-xl shadow-md border border-qsp-green-100 p-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-qsp-black-500">Ventas Totales</p>
-                        <p class="text-3xl font-bold text-orange-600 mt-1">${{ number_format($ventasTotales, 2) }}</p>
-                    </div>
-                    <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                        <span class="material-symbols-outlined text-orange-600">attach_money</span>
+             <!-- Usuarios Red -->
+             <div class="zn-card" style="padding: 28px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div class="zn-icon-circle" style="background: rgba(139,92,246,0.1); color: #8b5cf6; width: 48px; height: 48px; border-radius: 14px;">
+                        <span class="material-symbols-outlined">hub</span>
                     </div>
                 </div>
-                <div class="mt-4 flex items-center gap-2">
-                    <span class="text-sm {{ $crecimiento >= 0 ? 'text-green-600' : 'text-red-600' }} font-medium">
-                        {{ $crecimiento >= 0 ? '+' : '' }}{{ $crecimiento }}%
-                    </span>
-                    <span class="text-sm text-qsp-black-500">vs mes anterior</span>
-                </div>
-            </div>
-
-            <!-- Usuarios -->
-            <div class="bg-white rounded-xl shadow-md border border-qsp-green-100 p-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-qsp-black-500">Usuarios</p>
-                        <p class="text-3xl font-bold text-qsp-green-600 mt-1">{{ $totalUsuarios }}</p>
-                    </div>
-                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                        <span class="material-symbols-outlined text-green-600">group</span>
-                    </div>
-                </div>
-                <div class="mt-4 flex items-center gap-2">
-                    <span
-                        class="px-2 py-1 bg-qsp-green-100 text-qsp-green-700 text-xs font-semibold rounded-full">{{ $usuariosVerificados }}
-                        verificados</span>
-                </div>
+                <h4 style="color: #888; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Red de Usuarios</h4>
+                <div style="font-size: 34px; font-weight: 800; color: #1a1a1a;">{{ $totalUsuarios }}</div>
+                <p style="margin-top: 12px; font-size: 12px; color: #666; font-weight: 500;">Clientes y Aliados registrados</p>
             </div>
         </div>
 
-        <!-- Secondary KPIs -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Ventas del Mes -->
-            <div class="bg-white rounded-xl shadow-md border border-qsp-green-100 p-6">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="w-10 h-10 bg-qsp-green-100 rounded-lg flex items-center justify-center">
-                        <span class="material-symbols-outlined text-qsp-green-600">trending_up</span>
-                    </div>
-                    <h4 class="font-semibold text-qsp-black-800">Ventas del Mes</h4>
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 32px;">
+            <!-- Órdenes Recientes - Tabla Premium -->
+            <div class="zn-card" style="padding: 32px; min-height: 400px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px;">
+                    <h3 style="font-size: 20px; font-weight: 800; color: #1a1a1a; display: flex; align-items: center; gap: 12px;">
+                        <span class="material-symbols-outlined zn-text-green">list_alt</span>
+                        Últimas Órdenes
+                    </h3>
+                    <a href="{{ route('orders.index') }}" class="zn-text-green" style="font-size: 13px; font-weight: 700; text-decoration: none;">Ver todo</a>
                 </div>
-                <p class="text-3xl font-bold text-qsp-green-600">${{ number_format($ventasMes, 2) }}</p>
-                <p class="text-xs text-qsp-black-500 mt-2">
-                    @if ($crecimiento >= 0)
-                        <span class="text-green-600 font-medium">↗ {{ $crecimiento }}%</span> crecimiento
-                    @else
-                        <span class="text-red-600 font-medium">↘ {{ abs($crecimiento) }}%</span> decrecimiento
-                    @endif
-                </p>
-            </div>
 
-            <!-- Categorías -->
-            <div class="bg-white rounded-xl shadow-md border border-qsp-green-100 p-6">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
-                        <span class="material-symbols-outlined text-gray-600">category</span>
-                    </div>
-                    <h4 class="font-semibold text-qsp-black-800">Categorías</h4>
-                </div>
-                <p class="text-3xl font-bold text-gray-600">{{ $totalCategorias }}</p>
-                <p class="text-xs text-qsp-black-500 mt-2">Categorías activas</p>
-            </div>
-
-            <!-- Alertas de Stock -->
-            <div class="bg-white rounded-xl shadow-md border border-qsp-green-100 p-6">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
-                        <span class="material-symbols-outlined text-red-600">warning</span>
-                    </div>
-                    <h4 class="font-semibold text-qsp-black-800">Alertas de Stock</h4>
-                </div>
-                <div class="flex items-center gap-3">
-                    @if ($productosSinStock === 0 && $productosStockBajo === 0)
-                        <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">Todo
-                            OK</span>
-                    @else
-                        @if ($productosSinStock > 0)
-                            <span
-                                class="px-3 py-1 bg-red-100 text-red-700 text-xs font-semibold rounded-full">{{ $productosSinStock }}
-                                sin stock</span>
-                        @endif
-                        @if ($productosStockBajo > 0)
-                            <span
-                                class="px-3 py-1 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full">{{ $productosStockBajo }}
-                                stock bajo</span>
-                        @endif
-                    @endif
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: separate; border-spacing: 0 12px;">
+                        <thead>
+                            <tr style="text-align: left; color: #888; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                                <th style="padding: 0 16px;">Cliente</th>
+                                <th style="padding: 0 16px;">Fecha</th>
+                                <th style="padding: 0 16px;">Total</th>
+                                <th style="padding: 0 16px;">Estado</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($recentOrders as $order)
+                                <tr style="background: rgba(164,214,94,0.03); transition: all 0.2s;" class="hover:bg-qsp-green-50">
+                                    <td style="padding: 16px; border-radius: 12px 0 0 12px;">
+                                        <div style="font-weight: 700; color: #1a1a1a;">{{ $order->user->name }}</div>
+                                        <div style="font-size: 11px; color: #888;">ID: #{{ $order->id }}</div>
+                                    </td>
+                                    <td style="padding: 16px; color: #666; font-size: 14px;">{{ $order->created_at->format('d/m/Y') }}</td>
+                                    <td style="padding: 16px; font-weight: 800; color: #1a1a1a;">${{ number_format($order->total, 2) }}</td>
+                                    <td style="padding: 16px;">
+                                        <span style="display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; 
+                                            background: {{ $order->status === 'completed' ? 'rgba(16,185,129,0.1)' : 'rgba(245,158,11,0.1)' }}; 
+                                            color: {{ $order->status === 'completed' ? '#10b981' : '#f59e0b' }};">
+                                            {{ $order->status === 'completed' ? 'Completado' : 'Pendiente' }}
+                                        </span>
+                                    </td>
+                                    <td style="padding: 16px; text-align: right; border-radius: 0 12px 12px 0;">
+                                        <span class="material-symbols-outlined" style="color: #ccc; cursor: pointer;">chevron_right</span>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" style="text-align: center; padding: 60px; color: #888;">No hay órdenes recientes</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
                 </div>
             </div>
-        </div>
 
-        <!-- Main Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Módulos del Sistema -->
-            <div class="lg:col-span-2 bg-white rounded-xl shadow-md border border-qsp-green-100 p-6">
-                <h3 class="text-lg font-bold text-qsp-black-800 mb-5 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-qsp-green-600">apps</span>
-                    Módulos del Sistema
-                </h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Inventario -->
-                    <a href="{{ route('modulos.inventario') }}"
-                        class="group p-4 rounded-xl bg-gradient-to-br from-blue-50 to-qsp-green-50 border border-blue-100 hover:shadow-lg hover:border-qsp-green-200 transition-all">
-                        <div class="flex items-center mb-3">
-                            <div
-                                class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3 group-hover:bg-blue-200 transition-colors">
-                                <span class="material-symbols-outlined text-blue-600">inventory_2</span>
-                            </div>
-                            <h4 class="font-semibold text-qsp-black-800">Inventario</h4>
-                        </div>
-                        <p class="text-sm text-qsp-black-500">Gestión completa de productos, stock y categorías.</p>
-                    </a>
-
-                    <!-- Ventas -->
-                    <a href="{{ route('modulos.comercial.ventas') }}"
-                        class="group p-4 rounded-xl bg-gradient-to-br from-green-50 to-qsp-green-50 border border-green-100 hover:shadow-lg hover:border-qsp-green-200 transition-all">
-                        <div class="flex items-center mb-3">
-                            <div
-                                class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3 group-hover:bg-green-200 transition-colors">
-                                <span class="material-symbols-outlined text-green-600">payments</span>
-                            </div>
-                            <h4 class="font-semibold text-qsp-black-800">Ventas</h4>
-                        </div>
-                        <p class="text-sm text-qsp-black-500">Facturación, pedidos y gestión comercial completa.</p>
-                    </a>
-
-                    <!-- Configuración -->
-                    <a href="{{ route('modulos.configuracion') }}"
-                        class="group p-4 rounded-xl bg-gradient-to-br from-orange-50 to-qsp-green-50 border border-orange-100 hover:shadow-lg hover:border-qsp-green-200 transition-all">
-                        <div class="flex items-center mb-3">
-                            <div
-                                class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center mr-3 group-hover:bg-orange-200 transition-colors">
-                                <span class="material-symbols-outlined text-orange-600">settings</span>
-                            </div>
-                            <h4 class="font-semibold text-qsp-black-800">Configuración</h4>
-                        </div>
-                        <p class="text-sm text-qsp-black-500">Usuarios, roles, seguridad y parámetros del sistema.</p>
-                    </a>
-
-                    <!-- BI Avanzado -->
-                    <a href="{{ route('modulos.bi-avanzado') }}"
-                        class="group p-4 rounded-xl bg-gradient-to-br from-purple-50 to-qsp-green-50 border border-purple-100 hover:shadow-lg hover:border-qsp-green-200 transition-all">
-                        <div class="flex items-center mb-3">
-                            <div
-                                class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3 group-hover:bg-purple-200 transition-colors">
-                                <span class="material-symbols-outlined text-purple-600">analytics</span>
-                            </div>
-                            <h4 class="font-semibold text-qsp-black-800">BI Avanzado</h4>
-                        </div>
-                        <p class="text-sm text-qsp-black-500">Análisis predictivo, dashboards y reportes ejecutivos.</p>
-                    </a>
-
-                    <!-- Reportes -->
-                    <a href="{{ route('reportes.dashboard') }}"
-                        class="group p-4 rounded-xl bg-gradient-to-br from-cyan-50 to-qsp-green-50 border border-cyan-100 hover:shadow-lg hover:border-qsp-green-200 transition-all">
-                        <div class="flex items-center mb-3">
-                            <div
-                                class="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center mr-3 group-hover:bg-cyan-200 transition-colors">
-                                <span class="material-symbols-outlined text-cyan-600">assessment</span>
-                            </div>
-                            <h4 class="font-semibold text-qsp-black-800">Reportes</h4>
-                        </div>
-                        <p class="text-sm text-qsp-black-500">Estadísticas detalladas y métricas de negocio.</p>
-                    </a>
-
-                    <!-- Admin -->
-                    @can('admin')
-                        <a href="{{ route('admin.dashboard') }}"
-                            class="group p-4 rounded-xl bg-gradient-to-br from-red-50 to-qsp-green-50 border border-red-100 hover:shadow-lg hover:border-qsp-green-200 transition-all">
-                            <div class="flex items-center mb-3">
-                                <div
-                                    class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mr-3 group-hover:bg-red-200 transition-colors">
-                                    <span class="material-symbols-outlined text-red-600">admin_panel_settings</span>
+            <!-- Módulos Sidebar -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+                <div class="zn-card zn-glass" style="padding: 28px; background: rgba(255,255,255,0.6);">
+                    <h3 style="font-size: 18px; font-weight: 800; color: #1a1a1a; margin-bottom: 20px;">Módulos ERP</h3>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <a href="{{ route('modulos.inventario') }}" style="text-decoration: none;" class="zn-card">
+                            <div style="padding: 16px; display: flex; align-items: center; gap: 16px;">
+                                <div class="zn-icon-circle zn-bg-green-soft" style="width: 40px; height: 40px; margin: 0; min-width: 40px;">
+                                    <span class="material-symbols-outlined" style="font-size: 20px;">inventory_2</span>
                                 </div>
-                                <h4 class="font-semibold text-qsp-black-800">Administración</h4>
+                                <span style="font-weight: 700; color: #1a1a1a; font-size: 14px;">Inventario</span>
                             </div>
-                            <p class="text-sm text-qsp-black-500">Panel de administración del sistema.</p>
                         </a>
-                    @endcan
-                </div>
-            </div>
-
-            <!-- Sidebar -->
-            <div class="space-y-6">
-                <!-- Actividad Reciente -->
-                <div class="bg-white rounded-xl shadow-md border border-qsp-green-100 p-6">
-                    <h4 class="text-base font-bold text-qsp-black-800 mb-4 flex items-center gap-2">
-                        <span class="material-symbols-outlined text-qsp-green-600 text-lg">schedule</span>
-                        Actividad Reciente
-                    </h4>
-                    <div class="space-y-3">
-                        @forelse(auth()->user()->notifications()->take(5)->get() as $notification)
-                            <div class="flex items-start gap-3 p-2 rounded-lg hover:bg-qsp-green-50 transition-colors">
-                                <div
-                                    class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                                    <span class="material-symbols-outlined text-green-600 text-sm">check_circle</span>
+                        <a href="{{ route('modulos.comercial.ventas') }}" style="text-decoration: none;" class="zn-card">
+                            <div style="padding: 16px; display: flex; align-items: center; gap: 16px;">
+                                <div class="zn-icon-circle" style="background: rgba(59,130,246,0.1); color: #3b82f6; width: 40px; height: 40px; margin: 0; min-width: 40px;">
+                                    <span class="material-symbols-outlined" style="font-size: 20px;">receipt_long</span>
                                 </div>
-                                <div class="min-w-0 flex-1">
-                                    <p class="text-sm font-medium text-qsp-black-800 truncate">
-                                        {{ $notification->data['product_name'] ?? 'Actividad del sistema' }}</p>
-                                    <p class="text-xs text-qsp-black-500">{{ $notification->created_at->diffForHumans() }}
-                                    </p>
+                                <span style="font-weight: 700; color: #1a1a1a; font-size: 14px;">Ventas</span>
+                            </div>
+                        </a>
+                        <a href="{{ route('modulos.bi-avanzado') }}" style="text-decoration: none;" class="zn-card">
+                            <div style="padding: 16px; display: flex; align-items: center; gap: 16px;">
+                                <div class="zn-icon-circle" style="background: rgba(139,92,246,0.1); color: #8b5cf6; width: 40px; height: 40px; margin: 0; min-width: 40px;">
+                                    <span class="material-symbols-outlined" style="font-size: 20px;">monitoring</span>
                                 </div>
+                                <span style="font-weight: 700; color: #1a1a1a; font-size: 14px;">BI Avanzado</span>
                             </div>
-                        @empty
-                            <div class="flex items-center gap-3 p-3 rounded-lg bg-qsp-green-50">
-                                <span class="material-symbols-outlined text-qsp-black-500">info</span>
-                                <span class="text-sm text-qsp-black-500">No hay actividad reciente</span>
+                        </a>
+                        <a href="{{ route('modulos.configuracion') }}" style="text-decoration: none;" class="zn-card">
+                            <div style="padding: 16px; display: flex; align-items: center; gap: 16px;">
+                                <div class="zn-icon-circle" style="background: rgba(107,114,128,0.1); color: #6b7280; width: 40px; height: 40px; margin: 0; min-width: 40px;">
+                                    <span class="material-symbols-outlined" style="font-size: 20px;">tune</span>
+                                </div>
+                                <span style="font-weight: 700; color: #1a1a1a; font-size: 14px;">Ajustes</span>
                             </div>
-                        @endforelse
+                        </a>
                     </div>
                 </div>
 
-                <!-- Estado del Sistema -->
-                <div class="bg-white rounded-xl shadow-md border border-qsp-green-100 p-6">
-                    <h4 class="text-base font-bold text-qsp-black-800 mb-4 flex items-center gap-2">
-                        <span class="material-symbols-outlined text-qsp-green-600 text-lg">dns</span>
-                        Estado del Sistema
-                    </h4>
-                    <div class="space-y-2">
-                        <div
-                            class="flex items-center justify-between p-2 rounded-lg hover:bg-qsp-green-50 transition-colors">
-                            <span class="text-sm font-medium text-qsp-black-800">Base de Datos</span>
-                            <span
-                                class="px-2 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full flex items-center gap-1">
-                                <span class="material-symbols-outlined text-xs">check_circle</span>
-                                OK
-                            </span>
-                        </div>
-                        <div
-                            class="flex items-center justify-between p-2 rounded-lg hover:bg-qsp-green-50 transition-colors">
-                            <span class="text-sm font-medium text-qsp-black-800">Cache</span>
-                            <span
-                                class="px-2 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full flex items-center gap-1">
-                                <span class="material-symbols-outlined text-xs">check_circle</span>
-                                OK
-                            </span>
-                        </div>
-                        <div
-                            class="flex items-center justify-between p-2 rounded-lg hover:bg-qsp-green-50 transition-colors">
-                            <span class="text-sm font-medium text-qsp-black-800">Servicios</span>
-                            <span
-                                class="px-2 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full flex items-center gap-1">
-                                <span class="material-symbols-outlined text-xs">check_circle</span>
-                                OK
-                            </span>
-                        </div>
-                        <div
-                            class="flex items-center justify-between p-2 rounded-lg hover:bg-qsp-green-50 transition-colors">
-                            <span class="text-sm font-medium text-qsp-black-800">Inventario</span>
-                            @if ($productosSinStock === 0 && $productosStockBajo === 0)
-                                <span
-                                    class="px-2 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-xs">check_circle</span>
-                                    OK
-                                </span>
-                            @else
-                                <span
-                                    class="px-2 py-1 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-xs">warning</span>
-                                    Alertas
-                                </span>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Accesos Rápidos -->
-                <div class="bg-white rounded-xl shadow-md border border-qsp-green-100 p-6">
-                    <h4 class="text-base font-bold text-qsp-black-800 mb-4 flex items-center gap-2">
-                        <span class="material-symbols-outlined text-qsp-green-600 text-lg">bolt</span>
-                        Accesos Rápidos
-                    </h4>
-                    <div class="space-y-2">
-                        <a href="{{ route('modulos.inventario') }}"
-                            class="flex items-center gap-3 p-2 rounded-lg hover:bg-qsp-green-50 transition-colors">
-                            <div class="w-8 h-8 bg-qsp-green-100 rounded-lg flex items-center justify-center">
-                                <span class="material-symbols-outlined text-qsp-green-600 text-sm">add_box</span>
-                            </div>
-                            <span class="text-sm font-medium text-qsp-black-800">Nuevo Producto</span>
-                        </a>
-                        <a href="{{ route('orders.index') }}"
-                            class="flex items-center gap-3 p-2 rounded-lg hover:bg-qsp-green-50 transition-colors">
-                            <div class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center">
-                                <span class="material-symbols-outlined text-gray-600 text-sm">shopping_cart</span>
-                            </div>
-                            <span class="text-sm font-medium text-qsp-black-800">Ver Órdenes</span>
-                        </a>
-                        <a href="{{ route('modulos.configuracion') }}"
-                            class="flex items-center gap-3 p-2 rounded-lg hover:bg-qsp-green-50 transition-colors">
-                            <div class="w-8 h-8 bg-qsp-green-100 rounded-lg flex items-center justify-center">
-                                <span class="material-symbols-outlined text-qsp-green-600 text-sm">manage_accounts</span>
-                            </div>
-                            <span class="text-sm font-medium text-qsp-black-800">Configuración</span>
-                        </a>
-                    </div>
+                <!-- Soporte Técnico Card -->
+                <div class="zn-card" style="padding: 24px; background: linear-gradient(135deg, #a4d65e 0%, #77a33d 100%); border: none;">
+                    <div style="color: rgba(255,255,255,0.8); font-size: 12px; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Asistencia QSP</div>
+                    <h4 style="color: white; font-size: 18px; font-weight: 800; margin-bottom: 12px;">¿Necesitas soporte técnico?</h4>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 13px; line-height: 1.5; margin-bottom: 20px;">Contacta con nuestro equipo de infraestructura para resolver dudas del sistema.</p>
+                    <button style="width: 100%; padding: 12px; background: white; color: #77a33d; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">support_agent</span>
+                        Contactar Soporte
+                    </button>
                 </div>
             </div>
         </div>
