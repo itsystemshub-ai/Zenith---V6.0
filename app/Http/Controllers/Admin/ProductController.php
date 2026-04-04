@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Bus;
 
 class ProductController extends Controller
 {
@@ -188,7 +189,7 @@ class ProductController extends Controller
     public function import(Request $request)
     {
         set_time_limit(600);
-        ini_set('memory_limit', '1024M');
+        ini_set('memory_limit', '2048M');
 
         if (!$request->hasFile('excel_file') || !$request->file('excel_file')->isValid()) {
             if ($request->wantsJson() || $request->header('X-Requested-With') === 'XMLHttpRequest') {
@@ -205,8 +206,9 @@ class ProductController extends Controller
             $file = $request->file('excel_file');
             $extension = strtolower($file->getClientOriginalExtension());
             $filePath = $file->getRealPath();
+            $importId = Str::uuid()->toString();
 
-            Log::info('Importación iniciada: ' . $file->getClientOriginalName() . ' (' . $extension . ')');
+            Log::info('Importación iniciada: ' . $file->getClientOriginalName() . ' (' . $extension . ') - Import ID: ' . $importId);
 
             if (!$filePath) {
                 if ($request->wantsJson() || $request->header('X-Requested-With') === 'XMLHttpRequest') {
@@ -215,22 +217,22 @@ class ProductController extends Controller
                 return back()->with('error', 'Error al leer el archivo');
             }
 
-            $successCount = 0;
-            $errorCount = 0;
-            $errors = [];
-            $importedCategories = [];
+            // Leer todas las filas del archivo
+            $allRows = [];
 
-            // Leer archivo según extensión
             if (in_array($extension, ['xlsx', 'xls'])) {
                 Log::info('Leyendo archivo Excel con PHPSpreadsheet...');
                 $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($filePath);
                 $worksheet = $spreadsheet->getActiveSheet();
 
                 $rowIterator = $worksheet->getRowIterator();
+                $isFirstRow = true;
+
                 foreach ($rowIterator as $row) {
-                    // Saltar header (primera fila)
-                    if ($row->getRowIndex() == 1)
-                        continue;
+                    if ($isFirstRow) {
+                        $isFirstRow = false;
+                        continue; // Saltar header
+                    }
 
                     $rowData = [];
                     $cellIterator = $row->getCellIterator();
@@ -238,106 +240,7 @@ class ProductController extends Controller
                     foreach ($cellIterator as $cell) {
                         $rowData[] = $cell->getValue();
                     }
-
-                    // IMPORTAR TODAS LAS COLUMNAS SIN OMITIR NADA
-                    $nroFila = trim($rowData[0] ?? '');
-                    $foto = trim($rowData[1] ?? '');
-                    $codigo = trim($rowData[2] ?? '');
-                    $categoria = trim($rowData[3] ?? '');
-                    $fabricante = trim($rowData[4] ?? '');
-                    $marca = trim($rowData[5] ?? '');
-                    $material = trim($rowData[6] ?? '');
-                    $espesor = trim($rowData[7] ?? '');
-                    $descripcion = trim($rowData[8] ?? '');
-                    $medidas = trim($rowData[9] ?? '');
-                    $precioRaw = $rowData[10] ?? '';
-                    $stockRaw = $rowData[11] ?? '';
-                    $incorporacionRaw = $rowData[12] ?? '';
-
-                    // Parsear precio
-                    $precio = 0;
-                    if (!empty($precioRaw)) {
-                        $precioStr = str_replace('$', '', str_replace(',', '', trim($precioRaw)));
-                        $precio = (float) $precioStr;
-                    }
-
-                    // Parsear stock
-                    $stock = !empty($stockRaw) ? (int) $stockRaw : 0;
-
-                    // Parsear fecha de incorporación
-                    $incorporacion = null;
-                    if (!empty($incorporacionRaw)) {
-                        try {
-                            $incorporacion = \Carbon\Carbon::parse($incorporacionRaw)->format('Y-m-d');
-                        } catch (\Exception $e) {
-                            $incorporacion = null;
-                        }
-                    }
-
-                    try {
-                        // Buscar o crear categoría
-                        $category = null;
-                        if (!empty($categoria)) {
-                            $category = Category::where('name', 'LIKE', $categoria)->first();
-                            if (!$category) {
-                                $category = Category::create([
-                                    'name' => $categoria,
-                                    'slug' => Str::slug($categoria),
-                                    'description' => 'Categoría importada desde Excel',
-                                ]);
-                                $importedCategories[] = $categoria;
-                            }
-                        }
-
-                        // Crear producto en tabla productos_excel con TODOS los datos
-                        \App\Models\ProductoExcel::create([
-                            'nro_fila' => $nroFila ?: null,
-                            'foto' => $foto ?: null,
-                            'codigo' => $codigo ?: null,
-                            'categoria' => $categoria ?: null,
-                            'fabricante' => $fabricante ?: null,
-                            'marca' => $marca ?: null,
-                            'material' => $material ?: null,
-                            'espesor' => $espesor ?: null,
-                            'descripcion' => $descripcion ?: null,
-                            'medidas' => $medidas ?: null,
-                            'precio' => $precio,
-                            'stock' => $stock,
-                            'incorporacion' => $incorporacion,
-                        ]);
-
-                        // También crear en tabla products para compatibilidad
-                        $name = !empty($descripcion) ? $descripcion : 'Producto ' . ($codigo ?: $nroFila);
-                        $uniqueId = \App\Models\Product::generateUniqueId();
-
-                        \App\Models\Product::create([
-                            'unique_id' => $uniqueId,
-                            'name' => $name,
-                            'slug' => Str::slug($name) . '-' . $uniqueId,
-                            'sku' => $codigo,
-                            'category_id' => $category?->id,
-                            'description' => $descripcion,
-                            'price' => $precio,
-                            'cost' => 0,
-                            'stock' => $stock,
-                            'active' => true,
-                            'attributes' => [
-                                'fabricante' => $fabricante ?: 'N/A',
-                                'marca' => $marca ?: 'N/A',
-                                'material' => $material ?: 'N/A',
-                                'espesor' => $espesor ?: 'N/A',
-                                'medidas' => $medidas ?: 'N/A',
-                            ],
-                        ]);
-
-                        $successCount++;
-                    } catch (\Exception $e) {
-                        $errorCount++;
-                        if ($errorCount <= 5) {
-                            $errors[] = "Fila {$row->getRowIndex()}: " . $e->getMessage();
-                        }
-                        Log::error("Error al importar fila {$row->getRowIndex()}: " . $e->getMessage());
-                    }
+                    $allRows[] = $rowData;
                 }
 
                 $spreadsheet->disconnectWorksheets();
@@ -350,129 +253,62 @@ class ProductController extends Controller
                 while (($row = fgetcsv($handle)) !== false) {
                     if ($lineNumber === 0) {
                         $lineNumber++;
-                        continue;
+                        continue; // Saltar header
                     }
-
-                    // IMPORTAR TODAS LAS COLUMNAS SIN OMITIR NADA
-                    $nroFila = trim($row[0] ?? '');
-                    $foto = trim($row[1] ?? '');
-                    $codigo = trim($row[2] ?? '');
-                    $categoria = trim($row[3] ?? '');
-                    $fabricante = trim($row[4] ?? '');
-                    $marca = trim($row[5] ?? '');
-                    $material = trim($row[6] ?? '');
-                    $espesor = trim($row[7] ?? '');
-                    $descripcion = trim($row[8] ?? '');
-                    $medidas = trim($row[9] ?? '');
-                    $precioRaw = $row[10] ?? '';
-                    $stockRaw = $row[11] ?? '';
-                    $incorporacionRaw = $row[12] ?? '';
-
-                    $precio = 0;
-                    if (!empty($precioRaw)) {
-                        $precioStr = str_replace('$', '', str_replace(',', '', trim($precioRaw)));
-                        $precio = (float) $precioStr;
-                    }
-                    $stock = !empty($stockRaw) ? (int) $stockRaw : 0;
-
-                    $incorporacion = null;
-                    if (!empty($incorporacionRaw)) {
-                        try {
-                            $incorporacion = \Carbon\Carbon::parse($incorporacionRaw)->format('Y-m-d');
-                        } catch (\Exception $e) {
-                            $incorporacion = null;
-                        }
-                    }
-
-                    try {
-                        $category = null;
-                        if (!empty($categoria)) {
-                            $category = Category::where('name', 'LIKE', $categoria)->first();
-                            if (!$category) {
-                                $category = Category::create([
-                                    'name' => $categoria,
-                                    'slug' => Str::slug($categoria),
-                                    'description' => 'Categoría importada desde Excel',
-                                ]);
-                                $importedCategories[] = $categoria;
-                            }
-                        }
-
-                        \App\Models\ProductoExcel::create([
-                            'nro_fila' => $nroFila ?: null,
-                            'foto' => $foto ?: null,
-                            'codigo' => $codigo ?: null,
-                            'categoria' => $categoria ?: null,
-                            'fabricante' => $fabricante ?: null,
-                            'marca' => $marca ?: null,
-                            'material' => $material ?: null,
-                            'espesor' => $espesor ?: null,
-                            'descripcion' => $descripcion ?: null,
-                            'medidas' => $medidas ?: null,
-                            'precio' => $precio,
-                            'stock' => $stock,
-                            'incorporacion' => $incorporacion,
-                        ]);
-
-                        $name = !empty($descripcion) ? $descripcion : 'Producto ' . ($codigo ?: $nroFila);
-                        $uniqueId = \App\Models\Product::generateUniqueId();
-
-                        \App\Models\Product::create([
-                            'unique_id' => $uniqueId,
-                            'name' => $name,
-                            'slug' => Str::slug($name) . '-' . $uniqueId,
-                            'sku' => $codigo,
-                            'category_id' => $category?->id,
-                            'description' => $descripcion,
-                            'price' => $precio,
-                            'cost' => 0,
-                            'stock' => $stock,
-                            'active' => true,
-                            'attributes' => [
-                                'fabricante' => $fabricante ?: 'N/A',
-                                'marca' => $marca ?: 'N/A',
-                                'material' => $material ?: 'N/A',
-                                'espesor' => $espesor ?: 'N/A',
-                                'medidas' => $medidas ?: 'N/A',
-                            ],
-                        ]);
-
-                        $successCount++;
-                    } catch (\Exception $e) {
-                        $errorCount++;
-                        if ($errorCount <= 5) {
-                            $errors[] = "Fila {$lineNumber}: " . $e->getMessage();
-                        }
-                        Log::error("Error al importar fila {$lineNumber}: " . $e->getMessage());
-                    }
-
+                    $allRows[] = $row;
                     $lineNumber++;
                 }
                 fclose($handle);
             }
 
-            Log::info('Importación completada: ' . $successCount . ' éxitos, ' . $errorCount . ' errores');
+            $totalRows = count($allRows);
+            Log::info("Total de filas a procesar: {$totalRows}");
+
+            // Dividir en batches de 50 filas
+            $batchSize = 50;
+            $batches = array_chunk($allRows, $batchSize);
+            $totalBatches = count($batches);
+
+            // Inicializar progreso en cache
+            cache()->put("import_progress_{$importId}", [
+                'total' => $totalRows,
+                'processed' => 0,
+                'success' => 0,
+                'errors' => 0,
+                'batches_total' => $totalBatches,
+                'batches_completed' => 0,
+                'status' => 'processing',
+                'error_details' => [],
+            ], 3600);
+
+            // Dispatch de batches al queue
+            $batch = Bus::batch([])->name("Importación de productos - {$importId}")->dispatch();
+
+            foreach ($batches as $index => $batchRows) {
+                $batch->add(new \App\Jobs\ImportProductBatch($batchRows, $importId));
+            }
+
+            // Store import ID para polling
+            cache()->put("import_id_{$importId}", [
+                'batch_id' => $batch->id,
+                'total_rows' => $totalRows,
+                'started_at' => now(),
+            ], 3600);
+
+            Log::info("Importación encolada con {$totalBatches} batches");
 
             if ($request->wantsJson() || $request->header('X-Requested-With') === 'XMLHttpRequest') {
                 return response()->json([
-                    'success' => $successCount,
-                    'errors' => $errorCount,
-                    'categories_created' => count($importedCategories),
-                    'message' => $successCount > 0
-                        ? "✅ Importación completada. {$successCount} productos importados con TODAS las columnas."
-                        : "⚠️ No se pudo importar ningún producto.",
-                    'sample_errors' => array_slice($errors, 0, 3),
+                    'success' => 1,
+                    'import_id' => $importId,
+                    'total_rows' => $totalRows,
+                    'total_batches' => $totalBatches,
+                    'message' => "✅ Importación iniciada. Procesando {$totalRows} productos en {$totalBatches} lotes.",
                 ]);
             }
 
-            $message = "✅ Importación completada. {$successCount} productos importados.";
-            if ($errorCount > 0)
-                $message .= " ⚠️ {$errorCount} errores.";
-            if (count($importedCategories) > 0)
-                $message .= " 📁 " . count($importedCategories) . " categorías creadas.";
-
             return redirect()->route('admin.products.index')
-                ->with('success', $message);
+                ->with('success', "✅ Importación iniciada. Procesando {$totalRows} productos.");
 
         } catch (\Exception $e) {
             Log::error('Error general en importación: ' . $e->getMessage());
@@ -482,6 +318,26 @@ class ProductController extends Controller
             }
             return back()->with('error', 'Error al importar: ' . $e->getMessage());
         }
+    }
+
+    /**
+     * Obtener progreso de importación
+     */
+    public function importProgress(Request $request)
+    {
+        $importId = $request->input('import_id');
+
+        if (!$importId) {
+            return response()->json(['error' => 'Import ID requerido'], 400);
+        }
+
+        $progress = cache()->get("import_progress_{$importId}");
+
+        if (!$progress) {
+            return response()->json(['error' => 'Progreso no encontrado'], 404);
+        }
+
+        return response()->json($progress);
     }
 
     /**

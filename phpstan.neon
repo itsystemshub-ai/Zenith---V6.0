@@ -1,0 +1,26 @@
+includes:
+    - ./vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+        - database
+        - routes
+        - config
+
+    level: 6
+
+    checkMissingIterableValueType: false
+    checkGenericClassInNonGenericPhp: false
+
+    ignoreErrors:
+        - '#Call to an undefined method#'
+
+    excludescan:
+        files:
+            - tests
+            - storage
+            - bootstrap
+            - vendor
+
+    reportUnusedPhpstanExports: false

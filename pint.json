@@ -1,0 +1,62 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "simplified_null_return": true,
+        "concat_space": {
+            "spacing": "one"
+        },
+        "not_operator_with_successor_space": false,
+        "ordered_imports": {
+            "sort_algorithm": "alpha"
+        },
+        "phpdoc_summary": false,
+        "phpdoc_separation": false,
+        "phpdoc_trim": true,
+        "phpdoc_var_without_name": true,
+        "class_attributes_separation": {
+            "elements": {
+                "const": "one",
+                "method": "one",
+                "property": "one",
+                "trait_import": "none"
+            }
+        },
+        "blank_line_before_statement": {
+            "statements": [
+                "return",
+                "throw",
+                "try"
+            ]
+        },
+        "no_unused_imports": true,
+        "no_whitespace_in_blank_line": true,
+        "single_trait_insert_per_statement": true,
+        "unary_operator_spaces": true,
+        "standardize_not_equals": true,
+        "declare_equal_normalize": true,
+        "lowercase_cast": true,
+        "no_short_bool_cast": true,
+        "no_extra_blank_lines": {
+            "tokens": [
+                "extra",
+                "throw",
+                "use"
+            ]
+        },
+        "no_empty_comment": true,
+        "ternary_operator_spaces": true,
+        "trailing_comma_in_multiline": {
+            "elements": [
+                "arrays",
+                "arguments"
+            ]
+        },
+        "align_multiline_comment": true,
+        "array_syntax": {
+            "syntax": "short"
+        }
+    },
+    "notPath": [
+        "_legacy_site"
+    ]
+}

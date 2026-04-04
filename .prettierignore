@@ -1,0 +1,12 @@
+node_modules/
+public/
+storage/
+vendor/
+bootstrap/
+storage/framework/views/
+public/build/
+dist/
+build/
+*.min.js
+*.min.css
+_legacy_site/

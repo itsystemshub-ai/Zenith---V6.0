@@ -19,10 +19,14 @@
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- x-cloak -->
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+        rel="stylesheet" />
+
+    <!-- Alpine.js x-cloak & Bootstrap fixes -->
     <style>
         [x-cloak] {
             display: none !important;
@@ -32,6 +36,26 @@
         body {
             overflow-x: hidden;
             max-width: 100vw;
+        }
+
+        /* Bootstrap table fixes */
+        .table th,
+        .table td {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 150px;
+        }
+
+        .table th.nowrap,
+        .table td.nowrap {
+            white-space: nowrap;
+        }
+
+        /* Scroll horizontal para tablas anchas */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
     </style>
 
@@ -339,7 +363,8 @@
                 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
                 if (isIOS) {
                     alert(
-                        'Para instalar en iOS:\n1. Toca el botón compartir (↑)\n2. Selecciona "Añadir a la pantalla de inicio"');
+                        'Para instalar en iOS:\n1. Toca el botón compartir (↑)\n2. Selecciona "Añadir a la pantalla de inicio"'
+                    );
                 } else {
                     alert('La instalación está disponible solo en navegadores compatibles (Chrome/Edge en desktop)');
                 }

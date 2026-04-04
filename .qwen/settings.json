@@ -20,7 +20,8 @@
       "Bash(powershell *)",
       "Bash(tail *)",
       "Bash(f *)",
-      "Bash(do *)"
+      "Bash(do *)",
+      "Read(c:\\Users\\ET\\AppData\\Roaming\\Code\\User/**)"
     ]
   },
   "$version": 3

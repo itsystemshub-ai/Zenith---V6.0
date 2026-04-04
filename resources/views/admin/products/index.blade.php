@@ -209,29 +209,29 @@
                     class="w-4 h-4 text-qsp-green-600 rounded focus:ring-qsp-green-500">
                 <label for="selectAll" class="text-sm text-qsp-black-600 cursor-pointer">Seleccionar todos</label>
             </div>
-            <div class="overflow-x-auto">
-                <table class="w-full" id="productsTable">
-                    <thead>
-                        <tr class="border-b-2 border-qsp-green-200 bg-qsp-green-50">
-                            <th class="text-center py-3 px-1 text-sm font-bold text-qsp-black-700 w-8">
-                                <input type="checkbox"
-                                    class="bulk-checkbox-header w-4 h-4 text-qsp-green-600 rounded focus:ring-qsp-green-500"
-                                    onchange="toggleSelectAll()" id="selectAllHeader">
+            <div class="table-responsive">
+                <table class="table table-sm table-striped table-hover align-middle mb-0" id="productsTable"
+                    style="font-size: 0.75rem;">
+                    <thead class="table-success">
+                        <tr>
+                            <th class="text-center py-1 px-1" style="width: 30px;">
+                                <input type="checkbox" class="form-check-input m-0" onchange="toggleSelectAll()"
+                                    id="selectAllHeader">
                             </th>
-                            <th class="text-center py-3 px-1 text-xs font-bold text-qsp-black-700 w-10">N°</th>
-                            <th class="text-center py-3 px-1 text-xs font-bold text-qsp-black-700 w-12">FOTO</th>
-                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Código</th>
-                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Categoría</th>
-                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Fabricante</th>
-                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Marca</th>
-                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Material</th>
-                            <th class="text-center py-3 px-2 text-xs font-bold text-qsp-black-700">Espesor</th>
-                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Descripción</th>
-                            <th class="text-left py-3 px-2 text-xs font-bold text-qsp-black-700">Medidas</th>
-                            <th class="text-right py-3 px-2 text-xs font-bold text-qsp-black-700">Precio</th>
-                            <th class="text-center py-3 px-2 text-xs font-bold text-qsp-black-700">Stock</th>
-                            <th class="text-center py-3 px-2 text-xs font-bold text-qsp-black-700">Incorporación</th>
-                            <th class="text-center py-3 px-1 text-xs font-bold text-qsp-black-700 w-10">⋮</th>
+                            <th class="text-center py-1 px-1" style="width: 35px;">N°</th>
+                            <th class="text-center py-1 px-1" style="width: 45px;">FOTO</th>
+                            <th class="py-1 px-2" style="min-width: 70px; max-width: 90px;">Código</th>
+                            <th class="py-1 px-2" style="max-width: 100px;">Categoría</th>
+                            <th class="py-1 px-2" style="max-width: 90px;">Fabricante</th>
+                            <th class="py-1 px-2" style="max-width: 80px;">Marca</th>
+                            <th class="py-1 px-2" style="max-width: 80px;">Material</th>
+                            <th class="text-center py-1 px-2" style="max-width: 60px;">Espesor</th>
+                            <th class="py-1 px-2" style="min-width: 120px; max-width: 200px;">Descripción</th>
+                            <th class="py-1 px-2" style="max-width: 100px;">Medidas</th>
+                            <th class="text-end py-1 px-2" style="max-width: 70px;">Precio</th>
+                            <th class="text-center py-1 px-2" style="max-width: 50px;">Stock</th>
+                            <th class="text-center py-1 px-2" style="max-width: 80px;">Incorporación</th>
+                            <th class="text-center py-1 px-1" style="width: 35px;">⋮</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -239,123 +239,120 @@
                             @php
                                 $isDuplicate = in_array($producto->sku, $duplicateSkus) && $producto->sku !== null;
                             @endphp
-                            <tr class="border-b {{ $isDuplicate ? 'border-yellow-300 bg-yellow-50' : 'border-qsp-green-50' }} hover:bg-qsp-green-50 transition-colors"
-                                data-product-id="{{ $producto->id }}" data-sku="{{ $producto->sku }}">
-                                <td class="py-2 px-1 text-center">
-                                    <input type="checkbox"
-                                        class="bulk-checkbox w-4 h-4 text-qsp-green-600 rounded focus:ring-qsp-green-500"
+                            <tr class="{{ $isDuplicate ? 'table-warning' : '' }}" data-product-id="{{ $producto->id }}"
+                                data-sku="{{ $producto->sku }}">
+                                <td class="py-1 px-1 text-center">
+                                    <input type="checkbox" class="form-check-input m-0 bulk-checkbox"
                                         onchange="updateBulkCount()" data-id="{{ $producto->id }}">
                                 </td>
-                                <td class="py-2 px-1 text-center">
-                                    <span class="text-xs font-semibold text-qsp-black-800">{{ $index + 1 }}</span>
-                                </td>
-                                <td class="py-2 px-1 text-center">
+                                <td class="py-1 px-1 text-center fw-semibold">{{ $index + 1 }}</td>
+                                <td class="py-1 px-1 text-center">
                                     @if ($producto->image)
                                         <img src="{{ asset('storage/' . $producto->image) }}"
-                                            alt="{{ $producto->name }}" class="w-8 h-8 object-cover rounded mx-auto">
+                                            alt="{{ $producto->name }}" class="rounded"
+                                            style="width: 32px; height: 32px; object-fit: cover;">
                                     @else
-                                        <div
-                                            class="w-8 h-8 bg-qsp-green-100 rounded flex items-center justify-center mx-auto">
-                                            <span
-                                                class="material-symbols-outlined text-qsp-green-600 text-xs">package</span>
+                                        <div class="bg-success-subtle rounded d-flex align-items-center justify-content-center mx-auto"
+                                            style="width: 32px; height: 32px;">
+                                            <i class="bi bi-box-seam text-success"></i>
                                         </div>
                                     @endif
                                 </td>
-                                <td class="py-2 px-2">
-                                    <div class="flex items-center gap-1">
-                                        <span
-                                            class="text-xs font-mono text-qsp-black-800">{{ $producto->sku ?? 'N/A' }}</span>
+                                <td class="py-1 px-2">
+                                    <div class="d-flex align-items-center gap-1">
+                                        <code class="text-dark"
+                                            style="font-size: 0.7rem;">{{ $producto->sku ?? 'N/A' }}</code>
                                         @if ($isDuplicate)
-                                            <span class="material-symbols-outlined text-yellow-600 text-sm"
-                                                title="Código duplicado">warning</span>
+                                            <i class="bi bi-exclamation-triangle-fill text-warning"
+                                                title="Código duplicado" style="font-size: 0.7rem;"></i>
                                         @endif
                                     </div>
                                 </td>
-                                <td class="py-2 px-2">
-                                    <span
-                                        class="text-xs text-qsp-black-600">{{ $producto->category->name ?? 'General' }}</span>
+                                <td class="py-1 px-2 text-truncate" title="{{ $producto->category->name ?? 'General' }}">
+                                    {{ $producto->category->name ?? 'General' }}
                                 </td>
-                                <td class="py-2 px-2">
-                                    <span
-                                        class="text-xs text-qsp-black-600">{{ $producto->attributes['fabricante'] ?? 'N/A' }}</span>
+                                <td class="py-1 px-2 text-truncate"
+                                    title="{{ $producto->attributes['fabricante'] ?? 'N/A' }}">
+                                    {{ $producto->attributes['fabricante'] ?? 'N/A' }}
                                 </td>
-                                <td class="py-2 px-2">
-                                    <span
-                                        class="text-xs text-qsp-black-600">{{ $producto->attributes['marca'] ?? 'N/A' }}</span>
+                                <td class="py-1 px-2 text-truncate"
+                                    title="{{ $producto->attributes['marca'] ?? 'N/A' }}">
+                                    {{ $producto->attributes['marca'] ?? 'N/A' }}
                                 </td>
-                                <td class="py-2 px-2">
-                                    <span
-                                        class="text-xs text-qsp-black-600">{{ $producto->attributes['material'] ?? 'N/A' }}</span>
+                                <td class="py-1 px-2 text-truncate"
+                                    title="{{ $producto->attributes['material'] ?? 'N/A' }}">
+                                    {{ $producto->attributes['material'] ?? 'N/A' }}
                                 </td>
-                                <td class="py-2 px-2 text-center">
-                                    <span
-                                        class="text-xs text-qsp-black-600">{{ $producto->attributes['espesor'] ?? 'N/A' }}</span>
+                                <td class="py-1 px-2 text-center">{{ $producto->attributes['espesor'] ?? 'N/A' }}</td>
+                                <td class="py-1 px-2 text-truncate"
+                                    title="{{ $producto->description ?? 'Sin descripción' }}">
+                                    {{ $producto->description ?? 'Sin descripción' }}
                                 </td>
-                                <td class="py-2 px-2">
-                                    <span
-                                        class="text-xs text-qsp-black-600">{{ $producto->description ?? 'Sin descripción' }}</span>
+                                <td class="py-1 px-2 text-truncate"
+                                    title="{{ $producto->attributes['medidas'] ?? 'N/A' }}">
+                                    {{ $producto->attributes['medidas'] ?? 'N/A' }}
                                 </td>
-                                <td class="py-2 px-2">
-                                    <span
-                                        class="text-xs text-qsp-black-600">{{ $producto->attributes['medidas'] ?? 'N/A' }}</span>
+                                <td class="py-1 px-2 text-end">
+                                    <span class="text-success fw-bold" style="font-size: 0.75rem;">
+                                        ${{ number_format($producto->price ?? 0, 2) }}
+                                    </span>
                                 </td>
-                                <td class="py-2 px-2 text-right">
-                                    <span
-                                        class="text-xs font-bold text-qsp-green-600">${{ number_format($producto->price ?? 0, 2) }}</span>
-                                </td>
-                                <td class="py-2 px-2 text-center">
+                                <td class="py-1 px-2 text-center">
                                     @if ($producto->stock == 0)
-                                        <span
-                                            class="px-1.5 py-0.5 bg-red-100 text-red-700 text-xs font-semibold rounded-full">0</span>
+                                        <span class="badge bg-danger-subtle text-danger"
+                                            style="font-size: 0.65rem;">0</span>
                                     @elseif($producto->stock <= 10)
-                                        <span
-                                            class="px-1.5 py-0.5 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full">{{ $producto->stock }}</span>
+                                        <span class="badge bg-warning-subtle text-warning"
+                                            style="font-size: 0.65rem;">{{ $producto->stock }}</span>
                                     @else
-                                        <span
-                                            class="px-1.5 py-0.5 bg-green-100 text-green-700 text-xs font-semibold rounded-full">{{ $producto->stock }}</span>
+                                        <span class="badge bg-success-subtle text-success"
+                                            style="font-size: 0.65rem;">{{ $producto->stock }}</span>
                                     @endif
                                 </td>
-                                <td class="py-2 px-2 text-center">
-                                    <span
-                                        class="text-xs text-qsp-black-500">{{ $producto->created_at->format('d/m/Y') }}</span>
+                                <td class="py-1 px-2 text-center" style="font-size: 0.7rem;">
+                                    {{ $producto->created_at->format('d/m/Y') }}
                                 </td>
-                                <td class="py-2 px-1 text-center">
-                                    <div class="relative" x-data="{ open: false }">
-                                        <button @click="open = !open" @click.away="open = false"
-                                            class="p-1 text-qsp-black-500 hover:text-qsp-black-700 hover:bg-qsp-green-100 rounded transition">
-                                            <span class="material-symbols-outlined text-sm">more_vert</span>
+                                <td class="py-1 px-1 text-center">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-link text-dark p-0" type="button"
+                                            data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="bi bi-three-dots-vertical"></i>
                                         </button>
-                                        <div x-show="open" x-cloak
-                                            class="absolute right-0 mt-1 w-44 bg-white rounded-lg shadow-lg border border-qsp-green-100 z-50">
-                                            <div class="py-1">
-                                                <a href="{{ route('admin.products.show', $producto->id) }}"
-                                                    class="flex items-center gap-2 px-3 py-1.5 text-xs text-qsp-black-700 hover:bg-qsp-green-50 transition">
-                                                    <span class="material-symbols-outlined text-sm">visibility</span>Ver
+                                        <ul class="dropdown-menu dropdown-menu-end" style="font-size: 0.75rem;">
+                                            <li>
+                                                <a class="dropdown-item"
+                                                    href="{{ route('admin.products.show', $producto->id) }}">
+                                                    <i class="bi bi-eye me-1"></i> Ver
                                                 </a>
-                                                <a href="{{ route('admin.products.edit', $producto->id) }}"
-                                                    class="flex items-center gap-2 px-3 py-1.5 text-xs text-qsp-black-700 hover:bg-blue-50 transition">
-                                                    <span class="material-symbols-outlined text-sm">edit</span>Editar
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item"
+                                                    href="{{ route('admin.products.edit', $producto->id) }}">
+                                                    <i class="bi bi-pencil me-1"></i> Editar
                                                 </a>
+                                            </li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li>
                                                 <form action="{{ route('admin.products.destroy', $producto->id) }}"
                                                     method="POST"
                                                     onsubmit="return confirm('¿Está seguro de eliminar este producto?');">
                                                     @csrf @method('DELETE')
-                                                    <button type="submit"
-                                                        class="w-full flex items-center gap-2 px-3 py-1.5 text-xs text-red-600 hover:bg-red-50 transition">
-                                                        <span
-                                                            class="material-symbols-outlined text-sm">delete</span>Eliminar
+                                                    <button type="submit" class="dropdown-item text-danger">
+                                                        <i class="bi bi-trash me-1"></i> Eliminar
                                                     </button>
                                                 </form>
-                                            </div>
-                                        </div>
+                                            </li>
+                                        </ul>
                                     </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="15" class="py-8 text-center text-qsp-black-500">
-                                    <span class="material-symbols-outlined text-4xl mb-2">inventory_2</span>
-                                    <p>No hay productos registrados</p>
+                                <td colspan="15" class="py-4 text-center text-muted">
+                                    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                    No hay productos registrados
                                 </td>
                             </tr>
                         @endforelse
@@ -927,8 +924,10 @@
         });
 
         // ========================================
-        // IMPORT CON PROGRESO
+        // IMPORT CON PROGRESO REAL
         // ========================================
+        let importPollingInterval = null;
+
         function startImport() {
             console.log('=== startImport called ===');
             const fileInput = document.getElementById('excelFile');
@@ -950,22 +949,14 @@
             formData.append('_token', document.querySelector('meta[name="csrf-token"]')?.content || '');
 
             const xhr = new XMLHttpRequest();
-            let currentProgress = 0;
-            const progressInterval = setInterval(() => {
-                if (currentProgress < 90) {
-                    currentProgress += Math.floor(Math.random() * 3) + 1;
-                    updateProgress(currentProgress, 100, 'Procesando...');
-                }
-            }, 300);
 
             xhr.upload.addEventListener('progress', function(e) {
                 if (e.lengthComputable) {
-                    updateProgress(Math.round((e.loaded / e.total) * 20), 100, 'Subiendo...');
+                    updateProgress(Math.round((e.loaded / e.total) * 20), 100, 'Subiendo archivo...');
                 }
             });
 
             xhr.addEventListener('load', function() {
-                clearInterval(progressInterval);
                 if (xhr.status === 200) {
                     try {
                         const result = JSON.parse(xhr.responseText);
@@ -978,20 +969,26 @@
                             }, 3000);
                             return;
                         }
-                        const successCount = result.success || 0;
-                        updateProgress(100, 100, result.message);
-                        setTimeout(() => {
-                            document.getElementById('importProgressModal').classList.add('hidden');
-                            if (successCount > 0) {
+
+                        // Iniciar polling de progreso real
+                        const importId = result.import_id;
+                        const totalRows = result.total_rows;
+
+                        if (!importId) {
+                            updateProgress(100, 100, result.message);
+                            setTimeout(() => {
+                                document.getElementById('importProgressModal').classList.add('hidden');
                                 window.location.reload();
-                            } else {
-                                document.getElementById('importModal').classList.remove('hidden');
-                            }
-                            if (importBtn) importBtn.disabled = false;
-                        }, successCount > 0 ? 2000 : 3000);
+                            }, 2000);
+                            return;
+                        }
+
+                        updateProgress(0, 100, `Procesando ${totalRows} productos en lotes...`);
+                        startProgressPolling(importId, totalRows);
+
                     } catch (e) {
                         console.error(e);
-                        updateProgress(0, 100, '❌ Error');
+                        updateProgress(0, 100, '❌ Error al procesar respuesta');
                         setTimeout(() => {
                             document.getElementById('importProgressModal').classList.add('hidden');
                             document.getElementById('importModal').classList.remove('hidden');
@@ -1009,7 +1006,6 @@
             });
 
             xhr.addEventListener('error', function() {
-                clearInterval(progressInterval);
                 updateProgress(0, 100, '❌ Error de conexión');
                 setTimeout(() => {
                     document.getElementById('importProgressModal').classList.add('hidden');
@@ -1022,6 +1018,69 @@
             xhr.setRequestHeader('X-CSRF-TOKEN', document.querySelector('meta[name="csrf-token"]').content);
             xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
             xhr.send(formData);
+        }
+
+        function startProgressPolling(importId, totalRows) {
+            let pollCount = 0;
+            const maxPolls = 600; // 10 minutos máximo (polling cada segundo)
+
+            importPollingInterval = setInterval(() => {
+                pollCount++;
+
+                if (pollCount > maxPolls) {
+                    clearInterval(importPollingInterval);
+                    updateProgress(0, 100, '⏱️ Tiempo de espera agotado');
+                    setTimeout(() => {
+                        document.getElementById('importProgressModal').classList.add('hidden');
+                        window.location.reload();
+                    }, 3000);
+                    return;
+                }
+
+                fetch(`{{ route('admin.products.import-progress') }}?import_id=${importId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.error) {
+                            clearInterval(importPollingInterval);
+                            updateProgress(0, 100, '❌ ' + data.error);
+                            setTimeout(() => {
+                                document.getElementById('importProgressModal').classList.add('hidden');
+                                window.location.reload();
+                            }, 3000);
+                            return;
+                        }
+
+                        const processed = data.processed || 0;
+                        const success = data.success || 0;
+                        const errors = data.errors || 0;
+                        const status = data.status || 'processing';
+                        const batchesCompleted = data.batches_completed || 0;
+                        const batchesTotal = data.batches_total || 1;
+
+                        // Calcular porcentaje real basado en batches completados
+                        const percentage = Math.round((batchesCompleted / batchesTotal) * 100);
+
+                        updateProgress(percentage, 100,
+                            `Procesando lote ${batchesCompleted}/${batchesTotal}... (${success} éxitos, ${errors} errores)`
+                        );
+
+                        // Si está completado
+                        if (status === 'completed' || batchesCompleted >= batchesTotal) {
+                            clearInterval(importPollingInterval);
+                            updateProgress(100, 100,
+                                `✅ Importación completada: ${success} productos importados, ${errors} errores`
+                            );
+
+                            setTimeout(() => {
+                                document.getElementById('importProgressModal').classList.add('hidden');
+                                window.location.reload();
+                            }, 2000);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error polling progress:', error);
+                    });
+            }, 1000); // Polling cada segundo
         }
 
         function updateProgress(current, total, message) {
@@ -1039,5 +1098,20 @@
             if (importDetail) importDetail.textContent = message.includes('completada') || message.includes('Error') ?
                 'Redirigiendo...' : 'Por favor no cierre esta ventana...';
         }
+
+        // Inicializar Bootstrap tooltips y dropdowns
+        document.addEventListener('DOMContentLoaded', function() {
+            // Activar tooltips
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+
+            // Activar dropdowns
+            var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'));
+            var dropdownList = dropdownElementList.map(function(dropdownToggleEl) {
+                return new bootstrap.Dropdown(dropdownToggleEl);
+            });
+        });
     </script>
 @endsection

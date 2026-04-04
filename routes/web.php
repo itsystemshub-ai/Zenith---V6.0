@@ -91,6 +91,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/admin/products/import', [App\Http\Controllers\Admin\ProductController::class, 'import'])
         ->name('admin.products.import');
 
+    // Obtener progreso de importación
+    Route::get('/admin/products/import-progress', [App\Http\Controllers\Admin\ProductController::class, 'importProgress'])
+        ->name('admin.products.import-progress');
+
     // Categorías (ERP con sidebar)
     Route::get('/admin/categories', function () {
         return view('admin.categories.index');
