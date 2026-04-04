@@ -148,6 +148,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/modulos/inventario/valoracion', [ModuloController::class, 'valoracion'])->name('modulos.inventario.valoracion');
     Route::get('/modulos/inventario/ajustes', [ModuloController::class, 'ajustes'])->name('modulos.inventario.ajustes');
 
+    // Instalación PWA - Botón en header, no requiere página
+    // Route::get('/admin/install', ...) - PWA install via JS button
+
     // Módulo Comercial
     Route::get('/modulos/inventario/reportes', [ModuloController::class, 'inventarioReportes'])->name('modulos.inventario.reportes');
 

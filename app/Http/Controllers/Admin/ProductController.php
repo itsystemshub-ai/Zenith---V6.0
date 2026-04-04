@@ -168,45 +168,35 @@ class ProductController extends Controller
     }
 
     /**
-     * Importar productos desde Excel/CSV
+     * Importar productos desde Excel/CSV - TODAS las columnas sin omitir nada
      *
-     * El archivo de importación debe coincidir con la estructura de tu archivo Excel:
-     *
-     * Columnas del archivo (13 columnas):
-     * 0.  N° (índice/fila)        → ignorado
-     * 1.  FOTO                    → ignorado
-     * 2.  Código (SKU)            → $row[2]
-     * 3.  Categoría               → $row[3]
-     * 4.  Fabricante              → $row[4]
-     * 5.  Marca                   → $row[5]
-     * 6.  Material                → $row[6]
-     * 7.  Espesor                 → $row[7]
-     * 8.  Descripción             → $row[8]
-     * 9.  Medidas                 → $row[9]
-     * 10. Precio                  → $row[10]
-     * 11. Stock                   → $row[11]
-     *
-     * El NOMBRE se genera automáticamente desde la Descripción o Código
+     * Estructura del archivo (13 columnas A-M) - TODAS se importan:
+     * A: N°            → $row[0]  → nro_fila
+     * B: FOTO          → $row[1]  → foto
+     * C: Código        → $row[2]  → codigo
+     * D: Categoría     → $row[3]  → categoria
+     * E: Fabricante    → $row[4]  → fabricante
+     * F: Marca         → $row[5]  → marca
+     * G: Material      → $row[6]  → material
+     * H: espesor       → $row[7]  → espesor
+     * I: Descripción   → $row[8]  → descripcion
+     * J: Medidas       → $row[9]  → medidas
+     * K: Precio        → $row[10] → precio
+     * L: Stock         → $row[11] → stock
+     * M: Incorporación → $row[12] → incorporacion
      */
     public function import(Request $request)
     {
-        // Incrementar límites para archivos grandes
-        set_time_limit(600); // 10 minutos máximo
+        set_time_limit(600);
         ini_set('memory_limit', '1024M');
 
-        // Validate file
         if (!$request->hasFile('excel_file') || !$request->file('excel_file')->isValid()) {
             if ($request->wantsJson() || $request->header('X-Requested-With') === 'XMLHttpRequest') {
-                return response()->json([
-                    'error' => 'No se recibió un archivo válido',
-                    'success' => 0,
-                    'errors' => 0
-                ]);
+                return response()->json(['error' => 'No se recibió un archivo válido', 'success' => 0]);
             }
             return back()->with('error', 'No se recibió un archivo válido');
         }
 
-        // Modo dry_run: solo contar items sin procesar
         if ($request->input('dry_run') === 'true') {
             return $this->analyzeImportFile($request);
         }
@@ -230,21 +220,18 @@ class ProductController extends Controller
             $errors = [];
             $importedCategories = [];
 
-            // Detectar offset leyendo solo el header
-            $firstRow = null;
-            $totalRowCount = 0;
-            $hasOffset = false;
-            $offset = 0;
-
             // Leer archivo según extensión
             if (in_array($extension, ['xlsx', 'xls'])) {
                 Log::info('Leyendo archivo Excel con PHPSpreadsheet...');
                 $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($filePath);
                 $worksheet = $spreadsheet->getActiveSheet();
-                $highestRow = $worksheet->getHighestRow();
 
                 $rowIterator = $worksheet->getRowIterator();
                 foreach ($rowIterator as $row) {
+                    // Saltar header (primera fila)
+                    if ($row->getRowIndex() == 1)
+                        continue;
+
                     $rowData = [];
                     $cellIterator = $row->getCellIterator();
                     $cellIterator->setIterateOnlyExistingCells(false);
@@ -252,26 +239,109 @@ class ProductController extends Controller
                         $rowData[] = $cell->getValue();
                     }
 
-                    if ($row->getRowIndex() == 1) {
-                        $firstRow = $rowData;
-                        // Detectar offset
-                        foreach ($firstRow as $header) {
-                            if (in_array(strtoupper(trim($header ?? '')), ['N°', 'N', '#', 'NO', 'FOTO'])) {
-                                $hasOffset = true;
-                                break;
+                    // IMPORTAR TODAS LAS COLUMNAS SIN OMITIR NADA
+                    $nroFila = trim($rowData[0] ?? '');
+                    $foto = trim($rowData[1] ?? '');
+                    $codigo = trim($rowData[2] ?? '');
+                    $categoria = trim($rowData[3] ?? '');
+                    $fabricante = trim($rowData[4] ?? '');
+                    $marca = trim($rowData[5] ?? '');
+                    $material = trim($rowData[6] ?? '');
+                    $espesor = trim($rowData[7] ?? '');
+                    $descripcion = trim($rowData[8] ?? '');
+                    $medidas = trim($rowData[9] ?? '');
+                    $precioRaw = $rowData[10] ?? '';
+                    $stockRaw = $rowData[11] ?? '';
+                    $incorporacionRaw = $rowData[12] ?? '';
+
+                    // Parsear precio
+                    $precio = 0;
+                    if (!empty($precioRaw)) {
+                        $precioStr = str_replace('$', '', str_replace(',', '', trim($precioRaw)));
+                        $precio = (float) $precioStr;
+                    }
+
+                    // Parsear stock
+                    $stock = !empty($stockRaw) ? (int) $stockRaw : 0;
+
+                    // Parsear fecha de incorporación
+                    $incorporacion = null;
+                    if (!empty($incorporacionRaw)) {
+                        try {
+                            $incorporacion = \Carbon\Carbon::parse($incorporacionRaw)->format('Y-m-d');
+                        } catch (\Exception $e) {
+                            $incorporacion = null;
+                        }
+                    }
+
+                    try {
+                        // Buscar o crear categoría
+                        $category = null;
+                        if (!empty($categoria)) {
+                            $category = Category::where('name', 'LIKE', $categoria)->first();
+                            if (!$category) {
+                                $category = Category::create([
+                                    'name' => $categoria,
+                                    'slug' => Str::slug($categoria),
+                                    'description' => 'Categoría importada desde Excel',
+                                ]);
+                                $importedCategories[] = $categoria;
                             }
                         }
-                        $offset = $hasOffset ? 2 : 0;
-                    } else {
-                        // Procesar fila directamente sin guardarla en array
-                        $this->processImportRow($rowData, $row->getRowIndex(), $hasOffset, $successCount, $errorCount, $errors, $importedCategories);
+
+                        // Crear producto en tabla productos_excel con TODOS los datos
+                        \App\Models\ProductoExcel::create([
+                            'nro_fila' => $nroFila ?: null,
+                            'foto' => $foto ?: null,
+                            'codigo' => $codigo ?: null,
+                            'categoria' => $categoria ?: null,
+                            'fabricante' => $fabricante ?: null,
+                            'marca' => $marca ?: null,
+                            'material' => $material ?: null,
+                            'espesor' => $espesor ?: null,
+                            'descripcion' => $descripcion ?: null,
+                            'medidas' => $medidas ?: null,
+                            'precio' => $precio,
+                            'stock' => $stock,
+                            'incorporacion' => $incorporacion,
+                        ]);
+
+                        // También crear en tabla products para compatibilidad
+                        $name = !empty($descripcion) ? $descripcion : 'Producto ' . ($codigo ?: $nroFila);
+                        $uniqueId = \App\Models\Product::generateUniqueId();
+
+                        \App\Models\Product::create([
+                            'unique_id' => $uniqueId,
+                            'name' => $name,
+                            'slug' => Str::slug($name) . '-' . $uniqueId,
+                            'sku' => $codigo,
+                            'category_id' => $category?->id,
+                            'description' => $descripcion,
+                            'price' => $precio,
+                            'cost' => 0,
+                            'stock' => $stock,
+                            'active' => true,
+                            'attributes' => [
+                                'fabricante' => $fabricante ?: 'N/A',
+                                'marca' => $marca ?: 'N/A',
+                                'material' => $material ?: 'N/A',
+                                'espesor' => $espesor ?: 'N/A',
+                                'medidas' => $medidas ?: 'N/A',
+                            ],
+                        ]);
+
+                        $successCount++;
+                    } catch (\Exception $e) {
+                        $errorCount++;
+                        if ($errorCount <= 5) {
+                            $errors[] = "Fila {$row->getRowIndex()}: " . $e->getMessage();
+                        }
+                        Log::error("Error al importar fila {$row->getRowIndex()}: " . $e->getMessage());
                     }
-                    $totalRowCount++;
                 }
 
                 $spreadsheet->disconnectWorksheets();
                 unset($spreadsheet);
-                Log::info("Excel procesado: {$totalRowCount} filas");
             } else {
                 Log::info('Leyendo archivo CSV...');
                 $handle = fopen($filePath, 'r');
@@ -279,60 +349,127 @@ class ProductController extends Controller
 
                 while (($row = fgetcsv($handle)) !== false) {
                     if ($lineNumber === 0) {
-                        $firstRow = $row;
-                        foreach ($firstRow as $header) {
-                            if (in_array(strtoupper(trim($header ?? '')), ['N°', 'N', '#', 'NO', 'FOTO'])) {
-                                $hasOffset = true;
-                                break;
+                        $lineNumber++;
+                        continue;
+                    }
+
+                    // IMPORTAR TODAS LAS COLUMNAS SIN OMITIR NADA
+                    $nroFila = trim($row[0] ?? '');
+                    $foto = trim($row[1] ?? '');
+                    $codigo = trim($row[2] ?? '');
+                    $categoria = trim($row[3] ?? '');
+                    $fabricante = trim($row[4] ?? '');
+                    $marca = trim($row[5] ?? '');
+                    $material = trim($row[6] ?? '');
+                    $espesor = trim($row[7] ?? '');
+                    $descripcion = trim($row[8] ?? '');
+                    $medidas = trim($row[9] ?? '');
+                    $precioRaw = $row[10] ?? '';
+                    $stockRaw = $row[11] ?? '';
+                    $incorporacionRaw = $row[12] ?? '';
+
+                    $precio = 0;
+                    if (!empty($precioRaw)) {
+                        $precioStr = str_replace('$', '', str_replace(',', '', trim($precioRaw)));
+                        $precio = (float) $precioStr;
+                    }
+                    $stock = !empty($stockRaw) ? (int) $stockRaw : 0;
+
+                    $incorporacion = null;
+                    if (!empty($incorporacionRaw)) {
+                        try {
+                            $incorporacion = \Carbon\Carbon::parse($incorporacionRaw)->format('Y-m-d');
+                        } catch (\Exception $e) {
+                            $incorporacion = null;
+                        }
+                    }
+
+                    try {
+                        $category = null;
+                        if (!empty($categoria)) {
+                            $category = Category::where('name', 'LIKE', $categoria)->first();
+                            if (!$category) {
+                                $category = Category::create([
+                                    'name' => $categoria,
+                                    'slug' => Str::slug($categoria),
+                                    'description' => 'Categoría importada desde Excel',
+                                ]);
+                                $importedCategories[] = $categoria;
                             }
                         }
-                        $offset = $hasOffset ? 2 : 0;
-                    } else {
-                        $this->processImportRow($row, $lineNumber + 1, $hasOffset, $successCount, $errorCount, $errors, $importedCategories);
+
+                        \App\Models\ProductoExcel::create([
+                            'nro_fila' => $nroFila ?: null,
+                            'foto' => $foto ?: null,
+                            'codigo' => $codigo ?: null,
+                            'categoria' => $categoria ?: null,
+                            'fabricante' => $fabricante ?: null,
+                            'marca' => $marca ?: null,
+                            'material' => $material ?: null,
+                            'espesor' => $espesor ?: null,
+                            'descripcion' => $descripcion ?: null,
+                            'medidas' => $medidas ?: null,
+                            'precio' => $precio,
+                            'stock' => $stock,
+                            'incorporacion' => $incorporacion,
+                        ]);
+
+                        $name = !empty($descripcion) ? $descripcion : 'Producto ' . ($codigo ?: $nroFila);
+                        $uniqueId = \App\Models\Product::generateUniqueId();
+
+                        \App\Models\Product::create([
+                            'unique_id' => $uniqueId,
+                            'name' => $name,
+                            'slug' => Str::slug($name) . '-' . $uniqueId,
+                            'sku' => $codigo,
+                            'category_id' => $category?->id,
+                            'description' => $descripcion,
+                            'price' => $precio,
+                            'cost' => 0,
+                            'stock' => $stock,
+                            'active' => true,
+                            'attributes' => [
+                                'fabricante' => $fabricante ?: 'N/A',
+                                'marca' => $marca ?: 'N/A',
+                                'material' => $material ?: 'N/A',
+                                'espesor' => $espesor ?: 'N/A',
+                                'medidas' => $medidas ?: 'N/A',
+                            ],
+                        ]);
+
+                        $successCount++;
+                    } catch (\Exception $e) {
+                        $errorCount++;
+                        if ($errorCount <= 5) {
+                            $errors[] = "Fila {$lineNumber}: " . $e->getMessage();
+                        }
+                        Log::error("Error al importar fila {$lineNumber}: " . $e->getMessage());
                     }
+
                     $lineNumber++;
-                    $totalRowCount++;
                 }
                 fclose($handle);
-                Log::info("CSV procesado: {$totalRowCount} filas");
             }
-
-            if ($totalRowCount <= 1) {
-                if ($request->wantsJson() || $request->header('X-Requested-With') === 'XMLHttpRequest') {
-                    return response()->json(['error' => 'El archivo está vacío o solo tiene encabezados', 'success' => 0]);
-                }
-                return back()->with('error', 'El archivo está vacío o solo tiene encabezados');
-            }
-
-            // Log header info
-            if ($firstRow) {
-                Log::info('Header del archivo: ' . json_encode(array_slice($firstRow, 0, min(13, count($firstRow)))));
-            }
-            Log::info("Offset detectado: {$offset} (hasOffset: " . ($hasOffset ? 'si' : 'no') . ")");
-            Log::info('Procesando ' . ($totalRowCount - 1) . ' filas de datos...');
 
             Log::info('Importación completada: ' . $successCount . ' éxitos, ' . $errorCount . ' errores');
 
-            // Respuesta JSON para AJAX
             if ($request->wantsJson() || $request->header('X-Requested-With') === 'XMLHttpRequest') {
                 return response()->json([
                     'success' => $successCount,
                     'errors' => $errorCount,
                     'categories_created' => count($importedCategories),
                     'message' => $successCount > 0
-                        ? "✅ Importación completada. {$successCount} productos importados."
-                        : "⚠️ No se pudo importar ningún producto. Revisa el formato del archivo.",
+                        ? "✅ Importación completada. {$successCount} productos importados con TODAS las columnas."
+                        : "⚠️ No se pudo importar ningún producto.",
                     'sample_errors' => array_slice($errors, 0, 3),
                 ]);
             }
 
-            $message = "✅ Importación completada. {$successCount} productos importados exitosamente.";
-            if ($errorCount > 0) {
+            $message = "✅ Importación completada. {$successCount} productos importados.";
+            if ($errorCount > 0)
                 $message .= " ⚠️ {$errorCount} errores.";
-            }
-            if (count($importedCategories) > 0) {
+            if (count($importedCategories) > 0)
                 $message .= " 📁 " . count($importedCategories) . " categorías creadas.";
-            }
 
             return redirect()->route('admin.products.index')
                 ->with('success', $message);
@@ -344,107 +481,6 @@ class ProductController extends Controller
                 return response()->json(['error' => 'Error al importar: ' . $e->getMessage(), 'success' => 0]);
             }
             return back()->with('error', 'Error al importar: ' . $e->getMessage());
-        }
-    }
-
-    /**
-     * Procesar una fila de importación individualmente (streaming)
-     */
-    protected function processImportRow($row, $rowIndex, $hasOffset, &$successCount, &$errorCount, &$errors, &$importedCategories)
-    {
-        $offset = $hasOffset ? 2 : 0;
-
-        // Validar si TODA la fila está vacía
-        $allEmpty = true;
-        foreach ($row as $cell) {
-            if (!empty(trim($cell ?? ''))) {
-                $allEmpty = false;
-                break;
-            }
-        }
-
-        if ($allEmpty) {
-            return;
-        }
-
-        // Mapear columnas con offset
-        $codigo = trim($row[$offset] ?? '');
-        $categoria = trim($row[$offset + 1] ?? '');
-        $fabricante = trim($row[$offset + 2] ?? '');
-        $marca = trim($row[$offset + 3] ?? '');
-        $material = trim($row[$offset + 4] ?? '');
-        $espesor = trim($row[$offset + 5] ?? '');
-        $descripcion = trim($row[$offset + 6] ?? '');
-        $medidas = trim($row[$offset + 7] ?? '');
-        $precioRaw = $row[$offset + 8] ?? '';
-        $stockRaw = $row[$offset + 9] ?? '';
-
-        // Validar CÓDIGO requerido
-        if (empty($codigo)) {
-            $errorCount++;
-            if ($errorCount <= 5) {
-                Log::warning("Fila {$rowIndex}: Código vacío");
-            }
-            return;
-        }
-
-        try {
-            // Buscar o crear categoría
-            $category = null;
-
-            if (!empty($categoria)) {
-                $category = Category::where('name', 'LIKE', $categoria)->first();
-
-                if (!$category) {
-                    $category = Category::create([
-                        'name' => $categoria,
-                        'slug' => Str::slug($categoria),
-                        'description' => 'Categoría importada desde Excel',
-                    ]);
-                    $importedCategories[] = $categoria;
-                }
-            }
-
-            // Generar nombre automáticamente desde descripción o código
-            $name = !empty($descripcion) ? $descripcion : 'Producto ' . $codigo;
-            $uniqueId = Product::generateUniqueId();
-
-            // Parsear precio y stock
-            $precio = 0;
-            if (!empty($precioRaw)) {
-                $precioStr = str_replace('$', '', str_replace(',', '', trim($precioRaw)));
-                $precio = (float) $precioStr;
-            }
-            $stock = !empty($stockRaw) ? (int) $stockRaw : 0;
-
-            // Crear producto
-            Product::create([
-                'unique_id' => $uniqueId,
-                'name' => $name,
-                'slug' => Str::slug($name) . '-' . $uniqueId,
-                'sku' => $codigo,
-                'category_id' => $category?->id,
-                'description' => $descripcion,
-                'price' => $precio,
-                'cost' => 0,
-                'stock' => $stock,
-                'active' => true,
-                'attributes' => [
-                    'fabricante' => $fabricante ?: 'N/A',
-                    'marca' => $marca ?: 'N/A',
-                    'material' => $material ?: 'N/A',
-                    'espesor' => $espesor ?: 'N/A',
-                    'medidas' => $medidas ?: 'N/A',
-                ],
-            ]);
-
-            $successCount++;
-        } catch (\Exception $e) {
-            $errorCount++;
-            if ($errorCount <= 5) {
-                $errors[] = "Fila {$rowIndex}: " . $e->getMessage();
-            }
-            Log::error("Error al importar fila {$rowIndex}: " . $e->getMessage());
         }
     }
 
@@ -463,40 +499,27 @@ class ProductController extends Controller
             }
 
             $totalItems = 0;
-            $hasOffset = false;
 
-            // Leer archivo según extensión
             if (in_array($extension, ['xlsx', 'xls'])) {
                 $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($filePath);
                 $worksheet = $spreadsheet->getActiveSheet();
 
                 $rowIterator = $worksheet->getRowIterator();
                 foreach ($rowIterator as $row) {
-                    if ($row->getRowIndex() == 1) {
-                        // Detectar offset en header
-                        $cellIterator = $row->getCellIterator();
-                        $cellIterator->setIterateOnlyExistingCells(false);
-                        foreach ($cellIterator as $cell) {
-                            if (in_array(strtoupper(trim($cell->getValue() ?? '')), ['N°', 'N', '#', 'NO', 'FOTO'])) {
-                                $hasOffset = true;
-                                break;
-                            }
-                        }
-                    } else {
-                        // Contar filas no vacías
-                        $cellIterator = $row->getCellIterator();
-                        $cellIterator->setIterateOnlyExistingCells(false);
-                        $hasData = false;
-                        foreach ($cellIterator as $cell) {
-                            if (!empty(trim($cell->getValue() ?? ''))) {
-                                $hasData = true;
-                                break;
-                            }
-                        }
-                        if ($hasData) {
-                            $totalItems++;
+                    if ($row->getRowIndex() == 1)
+                        continue;
+
+                    $cellIterator = $row->getCellIterator();
+                    $cellIterator->setIterateOnlyExistingCells(false);
+                    $hasData = false;
+                    foreach ($cellIterator as $cell) {
+                        if (!empty(trim($cell->getValue() ?? ''))) {
+                            $hasData = true;
+                            break;
                         }
                     }
+                    if ($hasData)
+                        $totalItems++;
                 }
 
                 $spreadsheet->disconnectWorksheets();
@@ -507,24 +530,18 @@ class ProductController extends Controller
 
                 while (($row = fgetcsv($handle)) !== false) {
                     if ($lineNumber === 0) {
-                        foreach ($row as $header) {
-                            if (in_array(strtoupper(trim($header ?? '')), ['N°', 'N', '#', 'NO', 'FOTO'])) {
-                                $hasOffset = true;
-                                break;
-                            }
-                        }
-                    } else {
-                        $allEmpty = true;
-                        foreach ($row as $cell) {
-                            if (!empty(trim($cell ?? ''))) {
-                                $allEmpty = false;
-                                break;
-                            }
-                        }
-                        if (!$allEmpty) {
-                            $totalItems++;
+                        $lineNumber++;
+                        continue;
+                    }
+                    $allEmpty = true;
+                    foreach ($row as $cell) {
+                        if (!empty(trim($cell ?? ''))) {
+                            $allEmpty = false;
+                            break;
                         }
                     }
+                    if (!$allEmpty)
+                        $totalItems++;
                     $lineNumber++;
                 }
                 fclose($handle);
@@ -532,7 +549,7 @@ class ProductController extends Controller
 
             return response()->json([
                 'total_items' => $totalItems,
-                'offset_detected' => $hasOffset ? 2 : 0,
+                'offset' => 2,
                 'message' => "Se encontraron {$totalItems} productos para importar."
             ]);
 

@@ -33,11 +33,6 @@
             overflow-x: hidden;
             max-width: 100vw;
         }
-
-        .nav-link-active {
-            color: #16a34a;
-            background-color: #f0fdf4;
-        }
     </style>
 
     @stack('styles')
@@ -48,12 +43,8 @@
     <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50 h-16">
         <nav class="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 h-full">
             <div class="flex justify-between items-center h-full">
-                <!-- Logo & Menu Toggle -->
+                <!-- Logo -->
                 <div class="flex items-center gap-4">
-                    <button @click="mobileMenuOpen = !mobileMenuOpen"
-                        class="lg:hidden p-2 rounded-lg hover:bg-gray-100 text-gray-600">
-                        <span class="material-symbols-outlined">menu</span>
-                    </button>
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-2">
                         <img src="{{ asset('assets/images/logo-qsp.png') }}" alt="QSP" class="h-8 w-auto">
                         <div>
@@ -71,6 +62,42 @@
                         <span class="material-symbols-outlined text-lg">dashboard</span>
                         Dashboard
                     </a>
+
+                    <!-- Público Dropdown -->
+                    <div class="relative" x-data="{ open: false }">
+                        <button @click="open = !open" @click.away="open = false"
+                            class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-qsp-green-600 hover:bg-gray-50 rounded-lg transition flex items-center gap-2">
+                            <span class="material-symbols-outlined text-lg">public</span>
+                            Público
+                            <span class="material-symbols-outlined text-sm"
+                                :class="open ? 'rotate-180' : ''">expand_more</span>
+                        </button>
+                        <div x-show="open" x-cloak x-transition
+                            class="absolute left-0 mt-1 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
+                            <a href="{{ route('home') }}"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
+                                <span class="material-symbols-outlined text-sm align-middle mr-2">home</span>Inicio
+                            </a>
+                            <a href="{{ route('products.index') }}"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
+                                <span
+                                    class="material-symbols-outlined text-sm align-middle mr-2">storefront</span>Productos
+                            </a>
+                            <a href="{{ route('categories.index') }}"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
+                                <span
+                                    class="material-symbols-outlined text-sm align-middle mr-2">category</span>Categorías
+                            </a>
+                            <a href="{{ route('about') }}"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
+                                <span class="material-symbols-outlined text-sm align-middle mr-2">info</span>Nosotros
+                            </a>
+                            <a href="{{ route('contact') }}"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
+                                <span class="material-symbols-outlined text-sm align-middle mr-2">mail</span>Contacto
+                            </a>
+                        </div>
+                    </div>
 
                     <!-- Inventario Dropdown -->
                     <div class="relative" x-data="{ open: false }">
@@ -94,11 +121,6 @@
                                     class="material-symbols-outlined text-sm align-middle mr-2">category</span>Categorías
                             </a>
                             <div class="border-t border-gray-100 my-1"></div>
-                            <a href="{{ route('modulos.inventario') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
-                                <span
-                                    class="material-symbols-outlined text-sm align-middle mr-2">dashboard</span>Dashboard
-                            </a>
                             <a href="{{ route('modulos.inventario.reportes') }}"
                                 class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
                                 <span
@@ -122,6 +144,11 @@
                                 class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
                                 <span
                                     class="material-symbols-outlined text-sm align-middle mr-2">edit_note</span>Ajustes
+                            </a>
+                            <a href="{{ route('modulos.bi-avanzado') }}"
+                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-qsp-green-600">
+                                <span class="material-symbols-outlined text-sm align-middle mr-2">analytics</span>BI
+                                Avanzado
                             </a>
                         </div>
                     </div>
@@ -180,13 +207,6 @@
                             </a>
                         </div>
                     </div>
-
-                    <!-- BI Avanzado -->
-                    <a href="{{ route('modulos.bi-avanzado') }}"
-                        class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-qsp-green-600 hover:bg-gray-50 rounded-lg transition flex items-center gap-2">
-                        <span class="material-symbols-outlined text-lg">analytics</span>
-                        BI Avanzado
-                    </a>
                 </div>
 
                 <!-- Icons & User -->
@@ -215,8 +235,16 @@
                         @endif
                     </a>
 
+                    <!-- Botón Instalar (Estilo WhatsApp Web - Visible) -->
+                    <button onclick="installPWA()" id="pwa-install-btn"
+                        class="flex items-center gap-1.5 px-4 py-2 bg-qsp-green-400 hover:bg-qsp-green-600 text-white rounded-full transition text-sm font-medium shadow-md hover:shadow-lg"
+                        style="display:none;">
+                        <span class="material-symbols-outlined text-base">download</span>
+                        <span class="hidden md:inline">Instalar</span>
+                    </button>
+
                     <!-- User Dropdown -->
-                    <div class="relative ml-2 pl-2 border-l border-gray-200" x-data="{ open: false }">
+                    <div class="relative ml-1" x-data="{ open: false }">
                         <button @click="open = !open" @click.away="open = false"
                             class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 hover:text-qsp-green-600 hover:bg-gray-50 rounded-lg transition">
                             <span class="material-symbols-outlined text-xl">person</span>
@@ -225,15 +253,16 @@
                                 :class="open ? 'rotate-180' : ''">expand_more</span>
                         </button>
                         <div x-show="open" x-cloak x-transition
-                            class="absolute right-0 mt-1 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
-                            <div class="px-4 py-3 border-b border-gray-200">
-                                <p class="text-sm font-semibold text-gray-800">{{ Auth::user()->name }}</p>
-                                <p class="text-xs text-gray-500 truncate">{{ Auth::user()->email }}</p>
-                            </div>
+                            class="absolute right-0 mt-1 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
+                            <a href="{{ route('dashboard') }}"
+                                class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition">
+                                <span class="material-symbols-outlined text-lg">dashboard</span>
+                                Dashboard
+                            </a>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button type="submit"
-                                    class="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition">
+                                    class="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition text-left">
                                     <span class="material-symbols-outlined text-lg">logout</span>
                                     Cerrar Sesión
                                 </button>
@@ -266,6 +295,66 @@
     </footer>
 
     @stack('scripts')
+
+    <!-- PWA Install Script -->
+    <script>
+        let deferredPrompt;
+
+        // Listen for install prompt - prevent native banner, show our button
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            deferredPrompt = e;
+            // Show our custom install button
+            const btn = document.getElementById('pwa-install-btn');
+            if (btn) btn.style.display = 'flex';
+            return false;
+        });
+
+        // Prevent native app installed event
+        window.addEventListener('appinstalled', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            deferredPrompt = null;
+            const btn = document.getElementById('pwa-install-btn');
+            if (btn) btn.style.display = 'none';
+            return false;
+        });
+
+        // Install PWA via our button
+        function installPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    }
+                    deferredPrompt = null;
+                    const btn = document.getElementById('pwa-install-btn');
+                    if (btn) btn.style.display = 'none';
+                });
+            } else {
+                // Browser doesn't support PWA install
+                const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+                if (isIOS) {
+                    alert(
+                        'Para instalar en iOS:\n1. Toca el botón compartir (↑)\n2. Selecciona "Añadir a la pantalla de inicio"');
+                } else {
+                    alert('La instalación está disponible solo en navegadores compatibles (Chrome/Edge en desktop)');
+                }
+            }
+        }
+
+        // Register service worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js', {
+                    scope: '/'
+                }).catch(() => {});
+            });
+        }
+    </script>
 </body>
 
 </html>

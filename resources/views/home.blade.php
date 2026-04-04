@@ -1,17 +1,17 @@
 @extends('layouts.public')
 
-@section('title', 'Inicio - Radiadores y Tanques de Venezuela')
+@section('title', 'Inicio - Repuestos de Motor para Todo Tipo de Vehículos')
 
 @section('content')
     <!-- Hero Section -->
     <div class="bg-gradient-to-br from-primary-700 via-primary-600 to-secondary-600 text-white py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 class="text-4xl md:text-6xl font-bold mb-6 drop-shadow-lg">
-                Expertos en Radiadores y Tanques
+                Expertos en Repuestos de Motor para Todo Tipo de Vehículos
             </h1>
-            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto drop-shadow-md">
-                La más amplia variedad de radiadores, tanques plásticos, colmenas y accesorios para tu vehículo. Calidad
-                garantizada.
+            <p class="text-xl md:text-2xl mb-10 max-w-4xl mx-auto drop-shadow-md">
+                La más amplia variedad de repuestos para autos, camionetas, camiones, tractores, autobuses y maquinaria
+                pesada. Calidad garantizada y servicio experto.
             </p>
             <div class="flex justify-center gap-4 flex-wrap">
                 <a href="#productos"
@@ -169,75 +169,55 @@
         </div>
     </div>
 
-    <!-- Marcas Compatibles -->
+    <!-- Marcas y Tipos de Vehículos -->
     <div class="bg-white py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">Marcas Compatibles</h2>
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Tipos de Vehículos</h2>
                 <div class="w-24 h-1 bg-gradient-to-r from-primary-600 to-secondary-600 mx-auto mb-4"></div>
-                <p class="text-gray-600 text-lg">Trabajamos con las principales marcas del mercado</p>
+                <p class="text-gray-600 text-lg">Repuestos especializados para todo tipo de transporte y maquinaria</p>
             </div>
 
-            <div class="grid grid-cols-3 md:grid-cols-5 gap-8 items-center">
-                <div class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
-                    <div class="text-center">
-                        <div class="text-4xl mb-2">🚗</div>
-                        <p class="text-sm font-semibold text-gray-700">Toyota</p>
-                    </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 items-center">
+                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
+                    <div class="text-5xl mb-3">🚗</div>
+                    <p class="text-sm font-bold text-gray-700">Autos</p>
                 </div>
-                <div class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
-                    <div class="text-center">
-                        <div class="text-4xl mb-2">🚙</div>
-                        <p class="text-sm font-semibold text-gray-700">Nissan</p>
-                    </div>
+                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
+                    <div class="text-5xl mb-3">🚙</div>
+                    <p class="text-sm font-bold text-gray-700">Camionetas</p>
                 </div>
-                <div class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
-                    <div class="text-center">
-                        <div class="text-4xl mb-2">🚘</div>
-                        <p class="text-sm font-semibold text-gray-700">Chevrolet</p>
-                    </div>
+                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
+                    <div class="text-5xl mb-3">🚛</div>
+                    <p class="text-sm font-bold text-gray-700">Camiones</p>
                 </div>
-                <div class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
-                    <div class="text-center">
-                        <div class="text-4xl mb-2">🚐</div>
-                        <p class="text-sm font-semibold text-gray-700">Ford</p>
-                    </div>
+                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
+                    <div class="text-5xl mb-3">🚜</div>
+                    <p class="text-sm font-bold text-gray-700">Tractores</p>
                 </div>
-                <div class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
-                    <div class="text-center">
-                        <div class="text-4xl mb-2">🚕</div>
-                        <p class="text-sm font-semibold text-gray-700">Mazda</p>
-                    </div>
+                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
+                    <div class="text-5xl mb-3">🚌</div>
+                    <p class="text-sm font-bold text-gray-700">Autobuses</p>
                 </div>
-                <div class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
-                    <div class="text-center">
-                        <div class="text-4xl mb-2">🚖</div>
-                        <p class="text-sm font-semibold text-gray-700">Hyundai</p>
-                    </div>
+                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
+                    <div class="text-5xl mb-3">🏗️</div>
+                    <p class="text-sm font-bold text-gray-700">Maquinaria</p>
                 </div>
-                <div class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
-                    <div class="text-center">
-                        <div class="text-4xl mb-2">🚗</div>
-                        <p class="text-sm font-semibold text-gray-700">Kia</p>
-                    </div>
+                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
+                    <div class="text-5xl mb-3">️</div>
+                    <p class="text-sm font-bold text-gray-700">Deportivos</p>
                 </div>
-                <div class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
-                    <div class="text-center">
-                        <div class="text-4xl mb-2">🚙</div>
-                        <p class="text-sm font-semibold text-gray-700">Volkswagen</p>
-                    </div>
+                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
+                    <div class="text-5xl mb-3">🚐</div>
+                    <p class="text-sm font-bold text-gray-700">Furgonetas</p>
                 </div>
-                <div class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
-                    <div class="text-center">
-                        <div class="text-4xl mb-2">🚘</div>
-                        <p class="text-sm font-semibold text-gray-700">Peugeot</p>
-                    </div>
+                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
+                    <div class="text-5xl mb-3">⚙️</div>
+                    <p class="text-sm font-bold text-gray-700">Industrial</p>
                 </div>
-                <div class="flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all duration-300">
-                    <div class="text-center">
-                        <div class="text-4xl mb-2">🚐</div>
-                        <p class="text-sm font-semibold text-gray-700">Renault</p>
-                    </div>
+                <div class="flex flex-col items-center justify-center p-4 hover:scale-110 transition-all duration-300">
+                    <div class="text-5xl mb-3">🔧</div>
+                    <p class="text-sm font-bold text-gray-700">Repuestos</p>
                 </div>
             </div>
         </div>
@@ -249,26 +229,27 @@
             <div class="text-center mb-16">
                 <h2 class="text-4xl font-bold mb-4 drop-shadow">¿Por qué elegirnos?</h2>
                 <div class="w-24 h-1 bg-white mx-auto mb-4"></div>
-                <p class="text-xl drop-shadow">Más de 20 años de experiencia nos respaldan</p>
+                <p class="text-xl drop-shadow">Especialistas en repuestos de motor para todo tipo de vehículos</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="bg-white bg-opacity-10 rounded-xl p-8 backdrop-blur-sm">
-                    <div class="text-5xl mb-4">✅</div>
-                    <h3 class="text-xl font-bold mb-3">Calidad Garantizada</h3>
-                    <p class="text-gray-100">Todos nuestros productos pasan por estrictos controles de calidad para
-                        asegurar su funcionamiento óptimo.</p>
+                    <div class="text-5xl mb-4">🔧</div>
+                    <h3 class="text-xl font-bold mb-3">Variedad Completa</h3>
+                    <p class="text-gray-100">Repuestos para motores, transmisiones, frenos, suspensión y más. Todo lo que
+                        necesitas en un solo lugar.</p>
                 </div>
                 <div class="bg-white bg-opacity-10 rounded-xl p-8 backdrop-blur-sm">
                     <div class="text-5xl mb-4">🚚</div>
-                    <h3 class="text-xl font-bold mb-3">Envío a Todo el País</h3>
-                    <p class="text-gray-100">Realizamos envíos a toda Venezuela con las mejores empresas de transporte.</p>
+                    <h3 class="text-xl font-bold mb-3">Envío Nacional</h3>
+                    <p class="text-gray-100">Despachos rápidos y seguros a todo el país. Llegamos donde estés con tu
+                        repuesto.</p>
                 </div>
                 <div class="bg-white bg-opacity-10 rounded-xl p-8 backdrop-blur-sm">
-                    <div class="text-5xl mb-4">💬</div>
-                    <h3 class="text-xl font-bold mb-3">Asesoría Técnica</h3>
-                    <p class="text-gray-100">Nuestro equipo de expertos está disponible para ayudarte a encontrar el
-                        producto correcto.</p>
+                    <div class="text-5xl mb-4">👨‍🔧</div>
+                    <h3 class="text-xl font-bold mb-3">Asesoría Experta</h3>
+                    <p class="text-gray-100">Nuestro equipo técnico te ayuda a identificar el repuesto exacto para tu motor
+                        o maquinaria.</p>
                 </div>
             </div>
         </div>
@@ -277,9 +258,9 @@
     <!-- Call to Action -->
     <div class="bg-gradient-to-r from-primary-600 to-secondary-600 text-white py-20">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-4xl font-bold mb-6 drop-shadow">¿Necesitas Asesoría?</h2>
+            <h2 class="text-4xl font-bold mb-6 drop-shadow">¿Buscas un repuesto específico?</h2>
             <p class="text-xl mb-10 drop-shadow">
-                Nuestro equipo de expertos está listo para ayudarte a encontrar el producto perfecto para tu vehículo.
+                Nuestro equipo de expertos está listo para ayudarte a encontrar la pieza perfecta para tu vehículo.
             </p>
             <div class="flex justify-center gap-4 flex-wrap">
                 <a href="{{ route('contact') }}"
